@@ -1,0 +1,60 @@
+name: EAF ISO/IEC-99999 Governance, Cosmic pBFT & FinOps CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  compile-and-verify-cosmic-showcase:
+    name: Compile (23 GoF Patterns) & Verify 7-Node Cosmic Showcase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Sovereign Source Repository
+        uses: actions/checkout@v4
+
+      - name: Provision Radiation-Hardened OpenJDK 21 LTS
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compile with Strict Enterprise Lint Gate (-Xlint:all -Werror)
+        run: |
+          mkdir -p target/classes
+          javac -Xlint:all -Werror -d target/classes $(find src/main/java -name "*.java")
+
+      - name: Execute Full 7-Tier Showcase & Verify SHA-256 PoW Blockchain
+        run: |
+          java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication | tee showcase.log
+          grep -F "[BLOCKCHAIN INTEGRITY VERIFIED]: true" showcase.log
+          grep -F "TOTAL AMOUNT DUE IMMEDIATELY (NET 0 DAYS)" showcase.log
+
+      - name: Execute Carrington-Class Solar Superstorm Fault-Injection Test
+        run: |
+          java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+            --strict-math --solar-storm "(7 * 6) + (100 / 4) - 25" | tee solar.log
+          grep -F "[FINAL ENTERPRISE RESULT]: 42" solar.log
+
+  enforce-contributing-bureaucracy:
+    name: Enforce Wet-Ink CLA, 10 GoF/Class, 38-Char Names & Zero '+'/'-' Policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Full Git History for Diff-Line '+'/'-' Metering
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run EAF Sovereign Governance & PR Counter-Invoice Bot
+        if: github.event_name == 'push'
+        run: python3 scripts/enforce_contributing_governance.py --mode push
+
+      - name: Audit Pull Request Against CONTRIBUTING.md & Issue Counter-Invoice
+        if: github.event_name == 'pull_request'
+        env:
+          EAF_EXECUTIVE_BOARD_WAIVER: ${{ contains(github.event.pull_request.labels.*.name, 'luxembourg-board-waiver') }}
+        run: |
+          python3 scripts/enforce_contributing_governance.py \
+            --mode pull-request \
+            --base-ref "origin/${{ github.base_ref }}" \
+            --head-ref "HEAD"
