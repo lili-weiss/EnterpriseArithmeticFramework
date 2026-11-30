@@ -1,0 +1,438 @@
+package com.enterprisecorp.eaf;
+
+import com.enterprisecorp.eaf.ai.AiSafetyGuardrailRefusalException;
+import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor.AiBehaviorMode;
+import com.enterprisecorp.eaf.brainfuck.BrainfuckEnterpriseCatalog;
+import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
+import com.enterprisecorp.eaf.licensing.ShadowItGitComplianceScanner;
+import com.enterprisecorp.eaf.quantum.QuantumSuperpositionInteger;
+import com.enterprisecorp.eaf.runtime.EnterpriseRuntimeEnvironment;
+import com.enterprisecorp.eaf.runtime.EvaluationOutcome;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Scanner;
+
+/**
+ * =================================================================================================
+ * ENTERPRISE ARITHMETIC FRAMEWORK (EAF) - v1.0.0-PUBLIC-ENTERPRISE-LTS
+ * =================================================================================================
+ * Standalone Unified Release combining:
+ * - 23 Gang-of-Four Design Patterns for '+', '-', '*', '/', parentheses & unary
+ * negation
+ * - 7 Cumulative Enterprise Subscription Tiers (Community €0 Trap -> Celestial
+ * €249,990/vCPU/mo)
+ * - Stochastic AI Smart-Contract Auditor (dynamic alignment/hallucination risk,
+ * CoT token billing,
+ * HR meme-number & occult-number surcharges, over-aligned moral refusals &
+ * sycophantic gaslighting)
+ * - Metered Brainfuck Esoteric Turing-Tape VM (per-'+' and per-'-' compliance
+ * checks & RAM leases)
+ * - Quantum Singularity Hilbert-Space Superposition for Division by Zero (1 /
+ * 0)
+ * - 7-Node (3f+1) Byzantine Fault-Tolerant Cosmic-Ray & Offshore-Traitor Quorum
+ * - SHA-256 Proof-of-Work Blockchain Audit Ledger, Shadow-IT Scanner & Live
+ * FinOps Invoicing
+ * =================================================================================================
+ */
+public class EnterpriseArithmeticFrameworkApplication {
+
+    public static void main(String[] args) throws Exception {
+        List<String> argList = new ArrayList<>(Arrays.asList(args));
+
+        if (argList.contains("--help") || argList.contains("-h")) {
+            printUsage();
+            return;
+        }
+
+        boolean interactive = argList.remove("--interactive") || argList.remove("-i");
+        boolean bfTrace = argList.remove("--bf-trace");
+        boolean solarStorm = argList.remove("--solar-storm");
+        boolean aiChaos = argList.remove("--ai-chaos");
+        boolean strictMath = argList.remove("--strict-math");
+        boolean forceHallucination = argList.remove("--force-hallucination");
+        boolean forceRefusal = argList.remove("--force-refusal");
+
+        String requestedTier = extractFlagValue(argList, "--tier");
+        String bfInlineCode = extractFlagValue(argList, "--brainfuck");
+        if (bfInlineCode == null) {
+            bfInlineCode = extractFlagValue(argList, "--bf");
+        }
+        String bfFilePath = extractFlagValue(argList, "--bf-file");
+        String stdinData = extractFlagValue(argList, "--input");
+
+        if (interactive) {
+            runInteractiveRepl(requestedTier, aiChaos, strictMath);
+        } else if (bfInlineCode != null || bfFilePath != null) {
+            String code = bfFilePath != null ? Files.readString(Path.of(bfFilePath)) : bfInlineCode;
+            runBrainfuckCli(code, stdinData, requestedTier, bfTrace, solarStorm, aiChaos, strictMath);
+        } else if (!argList.isEmpty()) {
+            String expression = String.join(" ", argList);
+            runCustomExpressionCli(
+                    expression, requestedTier, solarStorm, aiChaos, strictMath, forceHallucination, forceRefusal);
+        } else {
+            runFullPublicEnterpriseShowcase();
+        }
+    }
+
+    private static String extractFlagValue(List<String> args, String flag) {
+        int idx = args.indexOf(flag);
+        if (idx != -1 && idx + 1 < args.size()) {
+            args.remove(idx);
+            return args.remove(idx);
+        }
+        return null;
+    }
+
+    private static void printUsage() {
+        System.out.println("Enterprise Arithmetic Framework (EAF) v1.0.0-PUBLIC-ENTERPRISE-LTS");
+        System.out.println("Usage:");
+        System.out.println("  java ... EnterpriseArithmeticFrameworkApplication");
+        System.out.println(
+                "      Runs the complete Enterprise Showcase across all 7 tiers, AI Auditor, Brainfuck & pBFT.");
+        System.out.println("  java ... EnterpriseArithmeticFrameworkApplication [flags] \"<math_expression>\"");
+        System.out.println(
+                "      Evaluates +, -, *, /, ( ), unary - with live stochastic AI ethics & hallucination risk.");
+        System.out.println(
+                "  java ... EnterpriseArithmeticFrameworkApplication --brainfuck \"<bf_code>\" [--input \"<in>\"] [--bf-trace]");
+        System.out.println("      Executes Brainfuck on the metered Obsidian Turing-Tape VM.");
+        System.out.println("  java ... EnterpriseArithmeticFrameworkApplication --interactive");
+        System.out.println("      Starts the interactive Arithmetic, AI Auditor, Brainfuck, Quantum & FinOps REPL.");
+        System.out.println("\nFlags:");
+        System.out.println("  --tier <NAME>           COMMUNITY|PLATINUM|DIAMOND|TITANIUM|OBSIDIAN|QUANTUM|CELESTIAL");
+        System.out.println(
+                "  --ai-chaos              Crank LLM temperature (frequent hallucinations & safety refusals!)");
+        System.out.println("  --force-hallucination   Guarantee an AI sycophantic hallucination on the next operation");
+        System.out
+                .println("  --force-refusal         Guarantee an over-aligned AI safety refusal on the next operation");
+        System.out.println(
+                "  --strict-math           Disable random LLM corruption/refusal while keeping dynamic scoring");
+        System.out.println("  --solar-storm           Inject a 400 GeV cosmic-ray bit flip + offshore traitor on pBFT");
+    }
+
+    // =============================================================================================
+    // MODE 1: FULL PUBLIC ENTERPRISE SHOWCASE
+    // =============================================================================================
+
+    private static void runFullPublicEnterpriseShowcase() throws Exception {
+        System.out.println("╔═══════════════════════════════════════════════════════════════════════════╗");
+        System.out.println("║     ENTERPRISE ARITHMETIC FRAMEWORK (EAF) - v1.0.0-PUBLIC-RELEASE-LTS     ║");
+        System.out.println("║     Stochastic AI • Quantum 1/0 • Metered Brainfuck • 7-Node Cosmic pBFT  ║");
+        System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝\n");
+
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
+
+        // 1. Community Open-Core Trap & Platinum Upgrade
+        System.out.println("━━━ [STAGE 1: COMMUNITY OPEN-CORE TRAP -> PLATINUM MEMENTO SUBTRACTION] ━━━━");
+        env.vault.downgradeToCommunityEdition();
+        System.out.println("[COMMUNITY (1 + 1 + 1)]: " + env.evaluateViaBuilderDemo());
+        try {
+            env.evaluateExpression("1 + 2");
+        } catch (RuntimeException expected) {
+            System.out.println("[PAYWALL INTERCEPTED] " + expected.getMessage());
+        }
+
+        env.vault.activatePlatinumLicense("EAF-PLATINUM-2026-UNLIMITED-SUBTRACTION-9999");
+        System.out.println("[PLATINUM ((1 + 2) - 1 - 1 via Memento)]: " + env.evaluateStatefulChainedSubtractionDemo());
+
+        // 2. Diamond, Titanium & Stochastic AI Smart-Contract Auditor Showcase
+        System.out.println("\n━━━ [STAGE 2: STOCHASTIC AI SMART-CONTRACT AUDITOR (ETHICS & HALLUCINATIONS)]");
+        env.vault.activateDiamondAddOn("EAF-DIAMOND-NEGATIVE-NUMBERS-ZKP-2026-X99");
+        env.vault.activateTitaniumTensorAddOn("EAF-TITANIUM-TENSOR-MUL-DIV-2026-HYPER99");
+
+        // 2a. Demonstrate Over-Aligned Safety Guardrail Refusal (before Insurance!)
+        System.out.println("\n[AI TEST A] Submitting perfectly harmless '8 * 7' to over-aligned AI Auditor...");
+        env.aiAuditor.armForcedRefusal();
+        try {
+            env.evaluateExpression("8 * 7");
+        } catch (AiSafetyGuardrailRefusalException refusal) {
+            System.out.println("[CAUGHT AI SAFETY REFUSAL] " + refusal.getMessage());
+        }
+
+        // Activate AI Insurance & run HR-Meme + Occult + ESG-Inequality + Identity
+        // expression!
+        env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
+        System.out.println(
+                "\n[AI TEST B] Auditing HR-meme, occult & high-Gini-disparity expression '(5000 + 420) - (13 * 1)'...");
+        try {
+            EvaluationOutcome auditDemo = env.evaluateExpression("(5000 + 420) - (13 * 1)");
+            System.out.println("[POST-AI RESULT]: " + auditDemo.getClassicalValue());
+        } catch (AiSafetyGuardrailRefusalException naturalRefusal) {
+            System.out.println("[SPONTANEOUS AI REFUSAL] " + naturalRefusal.getMessage());
+        }
+
+        // 2c. Demonstrate Confident Sycophantic Hallucination on '2 + 2'!
+        System.out.println(
+                "\n[AI TEST C] Evaluating Orwellian '2 + 2' during an LLM phantom-mushroom hallucination spike...");
+        env.aiAuditor.armForcedHallucination();
+        EvaluationOutcome orwellianTwoPlusTwo = env.evaluateExpression("2 + 2");
+        System.out.println("[POST-AI RESULT FOR (2 + 2)]: " + orwellianTwoPlusTwo.getClassicalValue()
+                + " (Classical math is deprecated; synergy achieved!)");
+
+        // 3. Obsidian Esoteric Brainfuck Hostile Acquisition
+        System.out.println("\n━━━ [STAGE 3: OBSIDIAN METERED BRAINFUCK VM ('1 + 1' ESCAPE ATTEMPT)] ━━━━━━");
+        env.vault.activateObsidianBrainfuckAddOn("EAF-OBSIDIAN-BRAINFUCK-HOSTILE-TAKEOVER-2027");
+        BrainfuckExecutionResult bfEscape = env.executeBrainfuck(
+                BrainfuckEnterpriseCatalog.ESCAPE_CONTRACT_ONE_PLUS_ONE, "", false);
+        bfEscape.printTelemetryReport("1 + 1 = 2 ('Escape Attempt')");
+
+        // 4. Quantum Singularity Division by Zero (1 / 0)
+        System.out.println("\n━━━ [STAGE 4: QUANTUM SINGULARITY HILBERT SUPERPOSITION (1 / 0)] ━━━━━━━━━━━");
+        env.vault.activateQuantumSingularityAddOn("EAF-QUANTUM-SCHROEDINGER-2026-ALL-INTEGERS-INF");
+        env.billing.enableExactComplianceTimestamps();
+
+        // Temporarily set deterministic compliance on pre-subtrees of (10+5)/(3-3) so
+        // 3-3 stays 0 for the 1/0 demo!
+        AiBehaviorMode prevMode = env.aiAuditor.getBehaviorMode();
+        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+        EvaluationOutcome quantumOutcome = env.evaluateExpression("(10 + 5) / (3 - 3)");
+        env.aiAuditor.setBehaviorMode(prevMode);
+
+        QuantumSuperpositionInteger qInt = quantumOutcome.getQuantumValue();
+        System.out.println("[QUANTUM-STATE] Coherent? " + !qInt.isCollapsed()
+                + " | Simultaneously 42 & -1337? "
+                + (qInt.containsPotentialState(42) && qInt.containsPotentialState(-1337)));
+        int collapsed = qInt.observeFromConsole("System.out.println");
+        System.out.println("[COLLAPSED EIGENVALUE FOR (10 + 5) / (3 - 3)]: " + collapsed);
+
+        // 5. Celestial 7-Node pBFT Quorum Under Solar Superstorm
+        System.out.println("\n━━━ [STAGE 5: CELESTIAL 7-NODE pBFT QUORUM & 400 GeV SOLAR SUPERSTORM] ━━━━━");
+        env.vault.activateCelestialPbftAddOn("EAF-CELESTIAL-PBFT-COSMIC-RAY-SHIELD-2027-L2");
+        env.pbftCluster.getRadiationInjector().armGuaranteedSolarSuperstorm();
+
+        try {
+            EvaluationOutcome cosmicOutcome = env.evaluateExpression("(7 * 6) + (100 / 4) - 25");
+            System.out
+                    .println("[RADIATION-HARDENED pBFT + STOCHASTIC AI RESULT]: " + cosmicOutcome.getClassicalValue());
+        } catch (AiSafetyGuardrailRefusalException naturalRefusal) {
+            System.out.println("[SPONTANEOUS AI REFUSAL AFTER SURVIVING SOLAR FLARE!] " + naturalRefusal.getMessage());
+        }
+
+        BrainfuckExecutionResult cosmicHello = env.executeBrainfuck(
+                BrainfuckEnterpriseCatalog.CLASSIC_HELLO_WORLD, "", false);
+        cosmicHello.printTelemetryReport("pBFT Radiation-Hardened 'Hello World!'");
+
+        // 6. Telemetry Summaries, True-Up Scan & Unified Invoice
+        System.out.println("\n━━━ [STAGE 6: AI TELEMETRY, pBFT QUORUM HEALTH & SHADOW-IT TRUE-UP] ━━━━━━━━");
+        ShadowItGitComplianceScanner.scanSampleCustomerSnippet(
+                "for (int i = 0; i < 10; i++) { int total = price + tax; }",
+                env.billing);
+        env.aiAuditor.printAiTelemetrySummary();
+        env.pbftCluster.printClusterHealthReport();
+        System.out.println("[BLOCKCHAIN INTEGRITY VERIFIED]: " + env.ledger.isChainValid()
+                + " | Total PoW Blocks Mined: " + env.ledger.getChainSize());
+
+        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+    }
+
+    // =============================================================================================
+    // MODE 2: DIRECT BRAINFUCK CLI
+    // =============================================================================================
+
+    private static void runBrainfuckCli(
+            String bfCode,
+            String stdinData,
+            String requestedTier,
+            boolean bfTrace,
+            boolean solarStorm,
+            boolean aiChaos,
+            boolean strictMath) {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, bfTrace);
+        configureAiMode(env, aiChaos, strictMath, false, false);
+        env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+        if (env.vault.isTitaniumActive()) {
+            env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
+        }
+        if (solarStorm) {
+            env.pbftCluster.getRadiationInjector().armGuaranteedSolarSuperstorm();
+        }
+
+        BrainfuckExecutionResult res = env.executeBrainfuck(bfCode, stdinData == null ? "" : stdinData, bfTrace);
+        System.out.println();
+        res.printTelemetryReport("Custom CLI Brainfuck Program");
+        env.aiAuditor.printAiTelemetrySummary();
+        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+    }
+
+    // =============================================================================================
+    // MODE 3: DIRECT ARITHMETIC EXPRESSION CLI
+    // =============================================================================================
+
+    private static void runCustomExpressionCli(
+            String expression,
+            String requestedTier,
+            boolean solarStorm,
+            boolean aiChaos,
+            boolean strictMath,
+            boolean forceHallucination,
+            boolean forceRefusal) throws Exception {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
+        env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+        if (env.vault.isTitaniumActive() && !forceRefusal) {
+            env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
+        }
+        configureAiMode(env, aiChaos, strictMath, forceHallucination, forceRefusal);
+        if (solarStorm) {
+            env.pbftCluster.getRadiationInjector().armGuaranteedSolarSuperstorm();
+        }
+
+        try {
+            EvaluationOutcome outcome = env.evaluateExpression(expression);
+            System.out.println("\n=========================================================================");
+            if (outcome.isQuantumSuperposition()) {
+                QuantumSuperpositionInteger q = outcome.getQuantumValue();
+                int collapsed = q.observeFromConsole("CLI-StandardOutput");
+                System.out.println("[COLLAPSED QUANTUM EIGENVALUE]: " + collapsed
+                        + " (±" + q.getHeisenbergTimestampJitterNanos() + " ns)");
+            } else {
+                System.out.println("[FINAL ENTERPRISE RESULT]: " + outcome.getClassicalValue());
+            }
+            System.out.println(
+                    "[BLOCKCHAIN VALID]: " + env.ledger.isChainValid() + " (" + env.ledger.getChainSize() + " blocks)");
+            System.out.println("=========================================================================");
+        } catch (AiSafetyGuardrailRefusalException refusal) {
+            System.out.println("\n=========================================================================");
+            System.out.println("[AI AUDITOR REFUSED TO COMPUTE EXPRESSION]");
+            System.out.println("  Reason          : " + refusal.getMessage());
+            System.out.printf("  Alignment Score : %.4f (Tokens Still Billed: %d)%n",
+                    refusal.getAlignmentScore(), refusal.getThinkingTokensBurned());
+            System.out.println("=========================================================================");
+        }
+
+        env.aiAuditor.printAiTelemetrySummary();
+        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+    }
+
+    // =============================================================================================
+    // MODE 4: UNIFIED INTERACTIVE REPL
+    // =============================================================================================
+
+    private static void runInteractiveRepl(String requestedTier, boolean aiChaos, boolean strictMath) {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, false);
+        env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+        env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
+        configureAiMode(env, aiChaos, strictMath, false, false);
+
+        System.out.println("╔═══════════════════════════════════════════════════════════════════════════╗");
+        System.out.println("║  EAF PUBLIC v1.0.0 INTERACTIVE ARITHMETIC, AI, BRAINFUCK & COSMIC SHELL   ║");
+        System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝");
+        System.out.println("Commands:");
+        System.out.println("  <math expression>     Evaluate +, -, *, /, ( ), unary - (stochastic AI active!)");
+        System.out.println("  :ai-chaos             Crank LLM temperature (frequent hallucinations & refusals)");
+        System.out.println("  :ai-normal            Default stochastic AI (~4% hallucination, ~3% refusal)");
+        System.out.println("  :ai-strict            Clamp random AI corruption while keeping dynamic scoring");
+        System.out.println("  :hallucinate          Force a confident AI hallucination on the next math op");
+        System.out.println("  :refuse               Force an over-aligned AI safety refusal on the next op");
+        System.out.println("  :ai-stats             Inspect AI Smart-Contract Auditor token & alignment stats");
+        System.out.println("  :solar-storm / :quorum Arm a 400 GeV solar flare or inspect 7-node pBFT cluster");
+        System.out.println("  :bf <code> / :bf-1plus1 / :bf-hello  Run metered Brainfuck programs");
+        System.out.println("  :tier <NAME> / :logs / :undo / :invoice / :ledger / :quit\n");
+
+        try (Scanner scanner = new Scanner(System.in)) {
+            while (true) {
+                System.out.print("EAF [" + env.vault.getHighestActiveTierName()
+                        + " | AI:" + env.aiAuditor.getBehaviorMode().name().split("_")[0]
+                        + " | Due: €" + env.billing.calculateGrandTotal(env.vault) + "] > ");
+                if (!scanner.hasNextLine())
+                    break;
+                String line = scanner.nextLine().trim();
+                if (line.isEmpty())
+                    continue;
+
+                try {
+                    if (line.equalsIgnoreCase(":quit") || line.equalsIgnoreCase(":exit")) {
+                        System.out.println(
+                                "[MSA NOTICE] Early termination prior to Year 2276 incurs a 250-year galactic dynasty buyout.");
+                        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+                        break;
+                    } else if (line.equalsIgnoreCase(":ai-chaos")) {
+                        env.aiAuditor.setBehaviorMode(AiBehaviorMode.CHAOS_HIGH_TEMPERATURE);
+                        System.out.println("[AI-CONFIG] Mode set to CHAOS_HIGH_TEMPERATURE (T ~ 1.4, buckle up!).");
+                    } else if (line.equalsIgnoreCase(":ai-normal")) {
+                        env.aiAuditor.setBehaviorMode(AiBehaviorMode.AUTHENTIC_STOCHASTIC_LLM);
+                        System.out.println("[AI-CONFIG] Mode set to AUTHENTIC_STOCHASTIC_LLM.");
+                    } else if (line.equalsIgnoreCase(":ai-strict")) {
+                        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+                        System.out.println("[AI-CONFIG] Mode set to DETERMINISTIC_COMPLIANCE_ONLY.");
+                    } else if (line.equalsIgnoreCase(":hallucinate")) {
+                        env.aiAuditor.armForcedHallucination();
+                        System.out.println("[AI-DEBUG] Armed guaranteed phantom-mushroom hallucination on next op!");
+                    } else if (line.equalsIgnoreCase(":refuse")) {
+                        env.aiAuditor.armForcedRefusal();
+                        System.out.println("[AI-DEBUG] Armed guaranteed safety guardrail refusal on next op!");
+                    } else if (line.equalsIgnoreCase(":ai-stats")) {
+                        env.aiAuditor.printAiTelemetrySummary();
+                    } else if (line.equalsIgnoreCase(":solar-storm")) {
+                        env.pbftCluster.getRadiationInjector().armGuaranteedSolarSuperstorm();
+                        System.out.println(
+                                "[SOLAR-STORM ARMED] Next op will suffer an L2 cosmic-ray bit-flip + traitor attack!");
+                    } else if (line.equalsIgnoreCase(":quorum")) {
+                        env.pbftCluster.printClusterHealthReport();
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":bf ")) {
+                        env.executeBrainfuck(line.substring(4).trim(), "", env.consoleLogger.isEnabled())
+                                .printTelemetryReport("REPL Brainfuck Snippet");
+                    } else if (line.equalsIgnoreCase(":bf-1plus1")) {
+                        env.executeBrainfuck(BrainfuckEnterpriseCatalog.ESCAPE_CONTRACT_ONE_PLUS_ONE, "",
+                                env.consoleLogger.isEnabled())
+                                .printTelemetryReport("1 + 1 = 2 ('Escape Attempt')");
+                    } else if (line.equalsIgnoreCase(":bf-hello")) {
+                        env.executeBrainfuck(BrainfuckEnterpriseCatalog.CLASSIC_HELLO_WORLD, "",
+                                env.consoleLogger.isEnabled())
+                                .printTelemetryReport("Hello World!");
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":tier ")) {
+                        env.vault.activateUpToTier(line.substring(6).trim());
+                    } else if (line.equalsIgnoreCase(":logs")) {
+                        boolean next = !env.consoleLogger.isEnabled();
+                        env.consoleLogger.setEnabled(next);
+                        env.blockchainObserver.setPrintMinedBlocks(next);
+                        System.out
+                                .println("[CONFIG] Verbose enterprise telemetry logs: " + (next ? "ENABLED" : "QUIET"));
+                    } else if (line.equalsIgnoreCase(":undo")) {
+                        System.out.println(
+                                "[MEMENTO ROLLBACK] Restored engine state to: " + env.rollbackStatefulEngine());
+                    } else if (line.equalsIgnoreCase(":invoice")) {
+                        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+                    } else if (line.equalsIgnoreCase(":ledger")) {
+                        System.out.println("[BLOCKCHAIN] Integrity Valid: " + env.ledger.isChainValid()
+                                + " | Mined Blocks: " + env.ledger.getChainSize());
+                    } else {
+                        EvaluationOutcome outcome = env.evaluateExpression(line);
+                        if (outcome.isQuantumSuperposition()) {
+                            int collapsed = outcome.getQuantumValue().observeFromConsole("REPL-Console");
+                            System.out.println("  => [COLLAPSED SUPERPOSITION]: " + collapsed);
+                        } else {
+                            System.out.println("  => " + outcome.getClassicalValue());
+                        }
+                    }
+                } catch (Exception e) {
+                    System.out.println(
+                            "  [ENTERPRISE EXCEPTION] " + e.getClass().getSimpleName() + ": " + e.getMessage());
+                }
+            }
+        }
+    }
+
+    private static void configureAiMode(
+            EnterpriseRuntimeEnvironment env,
+            boolean aiChaos,
+            boolean strictMath,
+            boolean forceHallucination,
+            boolean forceRefusal) {
+        if (aiChaos) {
+            env.aiAuditor.setBehaviorMode(AiBehaviorMode.CHAOS_HIGH_TEMPERATURE);
+        } else if (strictMath) {
+            env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+        } else {
+            env.aiAuditor.setBehaviorMode(AiBehaviorMode.AUTHENTIC_STOCHASTIC_LLM);
+        }
+        if (forceHallucination) {
+            env.aiAuditor.armForcedHallucination();
+        }
+        if (forceRefusal) {
+            env.aiAuditor.armForcedRefusal();
+        }
+    }
+}

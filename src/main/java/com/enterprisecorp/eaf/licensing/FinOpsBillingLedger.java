@@ -1,0 +1,124 @@
+package com.enterprisecorp.eaf.licensing;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class FinOpsBillingLedger {
+    private static final BigDecimal BLOCKCHAIN_GAS_FLAT_RATE = new BigDecimal("499.00");
+    private static final BigDecimal AI_INSURANCE_MONTHLY_FEE = new BigDecimal("1200.00");
+    private static final BigDecimal ARCHITECTURE_ALIGNMENT_RATE = new BigDecimal("0.18");
+    private static final BigDecimal STATUTORY_VAT_RATE = new BigDecimal("0.19");
+
+    private final List<BillingLineItem> overageItems = new ArrayList<>();
+    private final int provisionedVcpus = 4;
+    private boolean heisenbergComplianceSurchargeActive = false;
+
+    public void enableExactComplianceTimestamps() {
+        if (!heisenbergComplianceSurchargeActive) {
+            this.heisenbergComplianceSurchargeActive = true;
+            System.out.println("[FINOPS-ALERT] Exact Value + Exact Nanosecond Audit Timestamp requested! Heisenberg Uncertainty Surcharge triggered (vCPU multiplier 2x).");
+        }
+    }
+
+    public boolean isHeisenbergComplianceSurchargeActive() {
+        return heisenbergComplianceSurchargeActive;
+    }
+
+    public void recordCharge(String category, BigDecimal amountEur, String detail) {
+        overageItems.add(new BillingLineItem(category, amountEur, detail));
+    }
+
+    public int getEffectiveBilledVcpus(EnterpriseLicenseVault vault) {
+        // Celestial pBFT multiplies base vCPUs by 7 replicas across orbital/bunker zones!
+        int replicaMultiplier = vault.isCelestialPbftActive() ? 7 : 1;
+        int heisenbergMultiplier = heisenbergComplianceSurchargeActive ? 2 : 1;
+        return provisionedVcpus * replicaMultiplier * heisenbergMultiplier;
+    }
+
+    public BigDecimal calculateOverageSubtotal() {
+        return overageItems.stream()
+                .map(BillingLineItem::getAmountEur)
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public BigDecimal calculateGrandTotal(EnterpriseLicenseVault vault) {
+        BigDecimal baseLicense = vault.getMonthlyBaseRatePerVcpu()
+                .multiply(BigDecimal.valueOf(getEffectiveBilledVcpus(vault)));
+        BigDecimal overages = calculateOverageSubtotal();
+        BigDecimal insurance = vault.isAiHallucinationInsuranceActive() ? AI_INSURANCE_MONTHLY_FEE : BigDecimal.ZERO;
+        BigDecimal gasFee = vault.isPlatinumActive() ? BLOCKCHAIN_GAS_FLAT_RATE : BigDecimal.ZERO;
+
+        BigDecimal netSubtotal = baseLicense.add(overages).add(insurance).add(gasFee);
+        BigDecimal alignmentFee = netSubtotal.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal preTax = netSubtotal.add(alignmentFee);
+        BigDecimal vat = preTax.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
+        return preTax.add(vat).setScale(2, RoundingMode.HALF_UP);
+    }
+
+    public void printItemizedEnterpriseInvoice(EnterpriseLicenseVault vault, int minedBlockchainBlocks) {
+        Map<String, BigDecimal> groupedSums = new LinkedHashMap<>();
+        Map<String, Integer> groupedCounts = new LinkedHashMap<>();
+        for (BillingLineItem item : overageItems) {
+            groupedSums.merge(item.getCategory(), item.getAmountEur(), BigDecimal::add);
+            groupedCounts.merge(item.getCategory(), 1, Integer::sum);
+        }
+
+        int effectiveVcpus = getEffectiveBilledVcpus(vault);
+        BigDecimal basePerVcpu = vault.getMonthlyBaseRatePerVcpu();
+        BigDecimal baseTotal = basePerVcpu.multiply(BigDecimal.valueOf(effectiveVcpus)).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal overageTotal = calculateOverageSubtotal();
+        BigDecimal insurance = vault.isAiHallucinationInsuranceActive()
+                ? AI_INSURANCE_MONTHLY_FEE
+                : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+        BigDecimal gasFee = vault.isPlatinumActive()
+                ? BLOCKCHAIN_GAS_FLAT_RATE
+                : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
+
+        BigDecimal netVolume = baseTotal.add(overageTotal).add(insurance).add(gasFee);
+        BigDecimal alignmentFee = netVolume.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal taxableAmount = netVolume.add(alignmentFee);
+        BigDecimal vat = taxableAmount.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
+        BigDecimal grandTotal = taxableAmount.add(vat);
+
+        String vcpuExplanation = effectiveVcpus + " vCPUs (4 base"
+                + (vault.isCelestialPbftActive() ? " x 7 pBFT" : "")
+                + (heisenbergComplianceSurchargeActive ? " x 2 Heisenberg" : "") + ")";
+
+        System.out.println("\n╔═══════════════════════════════════════════════════════════════════════════╗");
+        System.out.println("║      EAF OFFICIAL ENTERPRISE FINOPS & OVERAGE INVOICE (MSA ANNEX IV)      ║");
+        System.out.println("╠═══════════════════════════════════════════════════════════════════════════╣");
+        System.out.printf("║ Active Subscription Tier : %-46s ║%n", vault.getHighestActiveTierName());
+        System.out.printf("║ Minimum Contract Lock-In : %-46s ║%n", vault.getContractLockInTerm());
+        System.out.printf("║ Billed vCPU Allocation   : %-46s ║%n", vcpuExplanation);
+        System.out.println("╠───────────────────────────────────────────────────────────────────────────╣");
+        System.out.printf("║ %-52s %20s ║%n", "Base vCPU Subscription (" + effectiveVcpus + " x €" + basePerVcpu + ")", "€" + baseTotal);
+        if (vault.isPlatinumActive()) {
+            System.out.printf("║ %-52s %20s ║%n", "Mandatory Blockchain Gas Flat-Rate (" + minedBlockchainBlocks + " blocks)", "€" + gasFee);
+        }
+        if (vault.isAiHallucinationInsuranceActive()) {
+            System.out.printf("║ %-52s %20s ║%n", "AI Hallucination & Halting-Problem Insurance", "€" + insurance);
+        }
+        System.out.println("╠─── Usage-Based Micropayments, Esoteric & Cosmic-Ray Fees ─────────────────╣");
+        if (groupedSums.isEmpty()) {
+            System.out.printf("║ %-52s %20s ║%n", "No usage overages recorded", "€0.00");
+        } else {
+            for (Map.Entry<String, BigDecimal> entry : groupedSums.entrySet()) {
+                String label = entry.getKey() + " (x" + groupedCounts.get(entry.getKey()) + ")";
+                if (label.length() > 52) label = label.substring(0, 49) + "...";
+                System.out.printf("║ %-52s %20s ║%n", label, "€" + entry.getValue().setScale(2, RoundingMode.HALF_UP));
+            }
+        }
+        System.out.println("╠───────────────────────────────────────────────────────────────────────────╣");
+        System.out.printf("║ %-52s %20s ║%n", "Net License & Usage Volume", "€" + netVolume);
+        System.out.printf("║ %-52s %20s ║%n", "Enterprise Architecture Alignment Fee (18%)", "€" + alignmentFee);
+        System.out.printf("║ %-52s %20s ║%n", "Statutory Value-Added Tax (19% MwSt./VAT)", "€" + vat);
+        System.out.println("╠═══════════════════════════════════════════════════════════════════════════╣");
+        System.out.printf("║ %-52s %20s ║%n", "TOTAL AMOUNT DUE IMMEDIATELY (NET 0 DAYS)", "€" + grandTotal);
+        System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝");
+    }
+}

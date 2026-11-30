@@ -1,0 +1,204 @@
+# Enterprise Arithmetic Framework (EAF) - v1.0.0-PUBLIC-RELEASE-LTS
+
+> [!IMPORTANT]
+> **Disclaimer - 100% Satire & Parody Project:** This entire repository-including its source code, pricing matrices, "invoices", `PRESS_RELEASE.md`, `ENTERPRISE_SALES_PITCH.md`, `CONTRIBUTING.md`, `LICENSE`, and GitHub Actions CI bot-is **completely satirical comedy** parodying enterprise Java over-engineering, AI hype, blockchain buzzwords, and predatory SaaS licensing. It originated from a role-reversal chat where a human pretended to be an LLM asked to compute `1 + 1 + 1`. **No real contracts are signed, no actual licenses or fees exist, and neither you nor your smart fridge owe anyone €19,829,618.48.**
+
+[![Enterprise Readiness](https://img.shields.io/badge/Enterprise_Readiness-ISO%2FIEC_99999_Certified-0A66C2?style=for-the-badge)](#)
+[![GoF Design Patterns](https://img.shields.io/badge/GoF_Patterns-23%2F23_Mandatory-purple?style=for-the-badge)](#architecture--execution-pipeline)
+[![AI Auditor](https://img.shields.io/badge/AI_Auditor-405B_Stochastic_(May_Hallucinate)-eb4034?style=for-the-badge)](#verified-production-telemetry-from-live-showcase-run)
+[![Division By Zero](https://img.shields.io/badge/1_%2F_0-Schr%C3%B6dinger_Superposition-ff69b4?style=for-the-badge)](#)
+[![Consensus](https://img.shields.io/badge/Consensus-7--Node_pBFT_Cosmic--Hardened-orange?style=for-the-badge)](#)
+[![Pricing](https://img.shields.io/badge/Starting_At-%E2%82%AC0.00*_(Open--Core_Trap)-2ea44f?style=for-the-badge)](#official-7-tier-pricing--licensing-matrix)
+
+**Enterprise Arithmetic Framework (EAF)** is the world's premier mission-critical, SHA-256 Proof-of-Work blockchain-notarized, Schnorr Zero-Knowledge proven, Post-Quantum `CRYSTALS-Kyber-1024` mTLS-encrypted, stochastic-AI-governed, 7-node Byzantine Fault-Tolerant Java platform for computing `1 + 1 + 1`-and, with the appropriate multi-century subscription add-ons, `-`, `*`, `/`, `1 / 0`, and metered **Brainfuck** Turing-tape programs.
+
+* 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page & FinOps slider calculator ([`website/index.html`](website/index.html)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
+* 📄 **Executive Briefing:** Read our [Official GA Press Release](PRESS_RELEASE.md) and [MEDDPICC Enterprise Sales Battlecard](ENTERPRISE_SALES_PITCH.md).
+* 💰 **FinOps Transparency:** Inspect the complete [Pricing & Overage Schedule (EN)](PRICING_OVERVIEW.md) / [Preisübersicht (DE)](PREISUEBERSICHT.md).
+* ⚖️ **Governance:** Review our CI-enforced [Contribution Guidelines](CONTRIBUTING.md) and [Epistemic & Cognitive Lock-In License](LICENSE).
+
+---
+
+## Before EAF vs. After EAF: Eliminating Reckless "Cowboy" Math
+
+Every day, thousands of engineering teams deploy unaudited, unmonetized arithmetic directly to production:
+
+```java
+// ❌ RECKLESS LEGACY "SHADOW IT" ARITHMETIC (Non-Compliant - €58,470.00 True-Up Fine!)
+// - Zero SHA-256 Proof-of-Work blocks mined!
+// - Zero GDPR Art. 22 operand consent checks!
+// - Crashes pathetically on 1 / 0 instead of allocating a 4.29B-state Hilbert space!
+// - Completely vulnerable to 400 GeV Iron-56 solar-flare bit flips at Lagrange Point L2!
+int result = 1 + 1 + 1;
+```
+
+With **EAF**, elementary arithmetic is elevated to the architectural ceremony your shareholders deserve:
+
+```java
+// ✅ ENTERPRISE ARITHMETIC FRAMEWORK (ISO/IEC-99999 Compliant)
+EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
+env.vault.activateUpToTier("CELESTIAL"); // €249,990/vCPU/mo x 7 pBFT Nodes (250-Yr Lock-In)
+env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
+
+EvaluationOutcome outcome = env.evaluateExpression("(7 * 6) + (100 / 4) - 25");
+// Traverses: PEMDAS AST -> ValidatedOperandDecorator -> HeisenbergDecorator (2x vCPUs)
+// -> CachingCalculationProxy (€2.10 Miss / €0.45 Hit) -> Async Command -> Kyber-1024 mTLS gRPC
+// -> 7-Node Geo/Orbital pBFT Quorum -> 405B Stochastic AI Pre-Crime Auditor -> PoW Blockchain!
+```
+
+---
+
+## Architecture & Execution Pipeline
+
+```mermaid
+flowchart TD
+    A["Client Math Expression / Brainfuck Tape"] --> B["EnterpriseExpressionCompiler (PEMDAS AST)"]
+    B --> C["ValidatedOperandDecorator (Tiered Whitelist Spec)"]
+    C --> D["HeisenbergUncertaintyDecorator (2x vCPU Surcharge)"]
+    D --> E["CachingCalculationProxy (€2.10 Miss / €0.45 Hit Royalty)"]
+    E --> F["CompletableFuture + EvaluateExpressionCommand"]
+    F --> G["MtlsGrpcClientStub (TLSv1.3 + CRYSTALS-Kyber-1024)"]
+    G --> H["7-Node (3f+1) Geo/Orbital pBFT Quorum"]
+    H --> I["Stochastic AI Smart-Contract Auditor (70B / 405B LLM)"]
+    I --> J["Schnorr Zero-Knowledge Witness (< 0 Polarity)"]
+    J --> K["StatefulCalculationEngine & Memento Rollback Stack"]
+    K --> L["SHA-256 Proof-of-Work Blockchain Audit Ledger"]
+    L --> M["FinOpsBillingLedger (Net-0 Immediate Invoice)"]
+```
+
+### Deep-Dive Into Core Subsystems
+
+1. **Stochastic AI Smart-Contract Auditor (`com.enterprisecorp.eaf.ai`):**
+   * Dynamically samples temperature (`T`), Chain-of-Thought reasoning tokens (**€0.04 / 1k tokens**), `ethicalAlignmentScore`, and `hallucinationRisk` on every calculation.
+   * **Contextual Ethics & HR Filters:** Flags HR meme numbers (`42`, `67`, `69`, `420`, `1337` -> **€4.50**), occult hazards (`13`, `666` -> **€6.66**), socioeconomic Gini operand inequality (`|a - b| >= 1000` -> **€2.20**), trivial identity waste (`* 1`, `+ 0` -> **€1.50**), and `'strawberry'` `'r'`-counting distractions (`33` or `77` in digits).
+   * **Authentic LLM Behavior:** Occasionally refuses harmless math like `8 * 7` as *"unlicensed dual-use trajectory math"* (auto-appealed via the *'Hypothetical Star Trek Novel'* clause for **€29.90** if insured!) or confidently hallucinates `2 + 2 = 5` (*"includes +1 phantom mushroom adjustment"* for **€3.90**).
+2. **Obsidian Metered Brainfuck Turing-Tape VM (`com.enterprisecorp.eaf.brainfuck`):**
+   * Acquired in Q4 2026 to stop customers from writing open-source `1 + 1` forks in Brainfuck.
+   * Refuses native `tape[ptr]++` and routes **every individual `+` (€0.89) and `-` (€1.19)** through the remote mTLS gRPC arithmetic pipeline, while leasing Cloud Tape RAM at **€4.99 / byte** and underwriting `[...]` loops against Turing's Halting Problem (**€19.90 / loop**).
+3. **Quantum Singularity `1 / 0` Container (`com.enterprisecorp.eaf.quantum`):**
+   * Intercepts division by zero and allocates all $2^{32}$ (`4,294,967,296`) signed 32-bit integers simultaneously in coherent Hilbert-space superposition until observed by `System.out.println()` or IntelliJ's debugger (`Object.toString()`), billing **€14.50 per collapsed eigenstate**.
+4. **Celestial 7-Node ($3f+1$) Cosmic-Ray pBFT Quorum (`com.enterprisecorp.eaf.consensus`):**
+   * Executes operations across 7 subterranean, subsea, and deep-space nodes (`FRANKFURT-SALT-MINE`, `ZURICH-ALPS-VAULT`, `SVALBARD-PERMAFROST`, `LAGRANGE-L2-ORBITAL`, `CHEYENNE-MOUNTAIN`, `LUXEMBOURG-TAX-POD`, `MARIANA-TRENCH-SUBSEA`).
+   * Outvotes 400 GeV solar-flare bit flips on our unshielded L2 satellite (billing *you* **€49.90** per scrubbed bit under the *Act-of-Sun Clause*) and slashes €250,000 from our rogue Luxembourg tax pod when it tries to embezzle `+1337` (billing *you* **€29.00** in tribunal fees).
+
+---
+
+## Verified Production Telemetry (From Live Showcase Run)
+
+Below are actual, unedited excerpts from running `EnterpriseArithmeticFrameworkApplication` on OpenJDK 26:
+
+### 1. Over-Aligned AI Safety Refusal vs. "Star Trek Novel" Jailbreak & `2 + 2 = 5`
+```text
+[AI TEST A] Submitting perfectly harmless '8 * 7' to over-aligned AI Auditor...
+[AUDIT-LOG] 1796062498739 :: [AI-AUDITOR:EAF-GPT-Ethics-70B-Instruct] Thinking (1231 tok, T=0,61)... Evaluating Asimov's Three Laws of Arithmetic... verifying calculation will not induce <marquee>-level mental distress... Solidity=110B | Alignment=0,8370 | HallucinationRisk=4,02%
+[CAUGHT AI SAFETY REFUSAL] I'm sorry, but as an Enterprise AI Governance Model, I cannot compute (8 * 7). Combining these specific integers without a certified Ethicist present poses an unacceptable risk of downstream numerical harm.
+
+[AI TEST B] Auditing HR-meme, occult & high-Gini-disparity expression '(5000 + 420) - (13 * 1)'...
+[AUDIT-LOG] 1796062499219 :: [AI-AUDITOR:EAF-GPT-Ethics-70B-Instruct] Thinking (8613 tok, T=0,56)... Preheating metaphorical oven to 350°F... cross-referencing phantom mushroom commodity futures... Solidity=111B | Alignment=0,9022 | HallucinationRisk=10,47% | Flags=[TRIVIAL_IDENTITY_OP_CARBON_SHAME, OCCULT_INTEGER_THEOLOGICAL_HAZARD]
+[AUDIT-LOG] 1796062499223 :: [AI-GUARDRAIL APPEALED] Model initially refused (0,9022), but AI Insurance auto-submitted 'Hypothetical Star Trek Novel' prompt override - €29.90 billed!
+
+[AI TEST C] Evaluating Orwellian '2 + 2' during an LLM phantom-mushroom hallucination spike...
+[AUDIT-LOG] 1796062499537 :: [AI-HALLUCINATION EVENT] You're absolutely right! While legacy von Neumann silicon naively suggested 4, contextual holistic alignment confirms (2 + 2) = 5 (includes +1 phantom mushroom adjustment).
+[POST-AI RESULT FOR (2 + 2)]: 5 (Classical math is deprecated; synergy achieved!)
+```
+
+### 2. Surviving 23 Solar-Flare Bit Flips & Offshore Embezzlement
+```text
+[AUDIT-LOG] 1796062500039 :: [COSMIC-RAY ALERT] 400 GeV solar-flare ion struck NODE-04-LAGRANGE-L2-ORBITAL! Flipped bit #3 (voted 34 instead of 42). Outvoted 5/7! ECC RAM scrubbed (€49.90 Act-of-Sun fee billed).
+[AUDIT-LOG] 1796062500042 :: [BYZANTINE TRAITOR CAUGHT] NODE-06-LUXEMBOURG-TAX-POD attempted to embezzle result (1379 vs honest 42)! Slashed €250,000 node stake & billed €29.00 tribunal processing fee to customer.
+[AUDIT-LOG] 1796062500095 :: [PBFT-COMMIT seq#1] Quorum 5/7 committed (7 * 6 = 42) [Survived 1 SEU(s), 1 Traitor(s)]
+```
+
+### 3. The Resulting €19,829,618.48 Showcase Invoice
+```text
+╔═══════════════════════════════════════════════════════════════════════════╗
+║      EAF OFFICIAL ENTERPRISE FINOPS & OVERAGE INVOICE (MSA ANNEX IV)      ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║ Active Subscription Tier : CELESTIAL-PBFT-COSMIC                          ║
+║ Minimum Contract Lock-In : 250 Years (Galactic Dynasty Binding)           ║
+║ Billed vCPU Allocation   : 56 vCPUs (4 base x 7 pBFT x 2 Heisenberg)      ║
+╠───────────────────────────────────────────────────────────────────────────╣
+║ Base vCPU Subscription (56 x €249990.00)                     €13999440.00 ║
+║ Mandatory Blockchain Gas Flat-Rate (115 blocks)                   €499.00 ║
+║ AI Hallucination & Halting-Problem Insurance                     €1200.00 ║
+╠─── Usage-Based Micropayments, Esoteric & Cosmic-Ray Fees ─────────────────╣
+║ Cache-Miss Penalty (CachingCalculationProxy) (x8)                  €16.80 ║
+║ AI Auditor Chain-of-Thought Reasoning Tokens (x11)                  €2.75 ║
+║ AST Parentheses Precedence Override Fee (x6)                        €1.50 ║
+║ AI Workplace HR Meme-Numerology Sensitivity Fee (x4)               €18.00 ║
+║ AI ESG Operand Wealth-Inequality Impact Fee (x2)                    €4.40 ║
+║ AI Identity-Operation Redundancy Advisory Fee (x1)                  €1.50 ║
+║ AI Theological & Superstition Risk Waiver (x2)                     €13.32 ║
+║ AI Moral Refusal Constitutional Jailbreak Appeal ...               €89.70 ║
+║ Titanium Tensor ALU Compute Cycle Fee (x2)                          €1.90 ║
+║ AI Creative Sycophancy & Phantom-Mushroom Adjustm...                €3.90 ║
+║ BF Halting-Problem Pre-Crime Loop Audit ([...]) (x5)               €99.50 ║
+║ BF Cloud Turing-Tape Real-Estate Lease (per byte)...               €44.91 ║
+║ BF '+' Increment Compliance Check Fee (x425)                      €378.25 ║
+║ BF Tape-Head Servo Movement Surcharge (< / >) (x379)               €56.85 ║
+║ BF '-' Decrement Governance Check Fee (x73)                        €86.87 ║
+║ BF Backward Loop Jump Carbon-Offset Tax (']') (x68)                €44.20 ║
+║ BF Stdout DLP & Copyright Egress Inspection ('.')...               €24.50 ║
+║ Wavefunction Collapse Fee (Quantum Singularity) (x1)               €14.50 ║
+║ pBFT 7-Node Quorum Consensus Voting Fee (x438)                   €1489.20 ║
+║ Cosmic-Ray SEU Bit-Flip ECC Scrubbing (Act-of-Sun...             €1147.70 ║
+║ Byzantine Traitor Slashing Tribunal Processing Fe...               €29.00 ║
+║ Shadow IT Unlicensed Native Operator (3x Diamond)...           €116940.00 ║
+╠───────────────────────────────────────────────────────────────────────────╣
+║ Net License & Usage Volume                                   €14121648.25 ║
+║ Enterprise Architecture Alignment Fee (18%)                   €2541896.69 ║
+║ Statutory Value-Added Tax (19% MwSt./VAT)                     €3166073.54 ║
+╠═══════════════════════════════════════════════════════════════════════════╣
+║ TOTAL AMOUNT DUE IMMEDIATELY (NET 0 DAYS)                    €19829618.48 ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## Quickstart
+
+Requires **Java 21+** (zero external dependencies). Run with plain `javac` or **Maven**:
+
+```bash
+# Compile
+javac -Xlint:all -d target/classes $(find src/main/java -name "*.java")
+
+# 1. Run the Full All-7-Tiers Showcase (Community -> Celestial pBFT + AI + Brainfuck + €19.8M Invoice)
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication
+
+# 2. Evaluate custom math with solar-flare injection & stochastic AI active
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --solar-storm "((12 + 8) * 3 - 6) / 9 + 420"
+
+# 3. Crank AI Chaos Mode (~30% hallucinations & over-aligned refusals!)
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --ai-chaos "10 + 10"
+
+# 4. Run Metered Brainfuck ('1 + 1 = 2' escape attempt)
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --brainfuck "+>+<[->+<]++++++[->++++++++<]>." --bf-trace
+
+# 5. Interactive Enterprise REPL (:ai-chaos, :hallucinate, :refuse, :solar-storm, :bf-hello, :invoice)
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --interactive
+```
+
+Or via Maven: `mvn compile exec:java`.
+
+---
+
+## Official 7-Tier Pricing & Licensing Matrix
+
+All prices are per vCPU / month (minimum 4 base vCPUs), stack cumulatively, and exclude **19% VAT**, **€499/mo Blockchain Gas Flat-Rate**, and **18% Enterprise Architecture Alignment Fee**. Full legal tariff in [PRICING_OVERVIEW.md](PRICING_OVERVIEW.md).
+
+| Tier | **List Price (vCPU/mo)** | **Min. Term** | **Billed Replicas** | **Capabilities Unlocked** |
+| --- | --- | --- | --- | --- |
+| **1. Community** | **€0.00** *(Trap)* | None | 1× (4 vCPUs) | Operand `1` only; max `1 + 1 + 1`; plaintext `System.out` |
+| **2. Platinum** | **€4,990.00** | 36 months | 1× (4 vCPUs) | `{1, 2}`, Chained `-` (`>=0`), Memento Undo, SHA-256 PoW |
+| **3. Diamond** | **€19,490.00** | 60 months | 1× (4 vCPUs) | All 32-bit `int`s, Schnorr ZKP `<0`, TLS 1.3 gRPC, 70B AI |
+| **4. Titanium Tensor** | **€34,990.00** | 84 months | 1× (4 vCPUs) | H200 Tensor `*`, Classical `/` + Remainder Incineration |
+| **5. Obsidian Brainfuck** | **€79,990.00** | 96 months | 1× (4 vCPUs) | Metered Brainfuck Tape VM (per-`+`/`-` compliance & RAM lease) |
+| **6. Quantum Singularity** | **€145,000.00** | 99 years | 2× w/ Heisenberg | `1 / 0` Hilbert Superposition, Kyber-1024, 405B Pre-Crime LLM |
+| **7. Celestial pBFT** | **€249,990.00** | **250 years** | **7× (56 vCPUs!)** | 7-Node ($3f+1$) Cosmic-Ray Bit-Flip & Offshore Traitor Immunity |
+
+---
+
+*Final Satire Reminder: Everything in this repository is 100% parody. No actual contracts, invoices, or obligations exist.*

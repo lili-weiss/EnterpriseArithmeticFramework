@@ -1,0 +1,9 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ .Release.Name }}-eaf-v8-pbft-pdb
+spec:
+  minAvailable: 5 # Strict 2f + 1 pBFT Supermajority Quorum
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eaf-celestial-pbft-worker

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package com.enterprise.eaf.v8.celestial;
+
+option java_multiple_files = true;
+option java_package = "com.enterprise.eaf.v8.celestial.grpc";
+
+service CelestialPbftArithmeticGrpcService {
+  // Executes arithmetic across 7 geo/orbital pBFT validator nodes (f = 2 fault tolerance)
+  rpc ExecuteRadiationHardenedQuorumCalculation (CosmicQuorumRequest) returns (CosmicQuorumResponse);
+}
+
+message CosmicQuorumRequest {
+  string transaction_id = 1;
+  string operator_symbol = 2;
+  int32 left_operand = 3;
+  int32 right_operand = 4;
+  string celestial_pbft_license_key = 5;
+}
+
+message CosmicQuorumResponse {
+  int32 supermajority_agreed_result = 1;
+  int32 agreeing_nodes = 2; // >= 5 out of 7
+  int32 cosmic_ray_bit_flips_scrubbed = 3;
+  int32 byzantine_traitor_nodes_slashed = 4;
+  double act_of_sun_surcharges_eur = 5;
+}

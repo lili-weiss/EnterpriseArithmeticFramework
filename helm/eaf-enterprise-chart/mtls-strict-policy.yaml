@@ -1,0 +1,11 @@
+apiVersion: security.istio.io/v1beta1
+kind: PeerAuthentication
+metadata:
+  name: eaf-celestial-v8-kyber1024-mtls-strict
+  namespace: mission-critical-arithmetic
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eaf-celestial-pbft-worker
+  mtls:
+    mode: STRICT

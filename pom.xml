@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.enterprisecorp.eaf</groupId>
+    <artifactId>enterprise-arithmetic-framework</artifactId>
+    <version>1.0.0-ENTERPRISE-LTS</version>
+    <packaging>jar</packaging>
+
+    <name>Enterprise Arithmetic Framework (EAF)</name>
+    <description>
+        Satirical mission-critical Java arithmetic platform featuring 23 GoF patterns,
+        blockchain Proof-of-Work auditing, Schnorr Zero-Knowledge Proofs, a stochastic
+        AI Smart-Contract Auditor, Quantum 1/0 superposition, a metered Brainfuck VM,
+        and 7-node Byzantine cosmic-ray consensus.
+    </description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>21</maven.compiler.release>
+        <exec.mainClass>com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication</exec.mainClass>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

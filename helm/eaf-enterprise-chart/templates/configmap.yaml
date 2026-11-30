@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-eaf-v8-cosmic-config
+data:
+  application.yaml: |
+    eaf:
+      version: "8.0.0-CELESTIAL-PBFT-COSMIC-SHIELD-LTS"
+      pbft:
+        quorum-nodes: 7
+        max-byzantine-faults: 2
+        quorum-voting-fee-eur: 3.40
+        act-of-sun-bitflip-scrubbing-eur: 49.90
+        byzantine-traitor-tribunal-eur: 29.00

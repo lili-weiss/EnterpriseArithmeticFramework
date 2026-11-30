@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-eaf-celestial-pbft-worker
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: eaf-celestial-pbft-worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: eaf-celestial-pbft-worker
+    spec:
+      containers:
+        - name: eaf-v8-radhard-jvm-container
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"

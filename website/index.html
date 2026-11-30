@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- MANDATORY per modern-web-guidance dark-mode: declare light & dark support early -->
+  <meta name="color-scheme" content="light dark">
+  <title>EnterpriseCorp (enterprisecorp.org) - Enterprise Arithmetic Framework (EAF)</title>
+  <meta name="description"
+    content="Stop trusting native CPU ADD instructions with your quarterly EBITDA. Blockchain-notarized, AI-audited, quantum-coherent, 7-node Byzantine Fault-Tolerant Java arithmetic.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Fake Scarcity & Procrastination Surcharge Countdown Bar -->
+  <aside class="scarcity-bar" aria-label="Limited license availability notice">
+    <div class="container scarcity-inner">
+      <span>
+        ⚡ <strong>EU-CENTRAL-1 INTEGER SHORTAGE:</strong> Only <strong>2 licenses</strong> of the constant
+        <code>2</code> left! <strong id="scarcity-viewers">47</strong> panicked CIOs viewing right now.
+      </span>
+      <span>
+        +18% Procrastination Tariff triggers in <span class="scarcity-timer" id="scarcity-countdown">04:59</span>
+      </span>
+    </div>
+  </aside>
+
+  <!-- Top Acquisition & Live Press Wire Ribbon -->
+  <aside class="top-banner" aria-label="Corporate acquisition announcement">
+    <div class="container top-banner-inner">
+      <span class="ticker-pill">LUX: EAFQ ▲ 420.69%</span>
+      <p class="top-banner-text">
+        <strong>BREAKING M&amp;A WIRE:</strong> EnterpriseCorp acquires global IP rights to all 8 ASCII tokens of
+        <code>Brainfuck</code> - closing the open-source <code>1 + 1</code> escape loophole.
+      </p>
+      <a href="newsroom.html" class="top-banner-link">Read Live Press Ticker &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- Responsive Site Header (modern-web-guidance navbar) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="EnterpriseCorp Home (enterprisecorp.org)">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="currentColor" />
+          <path d="M18 22h28v5H18zm0 15h28v5H18zm11.5-11.5h5v23h-5z" fill="#ffffff" />
+          <circle cx="49" cy="15" r="6" fill="#10b981" />
+        </svg>
+        <span class="brand-text">
+          <strong>EnterpriseCorp</strong>
+          <small>enterprisecorp.org</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="index.html" aria-current="page">Platform</a></li>
+          <li><a href="#calculator-section">FinOps Calculator</a></li>
+          <li><a href="#pricing-section">Pricing Matrix</a></li>
+          <li><a href="newsroom.html">Newsroom &amp; Wire</a></li>
+          <li><a href="internal-sales-deck-CONFIDENTIAL.html" class="leaked-nav-link">&#128274; Staff Intranet [LEAKED]</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com" class="btn btn-secondary js-github-link" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.11.79-.25.79-.56v-2.02c-3.2.7-3.87-1.39-3.87-1.39-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-5.2-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="btn btn-primary js-open-signup" data-preset-tier="CELESTIAL">
+          Lock In 250-Yr Contract
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            ISO/IEC-99999 Certified &bull; Post-Quantum Kyber-1024 &bull; 7-Node Cosmic pBFT
+          </p>
+          <h1 id="hero-heading">
+            Stop trusting native CPU <code>ADD</code> instructions with your quarterly EBITDA.
+          </h1>
+          <p class="hero-lead">
+            Every day, rogue developers execute naked, unmonetized <code>int x = a + b;</code> primitives in
+            production - zero SHA-256 Proof-of-Work blocks, zero GDPR Art.&nbsp;22 operand consent, and zero defense
+            against 400&nbsp;GeV solar-flare bit flips. Upgrade elementary arithmetic to <strong>Enterprise Arithmetic
+              Framework (EAF)</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn-mega-accept btn-lg js-open-signup" data-preset-tier="COMMUNITY">
+              Start €0.00 Open-Core Trap (Auto-Renews at €19.83M/mo) &rarr;
+            </button>
+            <a href="#calculator-section" class="btn btn-secondary btn-lg">
+              Calculate Monthly TCO
+            </a>
+            <a href="https://github.com" class="btn btn-ghost btn-lg js-github-link" target="_blank"
+              rel="noopener noreferrer">
+              Explore 23-Pattern Java Source
+            </a>
+          </div>
+          <p class="micro-trap-fineprint">
+            *By reading the integer <code>1</code> above with your biological eyes, you provisionally stipulate to MSA
+            Section&nbsp;2 ("Comprehension Lock-In"). <em>(Just kidding - 100% satirical project!)</em>
+          </p>
+
+          <dl class="hero-kpis" aria-label="Platform key metrics">
+            <div class="kpi-item">
+              <dt>GoF Patterns / Expression</dt>
+              <dd>23 / 23</dd>
+            </div>
+            <div class="kpi-item">
+              <dt>1 / 0 Hilbert Eigenstates</dt>
+              <dd>4.29B</dd>
+            </div>
+            <div class="kpi-item">
+              <dt>Max Contract Lock-In</dt>
+              <dd>250 Yrs</dd>
+            </div>
+            <div class="kpi-item">
+              <dt>Avg. Showcase Invoice</dt>
+              <dd>€19.83M</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Live Enterprise Telemetry Simulator -->
+        <div class="hero-terminal-card">
+          <div class="terminal-toolbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title" id="live-terminal-label">eaf-celestial-node-01 :: OpenJDK 26 ZGC</span>
+            <span class="terminal-fee-pill" id="terminal-live-bill">Accrued: €19,829,618.48</span>
+          </div>
+
+          <div class="terminal-preset-bar" role="group" aria-label="Simulate an Enterprise Calculation">
+            <button type="button" class="preset-chip is-active" data-demo="solar">
+              (7 * 6) + Solar Storm
+            </button>
+            <button type="button" class="preset-chip" data-demo="refusal">
+              8 * 7 (AI Refusal)
+            </button>
+            <button type="button" class="preset-chip" data-demo="synergy">
+              2 + 2 = 5 (AI Synergy)
+            </button>
+            <button type="button" class="preset-chip" data-demo="quantum">
+              15 / 0 (Quantum)
+            </button>
+            <button type="button" class="preset-chip" data-demo="brainfuck">
+              Brainfuck 1+1
+            </button>
+          </div>
+
+          <pre class="terminal-screen" role="region" aria-labelledby="live-terminal-label"
+            tabindex="0"><code id="terminal-code-output"></code></pre>
+        </div>
+      </div>
+
+      <!-- Trusted By Strip (Strictly Zero marquee Tags for Mental Safety!) -->
+      <div class="container trust-strip">
+        <p class="trust-label">LOCKED INTO NON-CANCELLABLE MULTI-CENTURY CONTRACTS WITH MISSION-CRITICAL APPLIANCE
+          FLEETS</p>
+        <ul class="trust-logos" aria-label="Fictional enterprise customers">
+          <li>SubZero IceDebt AG</li>
+          <li>SourdoughGeoCities ’98</li>
+          <li>Luxembourg TaxPod S.A.</li>
+          <li>Lagrange-L2 CryoCorp</li>
+          <li>Frankfurt SaltVault GmbH</li>
+          <li>Mariana Trench SAN</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Platform Architecture Pillars -->
+    <section id="platform-pillars" class="section-block" aria-labelledby="pillars-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">ARCHITECTURAL MAJESTY</p>
+          <h2 id="pillars-heading">Why compute in 0.3 nanoseconds for free when you can orchestrate a distributed
+            consensus event?</h2>
+          <p class="section-subtitle">
+            Every integer operation traverses seven enterprise compliance layers engineered to maximize auditability,
+            CPU utilization, and Net-0 recurring revenue.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-badge">23 GoF Patterns</div>
+            <h3>Zero-Primitive Java Ceremony</h3>
+            <p>
+              Replaces reckless <code>a + b</code> operators with a <code>ValidatedOperandDecorator</code>,
+              <code>HeisenbergUncertaintyDecorator</code>, <code>CachingCalculationProxy</code>,
+              <code>EvaluationVisitor</code>, and <code>StatefulCalculationEngine</code> Memento stack.
+            </p>
+            <p class="pillar-meta">Cache Miss: <strong>€2.10</strong> &bull; Cache Hit IP Royalty:
+              <strong>€0.45</strong></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-badge">405B Pre-Crime AI</div>
+            <h3>Stochastic AI Smart-Contract Auditor</h3>
+            <p>
+              Preheats a metaphorical 350°F oven, counts the letter <code>'r'</code>s in <code>"strawberry"</code>,
+              blocks <code>8 * 7</code> as dual-use trajectory math, flags HR meme numbers (<code>42</code>,
+              <code>420</code>), and upgrades <code>2 + 2</code> to a synergistic <code>5</code>.
+            </p>
+            <p class="pillar-meta">Picard Novel Jailbreak Appeal: <strong>€29.90 / refusal</strong></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-badge">Hilbert Heap</div>
+            <h3>Quantum Singularity <code>1 / 0</code></h3>
+            <p>
+              Eliminates <code>ArithmeticException: / by zero</code> by holding all 4,294,967,296 signed 32-bit integers
+              simultaneously in coherent superposition - right until IntelliJ's debugger calls <code>toString()</code>.
+            </p>
+            <p class="pillar-meta">Wavefunction Collapse Fee: <strong>€14.50 / hover</strong></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-badge">7-Node pBFT</div>
+            <h3>Cosmic-Ray &amp; Traitor Immunity</h3>
+            <p>
+              Replicates math across underground salt mines, the Mariana Trench, and our intentionally unshielded
+              Lagrange-L2 satellite. When the sun flips Bit #15 in space, you pay us to scrub its ECC RAM!
+            </p>
+            <p class="pillar-meta">Act-of-Sun Scrubbing: <strong>€49.90 / solar proton</strong></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-badge">Hostile IP Buyout</div>
+            <h3>Metered Brainfuck Tape VM</h3>
+            <p>
+              Tried escaping our 99-year contract by writing <code>1 + 1</code> in Brainfuck? We bought the language.
+              Every <code>+</code> and <code>-</code> executes over mTLS 1.3 gRPC while leasing Turing-tape Cloud Real
+              Estate per byte.
+            </p>
+            <p class="pillar-meta"><code>+</code> Check: <strong>€0.89</strong> &bull; Tape RAM: <strong>€4.99 /
+                byte</strong></p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-badge">Annual True-Up</div>
+            <h3>Shadow-IT Git Repository Bot</h3>
+            <p>
+              Continuously scans your organization's Git commits - and Pull Requests via GitHub Actions - for unlicensed
+              native <code>+</code>, <code>-</code>, or <code>i++</code> loop counters, issuing immediate Net-0
+              counter-invoices.
+            </p>
+            <p class="pillar-meta">Shadow-IT Fine: <strong>€58,470.00 / operator</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive FinOps TCO & Monthly Price Slider Calculator -->
+    <section id="calculator-section" class="section-block section-alt" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">INTERACTIVE FINOPS ESTIMATOR</p>
+          <h2 id="calc-heading">Configure Your Monthly Arithmetic Commitment</h2>
+          <p class="section-subtitle">
+            Adjust your calculation volume, accidental debugger hovers, and solar-weather exposure below to preview your
+            imaginary Net-0 Days SEPA Direct Debit invoice in real time.
+          </p>
+        </div>
+
+        <div class="calculator-layout">
+          <!-- Controls Column -->
+          <form class="calc-controls" id="finops-calc-form" aria-label="FinOps Monthly Cost Estimator">
+            <!-- Rigged Reverse-Discount Billing Cycle Switch (modern-web-guidance switch) -->
+            <div class="billing-cycle-trap">
+              <label for="chk-reverse-annual" style="display: flex; align-items: center; gap: 0.65rem; cursor: pointer; font-weight: 700;">
+                <input type="checkbox" id="chk-reverse-annual" switch checked>
+                <span>Pre-Pay 250-Yr Dynasty Escrow (<strong>SAVE -15%!</strong>)</span>
+              </label>
+              <span class="control-readout">+15% Escrow Custody Surcharge</span>
+            </div>
+
+            <div class="control-group">
+              <label for="tier-select" class="control-label">
+                <span>1. Cumulative Enterprise License Tier</span>
+                <span class="control-readout" id="tier-lockin-badge">250-Yr Lock-In</span>
+              </label>
+              <select id="tier-select" class="enterprise-select">
+                <option value="COMMUNITY">Community Edition - €0 / vCPU / mo (Open-Core Trap)</option>
+                <option value="PLATINUM">Platinum Tier - €4,990 / vCPU / mo (Unlocks '2' &amp; '-')</option>
+                <option value="DIAMOND">Diamond Tier - €19,490 / vCPU / mo (ZKP Negatives &amp; mTLS)</option>
+                <option value="TITANIUM">Titanium Tensor - €34,990 / vCPU / mo ('*' &amp; '/' Hazmat)</option>
+                <option value="OBSIDIAN">Obsidian Brainfuck - €79,990 / vCPU / mo (Metered Tape VM)</option>
+                <option value="QUANTUM">Quantum Singularity - €145,000 / vCPU / mo ('1 / 0' Hilbert)</option>
+                <option value="CELESTIAL" selected>Celestial pBFT - €249,990 / vCPU / mo (7x Quorum Nodes!)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="vcpu-slider">2. Provisioned Base vCPUs (Min. 4 per Pod)</label>
+                <output for="vcpu-slider" id="vcpu-output" class="slider-value-pill">4 base (56 billed)</output>
+              </div>
+              <input type="range" id="vcpu-slider" min="4" max="64" step="4" value="4">
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="calc-slider">3. Monthly Arithmetic Calculations</label>
+                <output for="calc-slider" id="calc-output" class="slider-value-pill">25,000 ops / mo</output>
+              </div>
+              <input type="range" id="calc-slider" min="100" max="500000" step="100" value="25000">
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="hover-slider">4. Accidental IntelliJ Debugger <code>toString()</code> Hovers
+                  (€14.50/ea)</label>
+                <output for="hover-slider" id="hover-output" class="slider-value-pill">120 hovers</output>
+              </div>
+              <input type="range" id="hover-slider" min="0" max="30000" step="10" value="120">
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="shadow-slider">5. Unlicensed Developer <code>i++</code> / <code>+</code> Operators Found in
+                  Git (€58,470/ea)</label>
+                <output for="shadow-slider" id="shadow-output" class="slider-value-pill">2 operators</output>
+              </div>
+              <input type="range" id="shadow-slider" min="0" max="100" step="1" value="2">
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="solar-slider">6. Unshielded Lagrange-L2 Solar-Flare Bit Flips (€49.90 Act-of-Sun/ea)</label>
+                <output for="solar-slider" id="solar-output" class="slider-value-pill">23 proton strikes</output>
+              </div>
+              <input type="range" id="solar-slider" min="0" max="200" step="1" value="23">
+            </div>
+
+            <fieldset class="addons-fieldset">
+              <legend>Mandatory-Optional Enterprise Governance Add-Ons</legend>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-heisenberg" checked>
+                <span><strong>Heisenberg Exact Value + Nanosecond Audit</strong> (Automatically doubles billed vCPUs
+                  2&times;)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-insurance" checked>
+                <span><strong>AI Hallucination &amp; 'Star Trek Novel' Appeal Insurance</strong> (€1,200.00 / mo)</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-physicist">
+                <span><strong>Dedicated On-Site Physicist to Slap Hands Off Debugger</strong> (€48,000.00 / mo)</span>
+              </label>
+            </fieldset>
+          </form>
+
+          <!-- Live Itemized Invoice Receipt -->
+          <div class="invoice-card" aria-live="polite">
+            <div class="invoice-header">
+              <div>
+                <p class="invoice-eyebrow">LIVE FINOPS PROFORMA (MSA ANNEX IV &amp; IX)</p>
+                <h3 id="invoice-tier-heading">CELESTIAL-PBFT-COSMIC</h3>
+              </div>
+              <span class="net0-badge">NET 0 DAYS</span>
+            </div>
+
+            <dl class="invoice-lines">
+              <div class="invoice-row">
+                <dt id="inv-label-base">Base vCPU Subscription (56 &times; €249,990)</dt>
+                <dd id="inv-val-base">€13,999,440.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Mandatory Blockchain Gas Flat-Rate</dt>
+                <dd id="inv-val-gas">€499.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Insurance &amp; On-Site Physicist Retainers</dt>
+                <dd id="inv-val-retainers">€1,200.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Calculation, Proxy, ZKP, Remainder &amp; pBFT Fees</dt>
+                <dd id="inv-val-ops">€0.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Debugger Wavefunction Collapse Fees (€14.50/ea)</dt>
+                <dd id="inv-val-hover">€1,740.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Act-of-Sun Cosmic-Ray ECC Scrubbing (€49.90/ea)</dt>
+                <dd id="inv-val-solar">€1,147.70</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Shadow-IT Native Operator True-Up (3&times; Diamond)</dt>
+                <dd id="inv-val-shadow">€116,940.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-escrow">
+                <dt>Reverse-Discount Escrow Custody Surcharge (+15%)</dt>
+                <dd id="inv-val-escrow">€0.00</dd>
+              </div>
+              <div class="invoice-row invoice-subtotal">
+                <dt>Net License &amp; Usage Volume</dt>
+                <dd id="inv-val-net">€0.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Enterprise Architecture Alignment Fee (18%)</dt>
+                <dd id="inv-val-align">€0.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Statutory Value-Added Tax (19% MwSt./VAT)</dt>
+                <dd id="inv-val-vat">€0.00</dd>
+              </div>
+            </dl>
+
+            <div class="invoice-grand-total">
+              <div>
+                <span class="grand-label">ESTIMATED MONTHLY TOTAL</span>
+                <strong class="grand-amount" id="inv-val-total">€22,984,593.91</strong>
+              </div>
+              <p class="invoice-lockin-note" id="inv-commitment-note">
+                Total 250-Year Dynasty Commitment: €68.95 Billion (Non-Cancellable)
+              </p>
+            </div>
+
+            <button type="button" class="btn btn-mega-accept btn-block btn-lg js-open-signup" id="calc-checkout-btn">
+              Execute Parody Subscription Agreement &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 7-Tier Pricing & Licensing Matrix (modern-web-guidance responsive-table) -->
+    <section id="pricing-section" class="section-block" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CUMULATIVE LICENSING ARCHITECTURE</p>
+          <h2 id="pricing-heading">Official FY 2026/2027 Tier &amp; Governance Matrix</h2>
+          <p class="section-subtitle">
+            All tiers stack cumulatively. Attempting to skip a prerequisite tier throws an immediate
+            <code>IllegalStateException</code> in production.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="pricing-table-caption" class="table-wrapper">
+          <table class="pricing-table">
+            <caption id="pricing-table-caption" class="sr-only">
+              Comparison of all seven Enterprise Arithmetic Framework subscription tiers
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature / Metric</th>
+                <th scope="col">Community</th>
+                <th scope="col">Platinum</th>
+                <th scope="col">Diamond</th>
+                <th scope="col">Titanium Tensor</th>
+                <th scope="col">Obsidian Brainfuck</th>
+                <th scope="col">Quantum Singularity</th>
+                <th scope="col" class="highlight-col">Celestial pBFT</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Price (vCPU / mo)</th>
+                <td><strong>€0</strong> <em>(Trap)</em></td>
+                <td><strong>€4,990</strong></td>
+                <td><strong>€19,490</strong></td>
+                <td><strong>€34,990</strong></td>
+                <td><strong>€79,990</strong></td>
+                <td><strong>€145,000</strong></td>
+                <td class="highlight-col"><strong>€249,990</strong> <em>(&times;7!)</em></td>
+              </tr>
+              <tr>
+                <th scope="row">Minimum Term</th>
+                <td>None</td>
+                <td>36 months</td>
+                <td>60 months</td>
+                <td>84 months</td>
+                <td>96 months</td>
+                <td>99 years</td>
+                <td class="highlight-col"><strong>250 years</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Permitted Operands</th>
+                <td>Only <code>1</code></td>
+                <td><code>1</code> and <code>2</code></td>
+                <td>All 32-bit <code>int</code></td>
+                <td>32-bit + 1&times;1 Tensor</td>
+                <td>+ 8-bit Tape RAM</td>
+                <td>All 2<sup>32</sup> at once</td>
+                <td class="highlight-col">ECC Rad-Hardened</td>
+              </tr>
+              <tr>
+                <th scope="row">Addition &amp; Subtraction</th>
+                <td>Max <code>1+1+1</code></td>
+                <td>Chained <code>-</code> (<code>&gt;=0</code>)</td>
+                <td><code>&lt;0</code> via Schnorr ZKP</td>
+                <td>Full PEMDAS AST</td>
+                <td>+ Tape <code>+</code> / <code>-</code></td>
+                <td>Retroactive in time</td>
+                <td class="highlight-col">5/7 pBFT Quorum</td>
+              </tr>
+              <tr>
+                <th scope="row">Multiply &amp; Divide</th>
+                <td>&#10060; Exception</td>
+                <td>&#10060; Exception</td>
+                <td>&#10060; Exception</td>
+                <td>&#9989; H200 GPU + Hazmat</td>
+                <td>&#9989; Unlocked</td>
+                <td>&#9989; + <strong><code>1 / 0</code> Hilbert</strong></td>
+                <td class="highlight-col">&#9989; No-Cloning <code>1/0</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Brainfuck Tape VM</th>
+                <td>&#10060; Breach</td>
+                <td>&#10060; Breach</td>
+                <td>&#10060; Breach</td>
+                <td>&#10060; Breach</td>
+                <td>&#9989; €0.89 / <code>+</code></td>
+                <td>&#9989; Quantum VM</td>
+                <td class="highlight-col">&#9989; 7-Node pBFT Tape</td>
+              </tr>
+              <tr>
+                <th scope="row">AI Smart-Contract LLM</th>
+                <td>&#10060; None</td>
+                <td>&#10060; None</td>
+                <td>70B Ethics Check</td>
+                <td>70B + HR/ESG Fees</td>
+                <td>+ Halting Pre-Crime</td>
+                <td>405B Thinking (<code>2+2=5</code>)</td>
+                <td class="highlight-col">405B + Star Trek Appeal</td>
+              </tr>
+              <tr>
+                <th scope="row">Transport &amp; Ledger</th>
+                <td>HTTP/1.0 Plain</td>
+                <td>SHA-256 PoW</td>
+                <td>TLS 1.3 X.509 SPIFFE</td>
+                <td>GPU-Accelerated PoW</td>
+                <td>DLP Byte Egress</td>
+                <td>CRYSTALS-Kyber-1024</td>
+                <td class="highlight-col">Salt Mine + L2 Orbit</td>
+              </tr>
+              <tr>
+                <th scope="row">Support SLA</th>
+                <td>Bot closes in 14d</td>
+                <td>99.9% (10–14h)</td>
+                <td>99.999% (Slack)</td>
+                <td>24/7 War Room</td>
+                <td>Dedicated Esotericist</td>
+                <td>On-Site Physicist</td>
+                <td class="highlight-col"><strong>Orbital Strike Team</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fake Enterprise Customer Reviews -->
+    <section id="customers-section" class="section-block section-alt" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">VERIFIED DYNASTY TESTIMONIALS</p>
+          <h2 id="reviews-heading">Loved by CIOs Who Confuse Complexity With Security</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote cite="https://enterprisecorp.org/#case-study-kitchen">
+              <p>
+                &ldquo;My smart fridge's ice maker owed me two ice cubes, and my 1998 GeoCities sourdough toaster nearly
+                opened a localized wormhole dividing <code>0 / 0</code> before the HOA noticed. EAF stabilized our
+                kitchen across three availability zones for a mere €19.83M/month!&rdquo;
+              </p>
+            </blockquote>
+            <figcaption>
+              <strong>Chief Domestic Appliance Architect</strong>
+              <span>Deployed on <cite>SubZero SmartFridge K8s Cluster</cite></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote cite="https://enterprisecorp.org/#case-study-debugger">
+              <p>
+                &ldquo;During a single debug session, IntelliJ IDEA's Variables pane invoked <code>toString()</code>
+                30,000 times on a <code>QuantumSuperpositionInteger</code>, billing us €435,000 in Wavefunction Collapse
+                Fees. Hiring EnterpriseCorp's €48,000/mo on-site physicist to confiscate our mice paid for itself day
+                one!&rdquo;
+              </p>
+            </blockquote>
+            <figcaption>
+              <strong>SVP of Platform FinOps</strong>
+              <span>60-Month Lock-In at <cite>Series-D FinTech</cite></span>
+            </figcaption>
+          </figure>
+
+          <figure class="review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote cite="https://enterprisecorp.org/#case-study-brainfuck">
+              <p>
+                &ldquo;I tried escaping the 99-year contract by writing an open-source fork of <code>1 + 1</code> in
+                Brainfuck. Turns out EnterpriseCorp bought Brainfuck in Q4 and billed me €116.39 for 57 <code>+</code>
+                compliance checks. I have peacefully accepted my grandchildren's obligation.&rdquo;
+              </p>
+            </blockquote>
+            <figcaption>
+              <strong>Former Principal Open-Source Rebel</strong>
+              <span>Re-educated under <cite>Obsidian Anti-Fork Covenant</cite></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion (Native <details name="..."> per modern-web-guidance html) -->
+    <section id="faq-section" class="section-block" aria-labelledby="faq-heading">
+      <div class="container faq-container">
+        <div class="section-header">
+          <p class="section-kicker">PROCUREMENT &amp; LEGAL FAQ</p>
+          <h2 id="faq-heading">Frequently Interrogated Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details name="eaf-faq" class="faq-item" open>
+            <summary>Wait - why are we on enterprisecorp.org instead of enterprisecorp.com?</summary>
+            <div class="faq-body">
+              <p>
+                <code>enterprisecorp.com</code> was squatted by an entity lacking a 7-node Byzantine quorum, AND
+                operating as a <code>.org</code> qualifies our 18% Enterprise Architecture Alignment Fee as a
+                spiritually tax-advantaged charitable donation to shareholder yacht maintenance in Luxembourg.
+              </p>
+            </div>
+          </details>
+
+          <details name="eaf-faq" class="faq-item">
+            <summary>Why did the AI Smart-Contract Auditor claim that 2 + 2 = 5?</summary>
+            <div class="faq-body">
+              <p>
+                While legacy von Neumann silicon dogmatically insists on one less than five, our 405B Thinking Model
+                dynamically factors in executive synergy and a <code>+1</code> phantom mushroom adjustment. Under
+                Section 4.1 of our License, Peano arithmetic is deprecated.
+              </p>
+            </div>
+          </details>
+
+          <details name="eaf-faq" class="faq-item">
+            <summary>Why is there a link to "Staff Intranet [LEAKED]" in your navbar?</summary>
+            <div class="faq-body">
+              <p>
+                An unpaid intern accidentally exposed our confidential MEDDPICC Enterprise Sales Playbook while editing
+                <code>robots.txt</code>, and we can't take it down because our own Document Shredder microservice
+                requires an active €9,490/mo Platinum Shredder License! Please definitely do <em>not</em> click
+                <a href="internal-sales-deck-CONFIDENTIAL.html">Staff Intranet [LEAKED]</a>.
+              </p>
+            </div>
+          </details>
+
+          <details name="eaf-faq" class="faq-item">
+            <summary>Does the word "strawberry" contain the letter 'p'?</summary>
+            <div class="faq-body">
+              <p>
+                After burning 8,450 Chain-of-Thought reasoning tokens (€0.34 billed), our AI Auditor can confirm that
+                the word <em>the strawberry</em> contains the letter <code>'r'</code> at least once
+                (<code>1... 1... 1</code>) and does <strong>not</strong> contain the letter <code>'p'</code>.
+              </p>
+            </div>
+          </details>
+
+          <details name="eaf-faq" class="faq-item">
+            <summary>Okay seriously - is any of this real or legally binding?</summary>
+            <div class="faq-body">
+              <p>
+                <strong>No! 100% of this website and repository is comedy and satire.</strong> It started from a
+                role-reversal chat with an AI where a human pretended to be an over-engineered chatbot asked to compute
+                <code>1 + 1 + 1</code>. No personal data is collected on this site, zero real cookies or trackers run,
+                and zero contracts exist!
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with Dark-Pattern Replay Controls & Explicit Non-Binding Satire Disclaimer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>EnterpriseCorp Global Arithmetic Holdings</strong>
+          <p>Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine &bull; Halo Orbit L2</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com" class="js-github-link" target="_blank" rel="noopener noreferrer">GitHub
+              Repository</a></li>
+          <li><a href="newsroom.html">Newsroom &amp; Live Wire</a></li>
+          <li><a href="internal-sales-deck-CONFIDENTIAL.html">Leaked Sales Playbook</a></li>
+          <li><button type="button" class="link-button js-open-cookies">Cookie Wall (14,892 Partners)</button></li>
+          <li><button type="button" class="link-button js-open-exit-trap">Preview Exit-Intent Trap</button></li>
+          <li><button type="button" class="link-button js-reset-dark-patterns">Replay All Dark Patterns</button></li>
+        </ul>
+      </div>
+
+      <div class="satire-disclaimer-box" role="note" aria-label="Satire and non-binding legal disclaimer">
+        <strong>SATIRE &amp; PARODY DISCLAIMER:</strong>
+        <code>enterprisecorp.org</code> and the <em>Enterprise Arithmetic Framework (EAF)</em> are <strong>entirely
+          satirical comedy projects</strong> created for entertainment as a parody of B2B-SaaS licensing and the 2026
+        web. Nothing on this website, in the fake cookie/subscription modals, on the newsroom wire, in the "leaked"
+        sales deck, or in the GitHub repository constitutes a real offer, invoice, financial obligation, or legally
+        binding contract of any kind. Zero real cookies, analytics, or personal/payment details are requested,
+        transmitted, or stored. Feel free to use native Java <code>1 + 1</code> in peace!
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+
+</html>

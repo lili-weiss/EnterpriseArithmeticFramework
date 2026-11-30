@@ -1,0 +1,22 @@
+replicaCount: 7 # Strict N = 3f + 1 pBFT Quorum (tolerates f = 2 simultaneous solar flares / traitors)
+
+image:
+  repository: registry.enterprise.internal/eaf/celestial-pbft-engine
+  pullPolicy: Always
+  tag: "8.0.0-jvm27-ecc-radhard-pbft"
+
+availabilityZones:
+  - frankfurt-salt-mine-minus-400m
+  - zurich-alps-granite-bunker
+  - svalbard-permafrost-vault
+  - lagrange-point-l2-halo-orbit
+  - cheyenne-mountain-faraday-cavern
+  - luxembourg-offshore-tax-pod
+  - mariana-trench-abyssal-10900m
+
+licensing:
+  celestialPbftShield:
+    enabled: true
+    contractDurationYears: 250
+    actOfSunSurchargeEur: 49.90
+    licenseKeySecretRef: "eaf-celestial-250yr-dynasty-secret"
