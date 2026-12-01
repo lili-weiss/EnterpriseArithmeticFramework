@@ -73,3 +73,4 @@ To justify multiplying every customer's base vCPU count by **`7×`** (or **`14×
 | ADR ID | Title | Status | Effective Date |
 | --- | --- | --- | --- |
 | **[ADR-0001](ADR-0001-why-we-rejected-a-plus-b.md)** | **Why We Rejected Native `return a + b;` Primitive Execution** | `ACCEPTED (IRREVOCABLE UNTIL 2276)` | `1970-01-01` *(Ratified `2026-11-30`)* |
+| **[ADR-0002](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md)** | **Migrating `1 / 0` and `1 + 1` into a `4,294,967,296`-State Quantum Hilbert Space** | `ACCEPTED (WAVEFUNCTION COHERENT)` | `2025-04-01` *(Ratified `2026-11-30`)* |
