@@ -15,7 +15,8 @@
 * 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page & FinOps slider calculator ([`website/index.html`](website/index.html)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
 * 📄 **Executive Briefing:** Read our [Official GA Press Release](PRESS_RELEASE.md) and [MEDDPICC Enterprise Sales Battlecard](ENTERPRISE_SALES_PITCH.md).
 * 💰 **FinOps Transparency:** Inspect the complete [Pricing & Overage Schedule (EN)](PRICING_OVERVIEW.md) / [Preisübersicht (DE)](PREISUEBERSICHT.md).
-* ⚖️ **Governance:** Review our CI-enforced [Contribution Guidelines](CONTRIBUTING.md) and [Epistemic & Cognitive Lock-In License](LICENSE).
+* 🏛️ **Architecture & Epoch History:** Study our [Reference Architecture](ARCHITECTURE.md), [ADR-0001: Why We Rejected `return a + b;`](ADR-0001-why-we-rejected-a-plus-b.md), and [1970–2026 Predatory Changelog](CHANGELOG.md).
+* ⚖️ **Governance, Conduct & Security:** Review our CI-enforced [Contribution Guidelines](CONTRIBUTING.md), [Community Thought-Alignment Code of Conduct](CODE_OF_CONDUCT.md), [Reverse Bug-Bounty Security Policy](SECURITY.md), [Self-Blame Issue Forms](.github/ISSUE_TEMPLATE/), and [Epistemic & Cognitive Lock-In License](LICENSE).
 
 ---
 

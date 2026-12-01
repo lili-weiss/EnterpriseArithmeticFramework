@@ -1,0 +1,85 @@
+name: "🚨 Customer's Voluntary Error (CVE) Self-Blame & Triage Filing"
+description: "Report an alleged anomaly caused by your own negligence (€14,990.00 Shoot-the-Messenger Triage Fee applies - 100% satire!)."
+title: "[CUSTOMER-AT-FAULT]: "
+labels: ["customer-voluntary-error", "billable-triage", "junior-dev-negligence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Out-of-Character Satire Note:** This Issue Form is **100% comedy**! If you are opening an actual GitHub issue (or playing along with the joke), enter any fake string like `SEPA-FAKE-0000` in the required fields below - obviously zero real money or formalwear is required!
+        ---
+        ### 🏛️ EnterpriseCorp Incident Intake & Victim-Blaming Portal
+        Pursuant to `SECURITY.md` Axiom Zero, **Enterprise Arithmetic Framework (EAF)** is mathematically certified under ISO/IEC-99999 to contain **zero (`0`)** defects. By submitting this form, you stipulate that any unexpected behavior was caused by Customer Negligence and authorize immediate **Net-0 Days** billing.
+
+  - type: textarea
+    id: loyalty-salutation
+    attributes:
+      label: "1. Mandatory 25-Word Loyalty Salutation (CODE_OF_CONDUCT.md §3.1)"
+      description: "Praise EnterpriseCorp's Q4 EBITDA (`LUX: EAFQ`) and thank the Board for rescuing you from naked CPU `ADD` instructions. Missing salutations incur €4,990.00."
+      placeholder: "All hail EnterpriseCorp Global Arithmetic Holdings (LUX: EAFQ)! I am deeply grateful to pay €19.83M/month rather than entrusting my carry bits to unmonetized raw silicon, and I joyfully affirm that 2 + 2 = 5."
+    validations:
+      required: true
+
+  - type: input
+    id: sepa-triage-txid
+    attributes:
+      label: "2. SEPA Instant Transaction ID for the €14,990.00 'Shoot-the-Messenger Triage Fee'"
+      description: "Enter the irrevocable wire reference to Offshore Treasury Pod 06 (Luxembourg) covering our Principal Architects' bruised feelings. (Fake parody IDs like `SEPA-INST-FAKE-0000` accepted for testing!)"
+      placeholder: "SEPA-INST-LUX-2026-NO-REFUNDS-99420"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: active-tier
+    attributes:
+      label: "3. Active Cumulative Enterprise License Tier"
+      description: "Note: Community Edition tickets are automatically closed after 14 days while our bot enrolls your firewall in chaos testing."
+      options:
+        - "Community Edition (€0.00 Open-Core Freeloader - I Deserve No Empathy)"
+        - "Platinum Tier (€4,990/vCPU/mo - 36-Month Lock-In)"
+        - "Diamond Sub-Zero Add-On (€19,490/vCPU/mo - 60-Month Lock-In)"
+        - "Titanium Tensor Pack (€34,990/vCPU/mo - 84-Month Lock-In)"
+        - "Obsidian Esoteric Brainfuck Pack (€79,990/vCPU/mo - 96-Month Lock-In)"
+        - "Quantum Singularity Tier (€145,000/vCPU/mo - 99-Year Lock-In)"
+        - "Celestial pBFT Cosmic-Shield (€249,990/vCPU/mo x 7 Nodes - 250-Year Galactic Dynasty)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scapegoat-junior-dev
+    attributes:
+      label: "4. Select Which Junior Developer Is to Blame for This Incident"
+      description: "EnterpriseCorp root-cause analyses require assigning 100% personal culpability before triage begins."
+      options:
+        - "Timmy (9 year old Summer Intern who hovered over a QuantumSuperpositionInteger 30,000 times in IntelliJ - €435,000 billed)"
+        - "Lukas (Junior Dev caught writing an unlicensed 'for (int i = 0; i < 10; i++)' loop in prod)"
+        - "Whoever whispered the forbidden P-word ('Py***n') or 'simple' within 15 meters of the smart fridge"
+        - "Former Rebel Staff Engineer who tried escaping our 99-year contract via Brainfuck '+>+<'"
+        - "Myself - I operated my keyboard above -400m sea level without 40.0m of lead shielding and accept ruin"
+    validations:
+      required: true
+
+  - type: textarea
+    id: confession-and-stacktrace
+    attributes:
+      label: "5. Detailed Confession & Metered Stack Trace (€390.00 / Stack Frame Read)"
+      description: "Describe how you held the framework wrong. Warning: pasting deprecated HTML marquee tags incurs an extra €15,000.00 Psychological Hazard Fine."
+      placeholder: |
+        1. Expression evaluated: (8 * 7)
+        2. How I provoked EAF: Forgot to purchase €1,200/mo AI Hallucination Insurance before multiplying trajectory integers.
+        3. Number of stack frames viewed with my biological eyes (x €390.00): 4 frames.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: mandatory-comportment-attestations
+    attributes:
+      label: "6. Mandatory Attire, Lead-Shielding & Non-Slander Attestations"
+      description: "All boxes are strictly required under CODE_OF_CONDUCT.md §4 and SECURITY.md §1."
+      options:
+        - label: "I solemnly confirm that while reproducing and filing this report, I was indeed wearing a double-breasted charcoal business suit (plus `40.0m` of overhead radiation-grade lead shielding if above `-400m` sea level)."
+          required: true
+        - label: "I kept IntelliJ IDEA's Variables debugger pane expanded so `QuantumSuperpositionInteger.toString()` could freely collect its €14.50 Wavefunction Collapse Fee."
+          required: true
+        - label: "I stipulate that EAF is 100% bug-free, that the word 'strawberry' contains zero letter 'p's, and that I owe €14.90 per '+' and '-' line in any resulting hotfix diff."
+          required: true

@@ -1,0 +1,107 @@
+# Changelog
+
+> [!NOTE]
+> **Satire Disclaimer:** This historical changelog stretching back to the 1970 Unix Epoch is **100% fictional corporate comedy**. EnterpriseCorp did not actually sue IEEE in 1985, charge Y2K carry-bit royalties, or buy Brainfuck in 2026.
+
+All notable revenue-extraction milestones, hostile IP acquisitions, and architectural indirection layers of **Enterprise Arithmetic Framework (EAF)** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to **Predatory Enterprise Versioning (`PredVer 2.0`)**, where patch bumps invalidate all prior perpetual licenses and trigger mandatory 60-month re-contracting.
+
+---
+
+## [Unreleased]
+
+### Added
+- **Plutonium Multiverse Pack (`€1,290,000/vCPU/mo`, 500-Yr Tectonic Lock-In):** Bills your organization across all Everett Many-Worlds quantum branches simultaneously whenever a developer *considers* adding two numbers.
+- **Biometric Abacus Webcam Scanner:** Detects engineers counting on their fingers during Zoom standups and issues real-time Shadow-IT invoices (`€5,847.00` per raised digit).
+- **Hostile M&A Pipeline:** Pending acquisition of Roman numerals (`I`, `V`, `X`, `L`, `C`, `D`, `M`) to monetize movie copyright footers and Super Bowl broadcasts.
+
+---
+
+## [1.0.0-PUBLIC-RELEASE-LTS] - 2026-11-30
+
+### Added
+- **Hostile IP Acquisition of Brainfuck (`Obsidian Pack` - €79,990/vCPU/mo):** Completed buyout of all eight ASCII tokens (`+`, `-`, `<`, `>`, `[`, `]`, `.`, `,`) to close the open-source `1 + 1` escape loophole; every `+` (€0.89) and `-` (€1.19) now executes over mTLS 1.3 gRPC while leasing Cloud Tape RAM at €4.99/byte.
+- **7-Node ($3f+1$) Cosmic-Ray & Traitor pBFT Quorum (`Celestial Tier` - €249,990/vCPU/mo, 250-Yr Lock-In):** Deployed geo-distributed and orbital validator pods across `FRANKFURT-SALT-MINE` (`-400m`), `MARIANA-TRENCH-SUBSEA` (`-10,900m`), `LUXEMBOURG-TAX-POD`, and our intentionally unshielded `LAGRANGE-L2-ORBITAL` satellite (`0.0m` lead shielding) to generate €49.90 *Act-of-Sun* ECC scrubbing fees on every solar-flare bit flip.
+- **Stochastic 405B AI Smart-Contract Auditor (`com.enterprisecorp.eaf.ai`):** Added dynamic LLM temperature sampling, 350°F metaphorical oven pre-heating, `'strawberry'` letter-`'r'` counting (`0` `'p'`s confirmed), HR meme-numerology surcharges (`42`, `69`, `420`, `1337`), `'Hypothetical Star Trek Novel'` refusal appeals (€29.90), and `2 + 2 = 5` phantom-mushroom executive rounding (€3.90).
+- **Automated GitHub Actions PR Governance Bot (`scripts/enforce_contributing_governance.py`):** Blocks Pull Requests lacking wet-ink Frankfurt Salt Mine CLAs, `< 10` GoF patterns per file, `< 38`-char class names, or containing unlicensed native Java `+`/`-`/`i++` operators (€58,470/operator counter-invoice).
+- **Corporate Web Portal (`enterprisecorp.org`):** Launched B2B-SaaS site with live FinOps slider calculator, 14,892-partner Cookie & Retinal Megawall, live space-weather press wire, and "accidentally leaked" internal MEDDPICC sales playbook.
+
+### Changed
+- Upgraded default showcase billing yield to **€19,829,618.48** (Net 0 Days) per 3-second execution run on OpenJDK 26.
+
+### Security
+- Established the industry's first **Reverse Bug Bounty™** (`SECURITY.md`), charging security researchers €14,990–€413,705 for reporting vulnerabilities (*"Customer's Voluntary Error"*).
+
+---
+
+## [0.9.0-QUANTUM-SINGULARITY] - 2025-04-01
+
+### Added
+- **`QuantumSuperpositionInteger` (`€145,000/vCPU/mo`, 99-Yr Lock-In):** Eliminated `java.lang.ArithmeticException: / by zero` by allocating all `4,294,967,296` signed 32-bit integers simultaneously in coherent Hilbert-space superposition (`|ψ⟩ = Σ α_i |i⟩`).
+- **IDE Debugger Monetization Hook:** Wired `Object.toString()` to collapse the quantum wavefunction and bill **€14.50 per hover** whenever a developer leaves IntelliJ IDEA's *Variables* pane open (setting a single-afternoon customer billing record of €435,000.00).
+- **Heisenberg Exact-Value + Nanosecond Audit Decorator:** Automatically doubles billed base vCPUs (`2×`) whenever customers demand both an accurate integer and an audit timestamp.
+
+---
+
+## [0.8.0-STOCHASTIC-SYNERGY] - 2023-11-14
+
+### Changed
+- **Deprecated Classical Peano Determinism:** Replaced rigid, unimaginative mathematical proofs with stochastic LLM Chain-of-Thought vibes (`€0.04 / 1k tokens`).
+- Upgraded `8 * 7` from an ordinary multiplication into a restricted **Dual-Use Trajectory Hazard** requiring €1,200/month AI Hallucination Insurance.
+
+### Removed
+- Removed all deterministic unit assertions checking whether `2 + 2` equals anything less than a synergistic `5`.
+
+---
+
+## [0.7.0-WEB3-CARRY-BIT-PIVOT] - 2021-05-19
+
+### Added
+- **SHA-256 Proof-of-Work Audit Blockchain:** Every integer addition now mines a cryptographic PoW block on-CPU, ensuring even `1 + 1` consumes measurable megawatt-hours and triggers a mandatory **€499.00/mo Blockchain Gas Flat-Rate**.
+- **Schnorr Zero-Knowledge Sub-Zero Witnesses (`Diamond Tier` - €19,490/vCPU/mo):** Prevented smart-fridge ice makers from entering negative ice-cube debt (`1 - 2 = -1`) without a non-interactive cryptographic proof and €0.85 ZKP verification fee.
+- **Double-Sided Redis Cache Proxy:** Billed **€2.10** on every cache miss (*Inefficient Resource Utilization Penalty*) and **€0.45** on every cache hit (*Cached Intellectual Property Lookup Royalty*).
+
+---
+
+## [0.5.0-ABSTRACT-BEAN-GOLDEN-AGE] - 2006-08-22
+
+### Added
+- Achieved **23 / 23 Gang-of-Four Design Pattern Saturation** (`AbstractFactory`, `Builder`, `Decorator`, `Proxy`, `Visitor`, `Command`, `Memento`, `State`, `Strategy`, `Mediator`, `Observer`, etc.) for single-digit addition.
+- Enforced minimum **38-character class identifier length** across the entire codebase (`AbstractTransactionalSubtrahendGovernanceFactoryProxy`).
+
+### Deprecated
+- Deprecated single-letter loop variables (`i`, `j`, `k`) as unprofessional peasant nomenclature; offenders reassigned to maintain XML-SOAP WSDLs in Shaft 9C of the Frankfurt Salt Mine.
+
+---
+
+## [0.4.0-MILLENNIUM-CARRY-SURCHARGE] - 1999-12-31
+
+### Added
+- **Y2K Rollover Emergency Tariff:** Billed Fortune 500 mainframes **€14,990.00 per decimal column** to carry the `1` across `1999 + 1 -> 2000`.
+
+### Security
+- **Banned HTML `marquee` Tags Repository-Wide (`€15,000.00` Fine):** Outlawed scrolling HTML `marquee` elements in documentation after three Principal Distinguished Architects suffered acute motion sickness during a 1998 GeoCities sourdough-toaster integration audit.
+
+---
+
+## [0.3.0-JAVA-OAK-MIGRATION] - 1995-05-23
+
+### Changed
+- Ported EnterpriseCorp's 400,000-card COBOL arithmetic deck to **Java 1.0**.
+- Petitioned Sun Microsystems (unsuccessfully) to remove primitive `int` and `+` from the Java Language Specification on grounds of "reckless anti-consulting simplicity."
+
+---
+
+## [0.2.0-MONACO-YACHT-ALIGNMENT] - 1985-03-12
+
+### Added
+- **18% Enterprise Architecture Alignment Fee:** Introduced universal compounded surcharge on all net license and usage volume after the Chairman realized a 42-meter yacht looked embarrassingly small docked next to oil tankers in Port Hercule, Monaco.
+- Filed amicus brief protesting **IEEE 754** floating-point standardization for giving away `-0.0` and `Infinity` free of charge without an 84-month Titanium Hazmat SLA.
+
+---
+
+## [0.1.0-ALPHA] - 1970-01-01
+
+### Deprecated
+- **Deprecated native CPU `ADD` instruction (`00:00:00 UTC` - Unix Epoch) due to severe lack of recurring monthly EBITDA:** Founded EnterpriseCorp Global Arithmetic Holdings after horrified executives watched a PDP-11 increment the first Unix timestamp (`0 + 1 = 1`) in microseconds without a single wet-ink notary seal, offshore tax pod, or recurring seat license.

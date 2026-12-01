@@ -53,7 +53,7 @@
     if (repCommission >= 500_000_000) {
       yachtLabel = "160m Orbital-Ready Megayacht + Private L2 Telemetry Dish";
     } else if (repCommission >= 150_000_000) {
-      yachtLabel = "88m Twin-Helipad Superyacht + Salt-Mine Mini-Sub";
+      yachtLabel = "94m Twin-Helipad Superyacht + Salt-Mine Mini-Sub";
     }
     document.getElementById("rep-yacht-tier").textContent = yachtLabel;
   }
