@@ -2,10 +2,12 @@ package com.enterprisecorp.eaf;
 
 import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor.AiBehaviorMode;
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
+import com.enterprisecorp.eaf.licensing.EnterprisePdfInvoiceDocumentBuilderAdapterFacade;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.roman.EnterpriseRomanNumeralLicensingAdapterFacade;
 import com.enterprisecorp.eaf.runtime.EnterpriseRuntimeEnvironment;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /**
@@ -20,7 +22,8 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         verifyCanonicalNotationAndRoyalties();
         verifyLicensingAndBilling();
         verifyArithmeticPipelineAndContemplation();
-        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing and AST integration)");
+        verifySatiricalPdfInvoiceGeneration();
+        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing, PDF invoice and AST integration)");
     }
 
     private static void verifyCanonicalNotationAndRoyalties() {
@@ -134,6 +137,29 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         money(env.billing.calculateOverageSubtotal().subtract(beforeReplay), "10.69", "cached submissions still reserve thought capacity");
         env.vault.activateUpToTier("CELESTIAL");
         expectFailure(IllegalStateException.class, () -> env.considerExpression("I + I"));
+    }
+
+    private static void verifySatiricalPdfInvoiceGeneration() throws Exception {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(0, false);
+        env.vault.activateUpToTier("CELESTIAL");
+        env.vault.activateAiHallucinationInsurance("EAF-INSURE-TEST");
+        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+        require(env.evaluateExpression("7 * 6").getClassicalValue() == 42, "Celestial evaluation before PDF export");
+
+        byte[] pdfBytes = EnterprisePdfInvoiceDocumentBuilderAdapterFacade.buildSatiricalInvoicePdfBytes(
+                env.vault,
+                env.billing,
+                env.ledger.getChainSize(),
+                "SubZero IceDebt AG (Smart-Fridge K8s Cluster)");
+        String pdfText = new String(pdfBytes, StandardCharsets.US_ASCII);
+
+        require(pdfText.startsWith("%PDF-1.4\n"), "valid PDF 1.4 header");
+        require(pdfText.endsWith("%%EOF\n"), "valid PDF EOF marker");
+        require(pdfText.contains("EnterpriseCorp Global Arithmetic Holdings GmbH & Co. KGaA"), "official corporate name");
+        require(pdfText.contains("Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU"), "registered seat");
+        require(pdfText.contains("Pod 06, Boulevard Royal, Grand Duchy of Luxembourg"), "offshore treasury");
+        require(pdfText.contains("Halo Station 04, Sun\\226Earth Lagrange Point L2"), "orbital registered agent");
+        require(pdfText.contains("THIS DOCUMENT IS PURE SATIRE AND NO ACTUAL INVOICE"), "explicit satire disclaimer footer");
     }
 
     private static void money(BigDecimal actual, String expected, String description) {

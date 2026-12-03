@@ -128,6 +128,7 @@
     tierKey: "CELESTIAL",
     baseMonthlyEur: TIER_CATALOG.CELESTIAL.defaultDisplayMonthly,
     onPresetTierSelected: null,
+    buildCurrentInvoiceData: null,
   };
 
   // Safe sessionStorage wrapper (strictly ephemeral tab state so refresh isn't annoying; zero tracking)
@@ -554,8 +555,8 @@
                 <dd><code id="cert-license-key">EAF-CELESTIAL-2026-PARODY-9999</code></dd>
               </div>
               <div>
-                <dt>Assigned Notary Vault</dt>
-                <dd>Frankfurt Subterranean Salt Mine (Level -400m, Shaft 4B)</dd>
+                <dt>Assigned Notary &amp; Treasury Jurisdictions</dt>
+                <dd>Shaft 4B (-400m) Frankfurt Salt Mine, EU &bull; Pod 06 Luxembourg &bull; Halo Station 04 (L2)</dd>
               </div>
               <div>
                 <dt>Imaginary Monthly Invoice</dt>
@@ -567,11 +568,14 @@
               </div>
             </dl>
             <div class="modal-actions">
+              <button type="button" id="cert-download-pdf-btn" class="btn btn-primary">
+                Download Satirical PDF Invoice (.pdf)
+              </button>
               <a href="${GITHUB_REPO_URL}" class="btn btn-secondary js-github-link" target="_blank" rel="noopener noreferrer">
                 Inspect Actual Java Source on GitHub
               </a>
               <form method="dialog">
-                <button type="submit" value="done" class="btn btn-primary">Close Parody Portal</button>
+                <button type="submit" value="done" class="btn btn-ghost">Close Parody Portal</button>
               </form>
             </div>
           </div>
@@ -585,9 +589,11 @@
   const cookieModal = document.getElementById("cookie-megawall-modal");
   const exitModal = document.getElementById("exit-intent-modal");
   const signupModal = document.getElementById("signup-modal");
+  const previewModal = document.getElementById("invoice-preview-modal");
 
   // MANDATORY per modern-web-guidance dialog: reset returnValue on close for every dialog
-  for (const dlg of [cookieModal, exitModal, signupModal]) {
+  for (const dlg of [cookieModal, exitModal, signupModal, previewModal]) {
+    if (!dlg) continue;
     dlg.addEventListener("close", () => {
       dlg.returnValue = "";
     });
@@ -608,10 +614,10 @@
     for (const dialogEl of document.querySelectorAll('dialog[closedby="any"]')) {
       let pressedOutside = false;
       dialogEl.addEventListener("pointerdown", (event) => {
-        pressedOutside = event.target === dialogEl && isOutsideDialog(event, dialogEl);
+        pressedOutside = isOutsideDialog(event, dialogEl);
       });
       dialogEl.addEventListener("pointerup", (event) => {
-        if (pressedOutside && event.target === dialogEl && isOutsideDialog(event, dialogEl)) {
+        if (pressedOutside && isOutsideDialog(event, dialogEl)) {
           dialogEl.close();
         }
         pressedOutside = false;
@@ -776,6 +782,89 @@
     stepCertificate.hidden = false;
   });
 
+  document.getElementById("cert-download-pdf-btn").addEventListener("click", () => {
+    if (!window.EAF_INVOICE_PDF) return;
+    const tier = TIER_CATALOG[checkoutState.tierKey] || TIER_CATALOG.CELESTIAL;
+    const fleetVal = document.getElementById("fake-fleet-select").value;
+    const collateralVal = document.getElementById("fake-collateral-select").value;
+
+    const sneakAddons = [];
+    const sneakLabels = [
+      { sku: "EAF-SNEAK-HEIRS", title: "Auto-Enroll Unborn Grandchildren & Heirs Continuity Tariff", fee: 2990 },
+      { sku: "EAF-SNEAK-ROACH", title: "Roach-Motel Downgrade-Prevention RSA Cancel-Button Padlock", fee: 9900 },
+      { sku: "EAF-SNEAK-OVEN", title: "24/7 Preheated 350°F AI Compliance Oven Standby Wattage", fee: 499 },
+    ];
+    const sneakBoxes = Array.from(overlayHost.querySelectorAll(".js-sneak-addon"));
+    sneakBoxes.forEach((box, idx) => {
+      if (box.checked && sneakLabels[idx]) {
+        sneakAddons.push({
+          sku: sneakLabels[idx].sku,
+          title: sneakLabels[idx].title,
+          detail: "Pre-selected Sneak-Into-Basket™ dark-pattern upsell in Parody Provisioning Portal",
+          qtyText: "1 mo",
+          unitPriceText: eurFormatter.format(sneakLabels[idx].fee),
+          amountEur: sneakLabels[idx].fee,
+          amountText: eurFormatter.format(sneakLabels[idx].fee),
+        });
+      }
+    });
+
+    if (typeof checkoutState.buildCurrentInvoiceData === "function") {
+      const baseData = checkoutState.buildCurrentInvoiceData({
+        extraSneakItems: sneakAddons,
+        targetClusterOverride: fleetVal,
+        collateralOverride: collateralVal,
+      });
+      window.EAF_INVOICE_PDF.downloadEnterpriseSatiricalInvoicePdf(baseData);
+      return;
+    }
+
+    // Fallback when invoked from newsroom.html or internal-sales-deck-CONFIDENTIAL.html
+    const sneakSum = sneakAddons.reduce((acc, it) => acc + it.amountEur, 0);
+    const baseNetApprox = checkoutState.baseMonthlyEur / (1.18 * 1.19);
+    const netVol = baseNetApprox + sneakSum;
+    const alignFee = netVol * 0.18;
+    const taxable = netVol + alignFee;
+    const vatFee = taxable * 0.19;
+    const grand = taxable + vatFee;
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const certKey = document.getElementById("cert-license-key").textContent || "EAF-PARODY-0001";
+    const suffix = certKey.slice(-6);
+
+    window.EAF_INVOICE_PDF.downloadEnterpriseSatiricalInvoicePdf({
+      invoiceNumber: `INV-2026-LUX-L2-${suffix}`,
+      issueDate: todayIso,
+      debtorOrg: fleetVal,
+      debtorContact: "Authorized Parody Signatory & Future Karmic Reincarnations",
+      targetCluster: fleetVal,
+      collateral: collateralVal,
+      poReference: `PO-${certKey}`,
+      tierCode: tier.code,
+      lockInLabel: tier.lockInLabel,
+      vcpuAllocationText: `${4 * tier.quorumNodes * (tier.multiverseBranches || 1)} vCPUs`,
+      settlementRail: "Irrevocable Net-0 SEPA Direct Debit (Pod 06)",
+      lineItems: [
+        {
+          sku: `EAF-PKG-${checkoutState.tierKey}`,
+          title: `${tier.code} Provisioned Enterprise Package`,
+          detail: `Includes base vCPU quorum allocation, mandatory PoW gas, and standard overage profile (${tier.lockInLabel})`,
+          qtyText: "1 pkg",
+          unitPriceText: eurFormatter.format(baseNetApprox),
+          amountText: eurFormatter.format(baseNetApprox),
+        },
+        ...sneakAddons,
+      ],
+      summaryRows: [
+        { label: "Net License, Package & Sneak-Addon Volume", valueText: eurFormatter.format(netVol), isSubtotal: true },
+        { label: "Enterprise Architecture Alignment Fee (18%)", valueText: eurFormatter.format(alignFee) },
+        { label: "Taxable Base (Bemessungsgrundlage)", valueText: eurFormatter.format(taxable), isSubtotal: true },
+        { label: "Statutory Value-Added Tax (19% MwSt. / VAT)", valueText: eurFormatter.format(vatFee) },
+      ],
+      grandTotalText: eurFormatter.format(grand),
+      commitmentNote: `Total ${tier.lockInLabel} Commitment: ${formatCompactEur(grand * tier.lockInMonths)}`,
+    });
+  });
+
   // ==========================================================================
   // 7. Exit-Intent Retention Trap + Sticky Nag Bar
   // ==========================================================================
@@ -853,7 +942,13 @@
 
   if (!prefersReducedMotion.matches) {
     setInterval(() => {
-      if (getSessionFlag("eaf_fomo_muted") || cookieModal.open || signupModal.open || exitModal.open) {
+      if (
+        getSessionFlag("eaf_fomo_muted") ||
+        cookieModal.open ||
+        signupModal.open ||
+        exitModal.open ||
+        (previewModal && previewModal.open)
+      ) {
         return;
       }
       fomoBody.innerHTML = FOMO_EVENTS[fomoIdx % FOMO_EVENTS.length];

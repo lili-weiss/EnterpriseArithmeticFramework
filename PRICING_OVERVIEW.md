@@ -4,6 +4,8 @@
 
 **Document ID:** `EAF-FINOPS-MSA-ANNEX-IV-IX-XIX-REV9`
 
+**Issuing Entity:** **EnterpriseCorp Global Arithmetic Holdings GmbH & Co. KGaA** — *Registered Seat:* Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU; *Offshore Treasury:* Pod 06, Boulevard Royal, Grand Duchy of Luxembourg; *Orbital Registered Agent:* Halo Station 04, Sun–Earth Lagrange Point L2.
+
 **Effective Date:** Q4 2026 - Until Thermodynamic Heat Death ( $\Delta S = 0$ )
 
 **Payment Terms:** **Net 0 Days** via irrevocable SEPA Instant Direct Debit (late payments accrue compound interest calculated via EAF's own `HyperScaleTensorMultiplicationStrategy`, billed per multiplication cycle).

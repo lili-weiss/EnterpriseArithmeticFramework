@@ -4,6 +4,7 @@ import com.enterprisecorp.eaf.ai.AiSafetyGuardrailRefusalException;
 import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor.AiBehaviorMode;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckEnterpriseCatalog;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
+import com.enterprisecorp.eaf.licensing.EnterprisePdfInvoiceDocumentBuilderAdapterFacade;
 import com.enterprisecorp.eaf.licensing.ShadowItGitComplianceScanner;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionInteger;
 import com.enterprisecorp.eaf.runtime.EnterpriseRuntimeEnvironment;
@@ -69,6 +70,8 @@ public class EnterpriseArithmeticFrameworkApplication {
         }
         String bfFilePath = extractFlagValue(argList, "--bf-file");
         String stdinData = extractFlagValue(argList, "--input");
+        String invoicePdfPath = extractFlagValue(argList, "--invoice-pdf");
+        String invoiceDebtor = extractFlagValue(argList, "--invoice-debtor");
 
         if (contemplation != null) {
             if (interactive || bfInlineCode != null || bfFilePath != null || !argList.isEmpty() || romanNotation) {
@@ -79,6 +82,7 @@ public class EnterpriseArithmeticFrameworkApplication {
             env.considerExpression(contemplation);
             System.out.println("[RESULT]: Not computed. Revenue achieved without the overhead of providing a service.");
             env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+            exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
         } else if (interactive) {
             runInteractiveRepl(requestedTier, aiChaos, strictMath, romanNotation, nullaZero);
         } else if (bfInlineCode != null || bfFilePath != null) {
@@ -86,17 +90,17 @@ public class EnterpriseArithmeticFrameworkApplication {
                 throw new IllegalArgumentException("--roman applies to arithmetic expressions, not Brainfuck byte output.");
             }
             String code = bfFilePath != null ? Files.readString(Path.of(bfFilePath)) : bfInlineCode;
-            runBrainfuckCli(code, stdinData, requestedTier, bfTrace, solarStorm, aiChaos, strictMath);
+            runBrainfuckCli(code, stdinData, requestedTier, bfTrace, solarStorm, aiChaos, strictMath, invoicePdfPath, invoiceDebtor);
         } else if (!argList.isEmpty()) {
             String expression = String.join(" ", argList);
             runCustomExpressionCli(
                     expression, requestedTier, solarStorm, aiChaos, strictMath, forceHallucination, forceRefusal,
-                    romanNotation, nullaZero);
+                    romanNotation, nullaZero, invoicePdfPath, invoiceDebtor);
         } else {
             if (romanNotation) {
                 throw new IllegalArgumentException("Supply a Roman expression or use --interactive --roman.");
             }
-            runFullPublicEnterpriseShowcase();
+            runFullPublicEnterpriseShowcase(invoicePdfPath, invoiceDebtor);
         }
     }
 
@@ -136,13 +140,15 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println(
                 "  --strict-math           Disable random LLM corruption/refusal while keeping dynamic scoring");
         System.out.println("  --solar-storm           Inject a 400 GeV cosmic-ray bit flip + offshore traitor on pBFT");
+        System.out.println("  --invoice-pdf <file>    Export satirical EnterpriseCorp PDF 1.4 invoice (explicitly marked satire)");
+        System.out.println("  --invoice-debtor <org>  Customize fictional Bill-To organization name on the exported PDF");
     }
 
     // =============================================================================================
     // MODE 1: FULL PUBLIC ENTERPRISE SHOWCASE
     // =============================================================================================
 
-    private static void runFullPublicEnterpriseShowcase() throws Exception {
+    private static void runFullPublicEnterpriseShowcase(String invoicePdfPath, String invoiceDebtor) throws Exception {
         System.out.println("╔═══════════════════════════════════════════════════════════════════════════╗");
         System.out.println("║     ENTERPRISE ARITHMETIC FRAMEWORK (EAF) - v1.0.0-PUBLIC-RELEASE-LTS     ║");
         System.out.println("║     Stochastic AI • Quantum 1/0 • Metered Brainfuck • 7-Node Cosmic pBFT  ║");
@@ -267,6 +273,7 @@ public class EnterpriseArithmeticFrameworkApplication {
                 + " | Total PoW Blocks Mined: " + env.ledger.getChainSize());
 
         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+        exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
     }
 
     // =============================================================================================
@@ -280,7 +287,9 @@ public class EnterpriseArithmeticFrameworkApplication {
             boolean bfTrace,
             boolean solarStorm,
             boolean aiChaos,
-            boolean strictMath) {
+            boolean strictMath,
+            String invoicePdfPath,
+            String invoiceDebtor) throws Exception {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, bfTrace);
         configureAiMode(env, aiChaos, strictMath, false, false);
         env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
@@ -296,6 +305,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         res.printTelemetryReport("Custom CLI Brainfuck Program");
         env.aiAuditor.printAiTelemetrySummary();
         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+        exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
     }
 
     // =============================================================================================
@@ -311,7 +321,9 @@ public class EnterpriseArithmeticFrameworkApplication {
             boolean forceHallucination,
             boolean forceRefusal,
             boolean romanNotation,
-            boolean nullaZero) throws Exception {
+            boolean nullaZero,
+            String invoicePdfPath,
+            String invoiceDebtor) throws Exception {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
         env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
         configureRomanAddOns(env, romanNotation, nullaZero);
@@ -349,6 +361,7 @@ public class EnterpriseArithmeticFrameworkApplication {
 
         env.aiAuditor.printAiTelemetrySummary();
         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+        exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
     }
 
     // =============================================================================================
@@ -378,6 +391,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  :bf <code> / :bf-1plus1 / :bf-hello  Run metered Brainfuck programs");
         System.out.println("  :roman-on / :nulla-on  License Roman notation / zero (reset when :tier changes)");
         System.out.println("  :consider <idea>      Plutonium thought reservation; no arithmetic executed");
+        System.out.println("  :invoice-pdf <file>   Export satirical EnterpriseCorp PDF invoice with explicit parody footer");
         System.out.println("  :tier <NAME> / :logs / :undo / :invoice / :ledger / :quit\n");
 
         try (Scanner scanner = new Scanner(System.in)) {
@@ -450,6 +464,10 @@ public class EnterpriseArithmeticFrameworkApplication {
                                 "[MEMENTO ROLLBACK] Restored engine state to: " + env.rollbackStatefulEngine());
                     } else if (line.equalsIgnoreCase(":invoice")) {
                         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":invoice-pdf")) {
+                        String targetFile = line.length() > 12 ? line.substring(12).trim() : "";
+                        String resolvedPath = targetFile.isEmpty() ? "EnterpriseCorp-SATIRE-INVOICE.pdf" : targetFile;
+                        exportInvoicePdfIfRequested(env, resolvedPath, null);
                     } else if (line.equalsIgnoreCase(":ledger")) {
                         System.out.println("[BLOCKCHAIN] Integrity Valid: " + env.ledger.isChainValid()
                                 + " | Mined Blocks: " + env.ledger.getChainSize());
@@ -469,6 +487,23 @@ public class EnterpriseArithmeticFrameworkApplication {
                 }
             }
         }
+    }
+
+    private static void exportInvoicePdfIfRequested(
+            EnterpriseRuntimeEnvironment env,
+            String invoicePdfPath,
+            String invoiceDebtor) throws Exception {
+        if (invoicePdfPath == null || invoicePdfPath.isBlank()) {
+            return;
+        }
+        Path written = EnterprisePdfInvoiceDocumentBuilderAdapterFacade.writeSatiricalInvoicePdf(
+                Path.of(invoicePdfPath.trim()),
+                env.vault,
+                env.billing,
+                env.ledger.getChainSize(),
+                invoiceDebtor);
+        System.out.println("[SATIRICAL PDF INVOICE GENERATED]: ".concat(written.toAbsolutePath().toString())
+                .concat(" (100% fictional parody - explicit satire footer embedded - €0.00 owed)"));
     }
 
     private static void configureRomanAddOns(EnterpriseRuntimeEnvironment env, boolean romanNotation, boolean nullaZero) {

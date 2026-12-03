@@ -12,7 +12,7 @@
 
 **Enterprise Arithmetic Framework (EAF)** is the world's premier mission-critical, SHA-256 Proof-of-Work blockchain-notarized, Schnorr Zero-Knowledge proven, Post-Quantum `CRYSTALS-Kyber-1024` mTLS-encrypted, stochastic-AI-governed, 7-node Byzantine Fault-Tolerant Java platform for computing `1 + 1 + 1`-and, with the appropriate multi-century subscription add-ons, `-`, `*`, `/`, `1 / 0`, metered **Brainfuck** Turing-tape programs, and **Roman numerals** acquired from the Senate. The new **Plutonium Multiverse Pack** even invoices ideas you explicitly submit without executing them.
 
-* 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page & FinOps slider calculator ([`website/index.html`](website/index.html)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
+* 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page, expanded FinOps billing studio & zero-dependency **Satirical EnterpriseCorp PDF Invoice Generator** ([`website/index.html`](website/index.html), [`website/invoice-pdf.js`](website/invoice-pdf.js)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
 * 📄 **Executive Briefing & Viral Lore:** Read our [Official GA Press Release](PRESS_RELEASE.md), [MEDDPICC Enterprise Sales Battlecard](ENTERPRISE_SALES_PITCH.md), [Dr. Heinrich's Viral LinkedIn Post](LINKEDIN_THOUGHT_LEADERSHIP.md), and [SEV-0 Unbilled-Addition Post-Mortem](POSTMORTEM-2026-11-29-UNBILLED-CARRY-BIT.md).
 * 💰 **FinOps & Offboarding Transparency:** Inspect the complete [Pricing & Overage Schedule (EN)](PRICING_OVERVIEW.md) / [Preisübersicht (DE)](PREISUEBERSICHT.md), [Customer Gaslighting Support SLA](SUPPORT.md), and [47-Step Lunar-Eclipse Cancellation Policy](CANCELLATION_POLICY.md).
 * 🏛️ **Architecture & Epoch History:** Study our [Reference Architecture](ARCHITECTURE.md), [ADR-0001: Why We Rejected `return a + b;`](ADR-0001-why-we-rejected-a-plus-b.md), [ADR-0002: Quantum Hilbert Space & IDE Hover Billing](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md), and [1970–2026 Predatory Changelog](CHANGELOG.md).
@@ -178,7 +178,11 @@ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkAppl
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
   --brainfuck "+>+<[->+<]++++++[->++++++++<]>." --bf-trace
 
-# 5. Interactive Enterprise REPL (:ai-chaos, :hallucinate, :refuse, :solar-storm, :bf-hello, :invoice)
+# 5. Export a full multi-page satirical EnterpriseCorp PDF 1.4 invoice (with explicit non-invoice satire footer)
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --solar-storm --invoice-pdf satirical-invoice.pdf "((12 + 8) * 3 - 6) / 9 + 420"
+
+# 6. Interactive Enterprise REPL (:ai-chaos, :hallucinate, :refuse, :solar-storm, :bf-hello, :invoice, :invoice-pdf)
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --interactive
 ```
 

@@ -282,25 +282,26 @@
       </div>
     </section>
 
-    <!-- Interactive FinOps TCO & Monthly Price Slider Calculator -->
+    <!-- Interactive FinOps TCO, Granular Billing Studio & Satirical PDF Invoice Generator -->
     <section id="calculator-section" class="section-block section-alt" aria-labelledby="calc-heading">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">INTERACTIVE FINOPS ESTIMATOR</p>
-          <h2 id="calc-heading">Configure Your Monthly Arithmetic Commitment</h2>
+          <p class="section-kicker">INTERACTIVE FINOPS &amp; SATIRICAL INVOICE STUDIO</p>
+          <h2 id="calc-heading">Configure Your Monthly Arithmetic Commitment &amp; Export Official Parody Invoice</h2>
           <p class="section-subtitle">
-            Adjust your calculation volume, accidental debugger hovers, and solar-weather exposure below to preview your
-            imaginary Net-0 Days SEPA Direct Debit invoice in real time.
+            Adjust your calculation volume, accidental debugger hovers, Brainfuck escape scripts, solar-weather exposure,
+            and fictional debtor details below to preview or download an official EnterpriseCorp satirical PDF invoice in
+            real time.
           </p>
         </div>
 
         <div class="calculator-layout">
           <!-- Controls Column -->
-          <form class="calc-controls" id="finops-calc-form" aria-label="FinOps Monthly Cost Estimator">
+          <form class="calc-controls" id="finops-calc-form" aria-labelledby="calc-heading">
             <!-- Rigged Reverse-Discount Billing Cycle Switch (modern-web-guidance switch) -->
             <div class="billing-cycle-trap">
-              <label for="chk-reverse-annual" style="display: flex; align-items: center; gap: 0.65rem; cursor: pointer; font-weight: 700;">
-                <input type="checkbox" id="chk-reverse-annual" switch checked>
+              <label for="chk-reverse-annual" class="switch-label-row">
+                <input type="checkbox" id="chk-reverse-annual" name="reverse_escrow" switch checked>
                 <span>Pre-Pay Full Contract Escrow (<strong>SAVE -15%!</strong>)</span>
               </label>
               <span class="control-readout">+15% Escrow Custody Surcharge</span>
@@ -311,7 +312,7 @@
                 <span>1. Cumulative Enterprise License Tier</span>
                 <span class="control-readout" id="tier-lockin-badge">250-Yr Lock-In</span>
               </label>
-              <select id="tier-select" class="enterprise-select">
+              <select id="tier-select" name="tier" class="enterprise-select">
                 <option value="COMMUNITY">Community Edition - €0 / vCPU / mo (Open-Core Trap)</option>
                 <option value="PLATINUM">Platinum Tier - €4,990 / vCPU / mo (Unlocks '2' &amp; '-')</option>
                 <option value="DIAMOND">Diamond Tier - €19,490 / vCPU / mo (ZKP Negatives &amp; mTLS)</option>
@@ -329,7 +330,7 @@
                 <label for="vcpu-slider">2. Provisioned Base vCPUs (Min. 4 per Pod)</label>
                 <output for="vcpu-slider" id="vcpu-output" class="slider-value-pill">4 base (56 billed)</output>
               </div>
-              <input type="range" id="vcpu-slider" min="4" max="64" step="4" value="4">
+              <input type="range" id="vcpu-slider" name="base_vcpus" min="4" max="64" step="4" value="4">
             </div>
 
             <div class="control-group">
@@ -337,7 +338,7 @@
                 <label for="calc-slider">3. Monthly Arithmetic Calculations</label>
                 <output for="calc-slider" id="calc-output" class="slider-value-pill">25,000 ops / mo</output>
               </div>
-              <input type="range" id="calc-slider" min="100" max="500000" step="100" value="25000">
+              <input type="range" id="calc-slider" name="monthly_ops" min="100" max="500000" step="100" value="25000">
             </div>
 
             <div class="control-group">
@@ -346,7 +347,7 @@
                   (€14.50/ea)</label>
                 <output for="hover-slider" id="hover-output" class="slider-value-pill">120 hovers</output>
               </div>
-              <input type="range" id="hover-slider" min="0" max="30000" step="10" value="120">
+              <input type="range" id="hover-slider" name="debugger_hovers" min="0" max="30000" step="10" value="120">
             </div>
 
             <div class="control-group">
@@ -355,7 +356,7 @@
                   Git (€58,470/ea)</label>
                 <output for="shadow-slider" id="shadow-output" class="slider-value-pill">2 operators</output>
               </div>
-              <input type="range" id="shadow-slider" min="0" max="100" step="1" value="2">
+              <input type="range" id="shadow-slider" name="shadow_ops" min="0" max="100" step="1" value="2">
             </div>
 
             <div class="control-group">
@@ -363,52 +364,210 @@
                 <label for="solar-slider">6. Unshielded Lagrange-L2 Solar-Flare Bit Flips (€49.90 Act-of-Sun/ea)</label>
                 <output for="solar-slider" id="solar-output" class="slider-value-pill">23 proton strikes</output>
               </div>
-              <input type="range" id="solar-slider" min="0" max="200" step="1" value="23">
+              <input type="range" id="solar-slider" name="solar_strikes" min="0" max="200" step="1" value="23">
             </div>
 
             <fieldset class="addons-fieldset">
               <legend>Mandatory-Optional Enterprise Governance Add-Ons</legend>
               <label class="checkbox-row">
-                <input type="checkbox" id="chk-heisenberg" checked>
+                <input type="checkbox" id="chk-heisenberg" name="heisenberg" checked>
                 <span><strong>Heisenberg Exact Value + Nanosecond Audit</strong> (Automatically doubles billed vCPUs
                   2&times;)</span>
               </label>
               <label class="checkbox-row">
-                <input type="checkbox" id="chk-insurance" checked>
+                <input type="checkbox" id="chk-insurance" name="ai_insurance" checked>
                 <span><strong>AI Hallucination &amp; 'Star Trek Novel' Appeal Insurance</strong> (€1,200.00 / mo)</span>
               </label>
               <label class="checkbox-row">
-                <input type="checkbox" id="chk-physicist">
+                <input type="checkbox" id="chk-physicist" name="onsite_physicist">
                 <span><strong>Dedicated On-Site Physicist to Slap Hands Off Debugger</strong> (€48,000.00 / mo)</span>
               </label>
               <label class="checkbox-row">
-                <input type="checkbox" id="chk-roman">
+                <input type="checkbox" id="chk-roman" name="roman_ip">
                 <span><strong>Roman Numeral IP Annex</strong> (€1,999 / mo; Diamond or above).
                   The Senate has acquired your movie's copyright year.</span>
               </label>
               <label class="checkbox-row">
-                <input type="checkbox" id="chk-nulla" disabled>
+                <input type="checkbox" id="chk-nulla" name="nulla_zero" disabled>
                 <span><strong>Nulla-as-a-Service</strong> (€499 / mo; requires Roman IP).
                   Finally, pay a recurring fee for absolutely nothing.</span>
               </label>
-              <p class="micro-trap-fineprint">
-                Roman usage profile: each monthly calculation is <code>XIV + VI → XX</code>
-                (7 glyphs × €0.49 + one €4.99 subtractive-notation permit = €8.42).
-                With Nulla, the profile becomes <code>X - X → N</code> (2 glyphs × €0.49 + €0.99 zero certificate = €1.97).
-                Notation subscriptions are flat; neither they nor notation usage multiply across branches.
-                This is a workload estimate; the Java invoice meters the expression you actually submit.
+              <p class="micro-trap-fineprint" style="margin-block-end: 0;">
+                Roman usage profile: each monthly calculation is <code>XIV + VI &rarr; XX</code>
+                (7 glyphs &times; €0.49 + one €4.99 subtractive-notation permit = €8.42).
+                With Nulla, the profile becomes <code>X - X &rarr; N</code> (2 glyphs &times; €0.49 + €0.99 zero certificate = €1.97).
               </p>
             </fieldset>
+
+            <!-- Expanded Granular Overage, Brainfuck, Traitor & Post-Mortem Billing Controls -->
+            <details class="billing-config-drawer" open>
+              <summary>7. Granular Micro-Tariffs, Brainfuck &amp; Post-Mortem Surcharges (Annex IV, IX &amp; XIX)</summary>
+              <div class="drawer-body">
+                <div class="control-group">
+                  <label for="bf-workload-select" class="control-label">
+                    <span>Obsidian Brainfuck Escape-Attempt Workload</span>
+                  </label>
+                  <select id="bf-workload-select" name="bf_workload" class="enterprise-select">
+                    <option value="NONE">None — 0 .bf Turing-tape scripts detected (€0.00)</option>
+                    <option value="ONE_PLUS_ONE" selected>'1 + 1 = 2' Open-Source Escape Attempt — 57 '+' checks &amp; 2B RAM (€116.39)</option>
+                    <option value="HELLO_WORLD">Canonical "Hello World!" Under 7-Node pBFT — 368 '+' &amp; 434 rounds (€3,192.09)</option>
+                    <option value="ERP_MIGRATION">Enterprise Payroll Rewrite in Brainfuck — 50&times; "Hello World!" (€159,604.50)</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="picard-slider">'Hypothetical Star Trek Novel' AI Refusal Appeals (€29.90/ea)</label>
+                    <output for="picard-slider" id="picard-output" class="slider-value-pill">3 appeals</output>
+                  </div>
+                  <input type="range" id="picard-slider" name="picard_appeals" min="0" max="50" step="1" value="3">
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="mushroom-slider"><code>2 + 2 = 5</code> Phantom-Mushroom Executive Adjustments (€3.90/ea)</label>
+                    <output for="mushroom-slider" id="mushroom-output" class="slider-value-pill">1 hallucination</output>
+                  </div>
+                  <input type="range" id="mushroom-slider" name="mushroom_adjustments" min="0" max="100" step="1" value="1">
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="traitor-slider">Luxembourg Tax-Pod <code>+1337</code> Embezzlement Tribunals (€29.00/ea)</label>
+                    <output for="traitor-slider" id="traitor-output" class="slider-value-pill">1 tribunal</output>
+                  </div>
+                  <input type="range" id="traitor-slider" name="traitor_tribunals" min="0" max="50" step="1" value="1">
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="remainder-slider">EU Dir. 2026/DIV-REM Hazmat Remainder Incinerations (€3.75/ea)</label>
+                    <output for="remainder-slider" id="remainder-output" class="slider-value-pill">12 remainders</output>
+                  </div>
+                  <input type="range" id="remainder-slider" name="hazmat_remainders" min="0" max="500" step="1" value="12">
+                </div>
+
+                <fieldset class="addons-fieldset">
+                  <legend>Post-Mortem, Security &amp; Roach-Motel Surcharges</legend>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-sev0-insurance" name="sev0_insurance">
+                    <span><strong>Unbilled-Math Protection Insurance</strong> (€7,990.00 / mo — Post-Mortem
+                      <code>INC-2026-9941</code> protection against free <code>1 + 1</code>)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-midnight-ice" name="midnight_ice">
+                    <span><strong>Dedicated 03:14 AM Midnight Ice-Cube Arithmetic Capacity</strong> (€12,400.00 / mo)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-reverse-bounty" name="reverse_bounty">
+                    <span><strong>Reverse Bug-Bounty &ldquo;Shoot-the-Messenger&rdquo; Triage Fee</strong> (€14,990.00 —
+                      for reading an EAF stack trace)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-hibernation-pause" name="hibernation_pause">
+                    <span><strong>Enterprise Hibernation &ldquo;Pause*&rdquo; Plan</strong> (+9% Cold-Storage Surcharge —
+                      pauses 100% of math execution while billing 109%!)</span>
+                  </label>
+                </fieldset>
+              </div>
+            </details>
+
+            <!-- Fictional Debtor & Invoice Header Customizer -->
+            <details class="billing-config-drawer">
+              <summary>8. Customize Satirical Invoice Debtor &amp; PO Details (100% Local / Zero Data)</summary>
+              <div class="drawer-body">
+                <p class="micro-trap-fineprint" style="margin-block-end: 0.25rem;">
+                  Customize who gets "billed" on your downloadable parody PDF. Everything stays strictly inside your
+                  browser tab memory — zero network requests!
+                </p>
+
+                <div class="control-group">
+                  <label for="debtor-preset-select" class="control-label">
+                    <span>Fictional Debtor Persona Preset</span>
+                  </label>
+                  <select id="debtor-preset-select" name="debtor_preset" class="enterprise-select">
+                    <option value="FRIDGE" selected>SubZero IceDebt AG — Smart-Fridge K8s Cluster &amp; '98 Sourdough Toaster</option>
+                    <option value="FINTECH">Series-D FinTech Monolith — 42,000 Unlicensed 'i++' Loop Counters</option>
+                    <option value="WEDDING">Cathedral Wedding Catering Co. — Unaudited '120 + 2' Carry-Bit Incident</option>
+                    <option value="REBEL">Principal Open-Source Rebel — Caught Writing '1 + 1' in Brainfuck</option>
+                    <option value="STARFLEET">Hypothetical Starfleet Trajectory Lab — '8 * 7' Dual-Use Math</option>
+                    <option value="FERN">Everett Branch #742 CFO — Currently Photosynthesizing as a Fern</option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label for="debtor-org-input" class="control-label">
+                    <span>Bill-To Organization / Appliance Fleet</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="debtor-org-input"
+                    name="debtor_org"
+                    class="enterprise-input"
+                    maxlength="90"
+                    value="SubZero IceDebt AG (Smart-Fridge K8s Cluster)"
+                  >
+                </div>
+
+                <div class="control-group">
+                  <label for="debtor-contact-input" class="control-label">
+                    <span>Attention / Liable Dynasty Officer</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="debtor-contact-input"
+                    name="debtor_contact"
+                    class="enterprise-input"
+                    maxlength="90"
+                    value="Chief Domestic Appliance Architect &amp; Unborn Grandchildren"
+                  >
+                </div>
+
+                <div class="control-group">
+                  <label for="debtor-po-input" class="control-label">
+                    <span>Purchase Order / Senate Cost Center</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="debtor-po-input"
+                    name="debtor_po"
+                    class="enterprise-input"
+                    maxlength="48"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    value="PO-SPQR-SENATE-2026-XIV"
+                  >
+                </div>
+
+                <div class="control-group">
+                  <label for="settlement-rail-select" class="control-label">
+                    <span>Fictional Offshore Settlement Rail</span>
+                  </label>
+                  <select id="settlement-rail-select" name="settlement_rail" class="enterprise-select">
+                    <option value="Irrevocable Net-0 SEPA Direct Debit (Pod 06)">Irrevocable Net-0 SEPA Instant Direct Debit (Pod 06, Luxembourg)</option>
+                    <option value="Pneumatic Microfiche &amp; Rad-Hard Coin (Shaft 4B)">Pneumatic Microfiche &amp; Rad-Hardened Coin (Shaft 4B, -400m)</option>
+                    <option value="SHA-256 CEO Monaco Yacht Fuel Blocks">Monero-Style SHA-256 CEO Monaco Yacht Fuel Blocks</option>
+                    <option value="Unborn Heirs &amp; Office Espresso Escrow">Pledged Unborn Grandchildren &amp; Office Espresso Machine</option>
+                  </select>
+                </div>
+              </div>
+            </details>
           </form>
 
-          <!-- Live Itemized Invoice Receipt -->
+          <!-- Live Itemized Invoice Receipt & PDF Export Panel -->
           <div class="invoice-card" aria-live="polite">
             <div class="invoice-header">
               <div>
-                <p class="invoice-eyebrow">LIVE FINOPS PROFORMA (MSA ANNEX IV &amp; IX)</p>
+                <p class="invoice-eyebrow">LIVE FINOPS PROFORMA &bull; <span id="inv-doc-number">INV-2026-LUX-L2-004219</span></p>
                 <h3 id="invoice-tier-heading">CELESTIAL-PBFT-COSMIC</h3>
               </div>
               <span class="net0-badge">NET 0 DAYS</span>
+            </div>
+
+            <div class="invoice-issuer-strip">
+              <strong>EnterpriseCorp Global Arithmetic Holdings GmbH &amp; Co. KGaA</strong>
+              <span>Seat: Shaft 4B (-400m), Frankfurt Salt Mine, EU &bull; Treasury: Pod 06, Blvd. Royal, Luxembourg &bull; Orbital Agent: Halo Station 04, Lagrange L2</span>
             </div>
 
             <dl class="invoice-lines">
@@ -421,12 +580,20 @@
                 <dd id="inv-val-gas">€499.00</dd>
               </div>
               <div class="invoice-row">
-                <dt>Insurance &amp; On-Site Physicist Retainers</dt>
+                <dt>Insurance, Physicist &amp; Post-Mortem Retainers</dt>
                 <dd id="inv-val-retainers">€1,200.00</dd>
               </div>
               <div class="invoice-row">
-                <dt>Calculation, Proxy, ZKP, Remainder &amp; pBFT Fees</dt>
+                <dt>Calculation, Redis No-Win Proxy, ZKP &amp; pBFT Fees</dt>
                 <dd id="inv-val-ops">€0.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-micro">
+                <dt>AI Refusal Appeals, Mushroom, Hazmat &amp; Traitor Fees</dt>
+                <dd id="inv-val-micro">€0.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-bf">
+                <dt>Obsidian Brainfuck Tape &amp; '+' Compliance Overages</dt>
+                <dd id="inv-val-bf">€116.39</dd>
               </div>
               <div class="invoice-row">
                 <dt>Debugger Wavefunction Collapse Fees (€14.50/ea)</dt>
@@ -440,21 +607,25 @@
                 <dt>Shadow-IT Native Operator True-Up (3&times; Diamond)</dt>
                 <dd id="inv-val-shadow">€116,940.00</dd>
               </div>
-              <div class="invoice-row">
+              <div class="invoice-row" id="inv-row-notation-subs">
                 <dt>Roman IP &amp; Nulla Monthly Subscriptions</dt>
                 <dd id="inv-val-notation-subscriptions">€0.00</dd>
               </div>
-              <div class="invoice-row">
+              <div class="invoice-row" id="inv-row-notation-usage">
                 <dt>Roman Glyph, Senate Permit &amp; Zero Certificate Usage</dt>
                 <dd id="inv-val-notation">€0.00</dd>
               </div>
-              <div class="invoice-row">
+              <div class="invoice-row" id="inv-row-thoughts">
                 <dt>Everett Thought Reservations (€10.24 / submission)</dt>
                 <dd id="inv-val-thoughts">€0.00</dd>
               </div>
               <div class="invoice-row" id="inv-row-escrow">
                 <dt>Reverse-Discount Escrow Custody Surcharge (+15%)</dt>
                 <dd id="inv-val-escrow">€0.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-pause" hidden>
+                <dt>Hibernation &ldquo;Pause*&rdquo; Cold-Storage Surcharge (+9%)</dt>
+                <dd id="inv-val-pause">€0.00</dd>
               </div>
               <div class="invoice-row invoice-subtotal">
                 <dt>Net License &amp; Usage Volume</dt>
@@ -470,9 +641,28 @@
               </div>
             </dl>
 
+            <!-- Expandable SKU-Level Audit Breakdown right inside the receipt -->
+            <details class="invoice-sku-drawer">
+              <summary>View Itemized SKU Line-Item Breakdown (<span id="inv-sku-count">10</span> SKUs)</summary>
+              <div class="sku-mini-table-wrap" tabindex="0" role="region" aria-label="Itemized SKU line items">
+                <table class="sku-mini-table">
+                  <caption class="sr-only">Active satirical EnterpriseCorp invoice SKU breakdown</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">SKU</th>
+                      <th scope="col">Line Item</th>
+                      <th scope="col">Qty</th>
+                      <th scope="col">Net EUR</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inv-sku-tbody"></tbody>
+                </table>
+              </div>
+            </details>
+
             <div class="invoice-grand-total">
               <div>
-                <span class="grand-label">ESTIMATED MONTHLY TOTAL</span>
+                <span class="grand-label">ESTIMATED MONTHLY TOTAL (100% SATIRE)</span>
                 <strong class="grand-amount" id="inv-val-total">€22,984,593.91</strong>
               </div>
               <p class="invoice-lockin-note" id="inv-commitment-note">
@@ -480,13 +670,155 @@
               </p>
             </div>
 
-            <button type="button" class="btn btn-mega-accept btn-block btn-lg js-open-signup" id="calc-checkout-btn">
-              Execute Parody Subscription Agreement &rarr;
-            </button>
+            <div class="invoice-cta-stack">
+              <button type="button" class="btn btn-primary btn-block btn-lg" id="download-pdf-invoice-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Generate &amp; Download Satirical PDF Invoice (.pdf)</span>
+              </button>
+
+              <div class="invoice-secondary-actions">
+                <button type="button" class="btn btn-secondary" id="preview-full-invoice-btn">
+                  Inspect Full Invoice Layout
+                </button>
+                <button type="button" class="btn btn-mega-accept js-open-signup" id="calc-checkout-btn">
+                  Execute Parody Agreement &rarr;
+                </button>
+              </div>
+            </div>
+
+            <p class="invoice-satire-footnote" id="pdf-download-status" role="status">
+              100% fictional comedy: generated PDF is created locally in your browser and carries an explicit footer
+              stating it is pure satire and no actual invoice (€0.00 owed).
+            </p>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Full-Bleed EnterpriseCorp Satirical Invoice Preview Modal (modern-web-guidance dialog) -->
+    <dialog id="invoice-preview-modal" class="invoice-paper-dialog" closedby="any" aria-labelledby="invoice-preview-title">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow-badge eyebrow-danger">PARODY TAX DOCUMENT PREVIEW &bull; €0.00 REAL-WORLD VALUE</p>
+            <h1 id="invoice-preview-title">EnterpriseCorp Detailed FinOps Proforma Invoice</h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="close" class="modal-close-btn" aria-label="Close invoice preview">&times;</button>
+          </form>
+        </div>
+
+        <article class="invoice-paper-sheet" aria-label="Satirical EnterpriseCorp invoice document">
+          <div class="paper-top-grid">
+            <div class="paper-issuer">
+              <strong class="paper-legal-name">EnterpriseCorp Global Arithmetic Holdings GmbH &amp; Co. KGaA</strong>
+              <p>
+                <strong>Registered Seat:</strong> Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU<br>
+                <strong>Offshore Treasury:</strong> Pod 06, Boulevard Royal, Grand Duchy of Luxembourg<br>
+                <strong>Orbital Registered Agent:</strong> Halo Station 04, Sun&ndash;Earth Lagrange Point L2
+              </p>
+              <p class="paper-reg-meta">
+                Commercial Reg.: <code>HRB 4294967296-SALT</code> &bull; Tickers: <code>LUX: EAFQ</code> / <code>L2: SYNRG</code>
+              </p>
+            </div>
+            <div class="paper-doc-box">
+              <span class="paper-satire-pill">SATIRE / NO ACTUAL INVOICE</span>
+              <div class="paper-doc-num" id="preview-inv-number">INV-2026-LUX-L2-004219</div>
+              <div class="paper-doc-meta" id="preview-inv-dates">Issued: 2026-12-03 &bull; Due: NET 0 DAYS (0.000s)</div>
+              <div class="paper-doc-meta">Tariff: <code>EAF-FINOPS-MSA-ANNEX-IV-IX-XIX-REV9</code></div>
+            </div>
+          </div>
+
+          <div class="paper-meta-boxes">
+            <div class="paper-meta-panel">
+              <h2>Bill To (Contaminated Cortex Licensee)</h2>
+              <strong id="preview-debtor-org">SubZero IceDebt AG (Smart-Fridge K8s Cluster)</strong>
+              <p id="preview-debtor-contact">Attn: Chief Domestic Appliance Architect &amp; Unborn Grandchildren</p>
+              <p id="preview-debtor-po">PO / Cost Center: PO-SPQR-SENATE-2026-XIV</p>
+              <p class="paper-tiny">Optical Exposure Lock-In confirmed under Epistemic License v99.4-LTS &sect;2 (&ge; 3 retinal photons).</p>
+            </div>
+            <div class="paper-meta-panel">
+              <h2>Contract, Quorum &amp; Settlement</h2>
+              <p><strong>Active Tier:</strong> <code id="preview-tier-code">CELESTIAL-PBFT-COSMIC</code></p>
+              <p><strong>Minimum Term:</strong> <span id="preview-lockin">250-Year Galactic Dynasty</span></p>
+              <p><strong>Billed vCPUs:</strong> <span id="preview-vcpus">56 vCPUs</span></p>
+              <p><strong>Settlement Rail:</strong> <span id="preview-rail">Irrevocable Net-0 SEPA Direct Debit (Pod 06)</span></p>
+            </div>
+          </div>
+
+          <div class="paper-table-wrap" tabindex="0" role="region" aria-label="Full itemized satirical invoice table">
+            <table class="paper-invoice-table">
+              <caption class="sr-only">Itemized satirical EnterpriseCorp charges, quantities, unit tariffs, and net EUR</caption>
+              <thead>
+                <tr>
+                  <th scope="col">SKU / Clause</th>
+                  <th scope="col">Governance Line Item &amp; Technical Basis</th>
+                  <th scope="col" class="num-col">Qty</th>
+                  <th scope="col" class="num-col">Unit Tariff</th>
+                  <th scope="col" class="num-col">Net Amount</th>
+                </tr>
+              </thead>
+              <tbody id="preview-items-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="paper-bottom-grid">
+            <div class="paper-remittance-notes">
+              <h2>Offshore Remittance &amp; Lunar-Eclipse Offboarding (Parody)</h2>
+              <p>
+                <strong>Fictional IBAN:</strong> <code>LU00 0000 PARO DY00 1337 2276</code> (DO NOT WIRE) &bull;
+                <strong>BIC:</strong> <code>EAFQLULLXXX</code>
+              </p>
+              <p>
+                <strong>Cancellation Policy (MSA &sect;9.4):</strong> Penalty-free cancellation accepted exclusively via
+                2400-baud thermal fax (<code>+47-000-DEV-NULL</code>) on Feb 29 during a total lunar eclipse visible from
+                Halo Station 04 (L2), followed by hand-delivery of €2.5M in Shaft 4B (-400m) wearing a double-breasted
+                charcoal suit.
+              </p>
+              <p>
+                <strong>Countersigned:</strong> Dr. Heinrich von AbstractFactoryProxy (Chairman &amp; CREO) &amp;
+                <code>EAF-Claude-PreCrime-405B</code> (350&deg;F oven preheated; <em>&ldquo;strawberry&rdquo;</em>
+                verified 0 <code>'p'</code>s).
+              </p>
+            </div>
+
+            <div class="paper-totals-box">
+              <dl id="preview-summary-dl" class="paper-totals-dl"></dl>
+              <div class="paper-grand-banner">
+                <span>SATIRICAL MONTHLY TOTAL (NET 0 DAYS)</span>
+                <strong id="preview-grand-total">€22,984,593.91</strong>
+                <small>Actual Real-World Amount Owed: €0.00 (100% Parody)</small>
+              </div>
+              <p class="paper-commitment-pill" id="preview-commitment">
+                Total 250-Year Dynasty Commitment: €68.95 Billion
+              </p>
+            </div>
+          </div>
+
+          <footer class="paper-satire-footer">
+            <strong>EXPLICIT SATIRE DISCLAIMER — PURE SATIRE &amp; NO ACTUAL INVOICE:</strong>
+            This document is 100% fictional comedy generated by the satirical <em>Enterprise Arithmetic Framework
+              (EAF)</em> project (<code>enterprisecorp.org</code>). Every company entity, subterranean/offshore/orbital
+            address, subscription tier, micro-tariff, IBAN, and legal clause above is parody. <strong>No actual invoice,
+              debt, tax obligation, or contract exists.</strong>
+          </footer>
+        </article>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-print-invoice-btn">
+            Print / Save via Browser
+          </button>
+          <button type="button" class="btn btn-primary" id="modal-download-pdf-btn" autofocus>
+            Download Official Satirical PDF (.pdf)
+          </button>
+          <form method="dialog">
+            <button type="submit" value="done" class="btn btn-ghost">Close Preview</button>
+          </form>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Full 8-Tier Pricing & Licensing Matrix (modern-web-guidance responsive-table) -->
     <section id="pricing-section" class="section-block" aria-labelledby="pricing-heading">
@@ -798,8 +1130,12 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <strong>EnterpriseCorp Global Arithmetic Holdings</strong>
-          <p>Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine &bull; Halo Orbit L2</p>
+          <strong>EnterpriseCorp Global Arithmetic Holdings GmbH &amp; Co. KGaA</strong>
+          <p>
+            Registered Seat: Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU &bull;
+            Offshore Treasury: Pod 06, Boulevard Royal, Grand Duchy of Luxembourg &bull;
+            Orbital Registered Agent: Halo Station 04, Sun&ndash;Earth Lagrange Point L2
+          </p>
         </div>
         <ul class="footer-links">
           <li><a href="https://github.com" class="js-github-link" target="_blank" rel="noopener noreferrer">GitHub
@@ -824,6 +1160,7 @@
     </div>
   </footer>
 
+  <script src="invoice-pdf.js" defer></script>
   <script src="shared.js" defer></script>
   <script src="app.js" defer></script>
 </body>

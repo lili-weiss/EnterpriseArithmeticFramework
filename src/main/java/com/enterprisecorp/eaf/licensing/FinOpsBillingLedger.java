@@ -3,6 +3,7 @@ package com.enterprisecorp.eaf.licensing;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +31,14 @@ public class FinOpsBillingLedger {
 
     public void recordCharge(String category, BigDecimal amountEur, String detail) {
         overageItems.add(new BillingLineItem(category, amountEur, detail));
+    }
+
+    public List<BillingLineItem> getOverageItems() {
+        return Collections.unmodifiableList(overageItems);
+    }
+
+    public int getProvisionedVcpus() {
+        return provisionedVcpus;
     }
 
     public int getEffectiveBilledVcpus(EnterpriseLicenseVault vault) {
@@ -100,6 +109,11 @@ public class FinOpsBillingLedger {
         System.out.println("\n╔═══════════════════════════════════════════════════════════════════════════╗");
         System.out.println("║      EAF OFFICIAL ENTERPRISE FINOPS & OVERAGE INVOICE (MSA ANNEX IV)      ║");
         System.out.println("╠═══════════════════════════════════════════════════════════════════════════╣");
+        System.out.println("║ EnterpriseCorp Global Arithmetic Holdings GmbH & Co. KGaA                 ║");
+        System.out.println("║ Seat: Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU         ║");
+        System.out.println("║ Treasury: Pod 06, Boulevard Royal, Grand Duchy of Luxembourg              ║");
+        System.out.println("║ Orbital Registered Agent: Halo Station 04, Sun-Earth Lagrange Point L2    ║");
+        System.out.println("╠───────────────────────────────────────────────────────────────────────────╣");
         System.out.printf("║ Active Subscription Tier : %-46s ║%n", vault.getHighestActiveTierName());
         System.out.printf("║ Minimum Contract Lock-In : %-46s ║%n", vault.getContractLockInTerm());
         if (vault.isPlutoniumMultiverseActive()) {
@@ -136,6 +150,8 @@ public class FinOpsBillingLedger {
         System.out.printf("║ %-52s %20s ║%n", "Statutory Value-Added Tax (19% MwSt./VAT)", "€" + vat);
         System.out.println("╠═══════════════════════════════════════════════════════════════════════════╣");
         System.out.printf("║ %-52s %20s ║%n", "TOTAL AMOUNT DUE IMMEDIATELY (NET 0 DAYS)", "€" + grandTotal);
+        System.out.println("╠───────────────────────────────────────────────────────────────────────────╣");
+        System.out.println("║ SATIRE DISCLAIMER: Pure satire & comedy - NO actual invoice (€0.00 owed)! ║");
         System.out.println("╚═══════════════════════════════════════════════════════════════════════════╝");
     }
 }

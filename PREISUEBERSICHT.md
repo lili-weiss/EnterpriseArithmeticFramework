@@ -3,6 +3,7 @@
 > *Satire-Hinweis: Sämtliche Preise, Vertragslaufzeiten, Strafen und Rechnungspositionen in diesem Dokument sind 100 % fiktive Parodie.*
 
 **Dokument-ID:** `EAF-FINOPS-MSA-ANHANG-IV-IX-XIX-REV9-DE`
+**Rechnungsstellerin (Parodie):** **EnterpriseCorp Global Arithmetic Holdings GmbH & Co. KGaA** — *Sitz:* Shaft 4B, Level -400m, Frankfurt Subterranean Salt Mine, EU; *Offshore Treasury:* Pod 06, Boulevard Royal, Grand Duchy of Luxembourg; *Orbital Registered Agent:* Halo Station 04, Sun–Earth Lagrange Point L2.
 **Zahlungsziel:** **Sofort netto Kasse (0 Tage)** per unwiderruflichem SEPA-Firmenlastschriftmandat.
 
 Alle Listenpreise verstehen sich **pro vCPU / Monat** (mindestens **4 Basis-vCPUs** pro Pod), kumulativ über alle Vorstufen, zuzüglich **19 % gesetzlicher Umsatzsteuer**, **499,00 € / Monat obligatorischer Blockchain-Gas-Pauschale** (ab Platinum) sowie **18 % Enterprise-Architecture-Alignment-Gebühr** auf das gesamte Netto-Lizenz- und Verbrauchsvolumen.
