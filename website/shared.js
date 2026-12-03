@@ -162,6 +162,13 @@
 
   if (siteHeader && headerInner && siteMenu) {
     let lastHeaderWidth = 0;
+    const menuButton = siteHeader.querySelector(".menu-button");
+
+    function syncMenuPosition() {
+      const top = Math.max(8, menuButton.getBoundingClientRect().bottom + 8);
+      siteMenu.style.setProperty("--menu-top", `${top}px`);
+      document.documentElement.style.setProperty("--header-height", `${siteHeader.offsetHeight + 8}px`);
+    }
 
     function isPopoverCurrentlyOpen(el) {
       try {
@@ -204,10 +211,21 @@
 
       window.requestAnimationFrame(() => {
         siteHeader.classList.remove("is-measuring");
+        syncMenuPosition();
       });
     }
 
     syncNavbarLayout(true);
+    window.addEventListener("scroll", syncMenuPosition, { passive: true });
+    window.addEventListener("resize", () => {
+      syncNavbarLayout(true);
+      syncMenuPosition();
+    });
+    siteMenu.addEventListener("click", (event) => {
+      if (event.target.closest("a") && isPopoverCurrentlyOpen(siteMenu)) {
+        siteMenu.hidePopover();
+      }
+    });
 
     if ("ResizeObserver" in window) {
       const navResizeObserver = new ResizeObserver(() => syncNavbarLayout(false));
@@ -252,10 +270,11 @@
     <!-- Sticky Bottom Conversion Nag Bar -->
     <aside class="sticky-nag-bar" id="sticky-nag-bar" aria-label="Subscription promotion bar">
       <div class="container sticky-nag-inner">
-        <div>
-          <strong>🔥 Q4 Quota Emergency:</strong> Claim the <code>€0.00</code> Open-Core Community Trap now -
+        <details class="nag-message" open>
+          <summary>🔥 Q4 Quota Emergency</summary>
+          Claim the <code>€0.00</code> Open-Core Community Trap now -
           auto-escalates to <strong>€249,990/vCPU/mo</strong> the nanosecond a developer types the integer <code>2</code>!
-        </div>
+        </details>
         <div class="nav-actions">
           <button type="button" class="btn btn-primary js-open-signup" data-preset-tier="CELESTIAL">
             Lock In 250-Yr Dynasty &rarr;
@@ -761,10 +780,34 @@
   });
 
   const stickyNagBar = document.getElementById("sticky-nag-bar");
+  const nagMessage = stickyNagBar.querySelector(".nag-message");
+  const compactLayout = window.matchMedia("(max-width: 700px)");
+  const syncNagDisclosure = () => { nagMessage.open = !compactLayout.matches; };
+  syncNagDisclosure();
+  compactLayout.addEventListener("change", syncNagDisclosure);
+
+  // Reserve the actual banner height, including wrapped copy and device safe areas.
+  // Floating widgets follow it when it expands, is snoozed, or the phone rotates.
+  const salesbotLauncher = document.getElementById("salesbot-launcher");
+  function syncOverlaySizes() {
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--nag-height", `${stickyNagBar.getBoundingClientRect().height}px`);
+    rootStyle.setProperty("--salesbot-launcher-height", `${salesbotLauncher.getBoundingClientRect().height}px`);
+  }
+  syncOverlaySizes();
+  if ("ResizeObserver" in window) {
+    const overlayResizeObserver = new ResizeObserver(syncOverlaySizes);
+    overlayResizeObserver.observe(stickyNagBar);
+    overlayResizeObserver.observe(salesbotLauncher);
+  }
+  window.addEventListener("resize", syncOverlaySizes);
+  nagMessage.addEventListener("toggle", syncOverlaySizes);
   document.getElementById("snooze-nag-btn").addEventListener("click", () => {
     stickyNagBar.hidden = true;
+    syncOverlaySizes();
     setTimeout(() => {
       stickyNagBar.hidden = false;
+      syncOverlaySizes();
     }, 45000);
   });
 
