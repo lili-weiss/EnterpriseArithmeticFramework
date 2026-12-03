@@ -9,6 +9,7 @@ import com.enterprisecorp.eaf.consensus.PbftRadiationHardenedConsensusCluster;
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionSignalException;
+import com.enterprisecorp.eaf.roman.EnterpriseRomanNumeralLicensingAdapterFacade;
 import com.enterprisecorp.eaf.security.MtlsCertificateAuthority;
 import com.enterprisecorp.eaf.security.MtlsGrpcClientStub;
 import com.enterprisecorp.eaf.security.MtlsGrpcMicroserviceNode;
@@ -105,6 +106,9 @@ public class EnterpriseRuntimeEnvironment {
     }
 
     public EvaluationOutcome evaluateExpression(String rawExpression) throws ExecutionException, InterruptedException {
+        if (vault.isPlutoniumMultiverseActive()) {
+            considerExpression(rawExpression);
+        }
         EnterpriseExpressionCompiler compiler = new EnterpriseExpressionCompiler(factory, vault, billing);
         MathNode astRoot = compiler.compile(rawExpression);
         MathNode decoratedRoot = new HeisenbergUncertaintyDecorator(astRoot, context, billing);
@@ -142,6 +146,23 @@ public class EnterpriseRuntimeEnvironment {
 
     public BrainfuckExecutionResult executeBrainfuck(String bfCode, String stdinInput, boolean verboseStepLogs) {
         return brainfuckInterpreter.execute(bfCode, stdinInput, verboseStepLogs);
+    }
+
+    public String formatRomanResult(int value) {
+        return new EnterpriseRomanNumeralLicensingAdapterFacade(vault, billing).format(value);
+    }
+
+    public void considerExpression(String contemplatedExpression) {
+        if (!vault.isPlutoniumMultiverseActive()) {
+            throw new IllegalStateException("Considering arithmetic requires Plutonium. Please upgrade before having an idea.");
+        }
+        if (contemplatedExpression == null || contemplatedExpression.isBlank()) {
+            throw new IllegalArgumentException("Please explicitly submit an idea. EAF cannot read minds.");
+        }
+        billing.recordCharge("Everett Arithmetic Contemplation Reservation",
+                new BigDecimal("0.01").multiply(BigDecimal.valueOf(vault.getRegisteredMultiverseBranches())),
+                contemplatedExpression);
+        System.out.println("[MULTIVERSE] €10.24 reserved across 1,024 fictional branches. Thought logged locally; no parallel JVMs or mind-reading involved.");
     }
 
     public int replayLastCachedExpression() {

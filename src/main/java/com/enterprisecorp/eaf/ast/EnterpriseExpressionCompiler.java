@@ -2,6 +2,7 @@ package com.enterprisecorp.eaf.ast;
 
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
+import com.enterprisecorp.eaf.roman.EnterpriseRomanNumeralLicensingAdapterFacade;
 import com.enterprisecorp.eaf.strategies.BinaryOperationStrategy;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -32,6 +33,9 @@ public class EnterpriseExpressionCompiler {
     }
 
     public MathNode compile(String expression) {
+        if (expression == null) {
+            throw new IllegalArgumentException("An arithmetic expression is required.");
+        }
         this.tokens = tokenize(expression);
         if (tokens.isEmpty()) {
             throw new IllegalArgumentException("Empty arithmetic expression.");
@@ -118,7 +122,9 @@ public class EnterpriseExpressionCompiler {
         consume();
         int value;
         try {
-            value = Integer.parseInt(token);
+            value = Character.isLetter(token.charAt(0))
+                    ? new EnterpriseRomanNumeralLicensingAdapterFacade(vault, billing).parse(token)
+                    : Integer.parseInt(token);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Invalid 32-bit integer token: '" + token + "'");
         }
@@ -147,6 +153,12 @@ public class EnterpriseExpressionCompiler {
                 int start = i;
                 while (i < expr.length() && Character.isDigit(expr.charAt(i))) {
                     i++;
+                }
+                out.add(expr.substring(start, i));
+            } else if (Character.isLetter(c)) {
+                int start = i;
+                while (i < expr.length() && Character.isLetter(expr.charAt(i))) {
+                    i = Math.incrementExact(i);
                 }
                 out.add(expr.substring(start, i));
             } else {

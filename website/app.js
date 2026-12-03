@@ -17,6 +17,32 @@
   } = shared;
 
   const TERMINAL_DEMOS = {
+    roman: {
+      bill: "Notation toll: €9.40 + subscription",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --tier TITANIUM --strict-math --roman "(XIV + VI) * II"',
+        '[M&A CLOSING] Acquired I, V, X, L, C, D, M. The Roman Empire finally has recurring revenue.',
+        '[LICENSE-VAULT] Roman IP Annex: €1,999/mo. Historical public domain rejected by Procurement.',
+        '[SENATE] XIV contains IV: €4.99 Subtractive Notation Change Request approved.',
+        '[GLYPH ROYALTY] 7 input glyphs + 2 output glyphs = €4.41. Spaces remain temporarily unmonetized.',
+        '[AST] (14 + 6) * 2 traverses the existing licensed arithmetic, audit and billing pipeline.',
+        '[ROMAN ENTERPRISE RESULT]: XL (40). Operators, gas, alignment and VAT billed separately.',
+        '[UPSELL] X - X needs N on export. Nulla-as-a-Service: €499/mo + €0.99 per N.',
+        '[SENATE DISCLAIMER] IIII and IC failed architecture review. Negatives use -IV; overbars remain in procurement.',
+      ],
+    },
+    plutonium: {
+      bill: "Thought reservation: €10.24 + subscription",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --consider "Maybe I should add I and I"',
+        '[LICENSE-VAULT] PLUTONIUM MULTIVERSE: €1,290,000/vCPU/mo. 500-year Tectonic Lock-In.',
+        '[EVERETT REGISTRY] 1,024 fictional branches enrolled. No parallel JVMs or actual mind-reading.',
+        '[FINOPS] 4 base x 7 pBFT x 1,024 branches = 28,672 billed vCPUs before optional Heisenberg doubling.',
+        '[RESERVATION] €0.01 x 1,024 branches = €10.24 for the explicitly submitted idea.',
+        '[RESULT]: Not computed. Revenue achieved without the overhead of providing a service.',
+        '[CUSTOMER SUCCESS] Cancellation requires the same signature in every branch, including the one where you became a fern.',
+      ],
+    },
     solar: {
       bill: "Accrued: €19,829,618.48",
       lines: [
@@ -161,10 +187,16 @@
   const chkHeisenberg = document.getElementById("chk-heisenberg");
   const chkInsurance = document.getElementById("chk-insurance");
   const chkPhysicist = document.getElementById("chk-physicist");
+  const chkRoman = document.getElementById("chk-roman");
+  const chkNulla = document.getElementById("chk-nulla");
 
   function recalculateEnterpriseInvoice() {
     const tierKey = tierSelect.value;
     const tier = TIER_CATALOG[tierKey] || TIER_CATALOG.CELESTIAL;
+    chkRoman.disabled = ["COMMUNITY", "PLATINUM"].includes(tierKey);
+    if (chkRoman.disabled) chkRoman.checked = false;
+    chkNulla.disabled = !chkRoman.checked;
+    if (chkNulla.disabled) chkNulla.checked = false;
 
     const baseVcpus = Number(vcpuSlider.value);
     const monthlyOps = Number(calcSlider.value);
@@ -173,7 +205,8 @@
     const solarStrikes = Number(solarSlider.value);
 
     const heisenbergMultiplier = chkHeisenberg.checked ? 2 : 1;
-    const effectiveVcpus = baseVcpus * tier.quorumNodes * heisenbergMultiplier;
+    const branches = tier.multiverseBranches || 1;
+    const effectiveVcpus = baseVcpus * tier.quorumNodes * heisenbergMultiplier * branches;
 
     const vcpuText = `${baseVcpus} base (${effectiveVcpus} billed)`;
     document.getElementById("vcpu-output").textContent = vcpuText;
@@ -197,6 +230,9 @@
 
     document.getElementById("tier-lockin-badge").textContent = tier.lockInLabel;
     document.getElementById("invoice-tier-heading").textContent = tier.code;
+    document.getElementById("multiverse-billing-note").textContent = branches > 1
+      ? `1,024 fictional branches × 7 pBFT replicas. Each submitted calculation also reserves €10.24 of thought capacity; only one universe does the work.`
+      : "Single-universe billing. Your alternate selves are currently getting away with it.";
 
     const baseSubscription = effectiveVcpus * tier.ratePerVcpu;
     const gasFlatRate = tier.hasGas ? 499.0 : 0.0;
@@ -205,9 +241,13 @@
     const hoverFees = debuggerHovers * 14.5;
     const solarFees = solarStrikes * 49.9;
     const shadowFees = shadowOperators * 58470.0;
+    const notationSubscriptions = (chkRoman.checked ? 1999 : 0) + (chkNulla.checked ? 499 : 0);
+    const notationFees = chkRoman.checked ? monthlyOps * (chkNulla.checked ? 1.97 : 8.42) : 0;
+    const thoughtFees = branches > 1 ? monthlyOps * branches * 0.01 : 0;
 
     const rawSubtotal =
-      baseSubscription + gasFlatRate + retainers + opUsageFees + hoverFees + solarFees + shadowFees;
+      baseSubscription + gasFlatRate + retainers + opUsageFees + hoverFees + solarFees + shadowFees
+      + notationSubscriptions + notationFees + thoughtFees;
     const reverseEscrowSurcharge = chkReverseAnnual.checked ? rawSubtotal * 0.15 : 0.0;
     const netVolume = rawSubtotal + reverseEscrowSurcharge;
 
@@ -231,6 +271,9 @@
     document.getElementById("inv-val-hover").textContent = eurFormatter.format(hoverFees);
     document.getElementById("inv-val-solar").textContent = eurFormatter.format(solarFees);
     document.getElementById("inv-val-shadow").textContent = eurFormatter.format(shadowFees);
+    document.getElementById("inv-val-notation-subscriptions").textContent = eurFormatter.format(notationSubscriptions);
+    document.getElementById("inv-val-notation").textContent = eurFormatter.format(notationFees);
+    document.getElementById("inv-val-thoughts").textContent = eurFormatter.format(thoughtFees);
     document.getElementById("inv-val-escrow").textContent = eurFormatter.format(reverseEscrowSurcharge);
     document.getElementById("inv-row-escrow").hidden = !chkReverseAnnual.checked;
     document.getElementById("inv-val-net").textContent = eurFormatter.format(netVolume);
@@ -260,6 +303,8 @@
     chkHeisenberg,
     chkInsurance,
     chkPhysicist,
+    chkRoman,
+    chkNulla,
   ]) {
     ctrl.addEventListener("input", recalculateEnterpriseInvoice);
     ctrl.addEventListener("change", recalculateEnterpriseInvoice);

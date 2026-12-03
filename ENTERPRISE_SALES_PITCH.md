@@ -69,3 +69,14 @@ Never pitch the €19.83M/month Celestial invoice on Call #1! Walk the prospect 
 * **NEVER** waive the **18% Enterprise Architecture Alignment Fee** (it funds executive retreats).
 * **NEVER** shorten the **250-Year Galactic Dynasty Lock-In** below **199 Years** without CFO wet-ink sign-off.
 * **AUTHORIZED CONCESSION:** If Procurement pushes back hard at quarter-end, you may throw in **three (3) complimentary IntelliJ Debugger Hover Waivers** (a **€43.50** value!) valid for 48 hours.
+
+
+## 6. New Expansion Motions: Acquire the Past, Invoice the Possible
+
+* **“Roman numerals are ancient and free.”** “Precisely: two thousand years of unpaid glyph royalties. The €1,999/month Roman IP Annex is an amnesty, not a price increase. Your movie's copyright footer has been operating outside Governance.”
+* **“Why does IV cost more than VI?”** “Moving the I in front of the V is a production change. Our Senate Subtractive Notation Committee must approve it for €4.99. We invoice €0.49 per glyph either way.”
+* **“Our result is nothing.”** “Excellent product-market fit for Nulla-as-a-Service: €499/month plus €0.99 per N. We have finally separated value delivered from revenue recognized.”
+* **“We only considered adding two numbers.”** “That is an explicit Plutonium thought reservation: €10.24 across 1,024 fictional branches. The 500-year Tectonic Lock-In protects you against the operational uncertainty of continents moving.”
+* **“Can you really watch our fingers on Zoom?”** **No.** Engineering rejected the Biometric Abacus Webcam Scanner. Its €5,847-per-digit tariff is fiction-only lore. No device or call access exists.
+
+Deal desk: no branch-count discounts. A branch where the customer never existed is classified as a prepaid dormant seat. Actual implementation bills a fixed fictional registry; it does not spawn alternate realities or inspect thoughts.

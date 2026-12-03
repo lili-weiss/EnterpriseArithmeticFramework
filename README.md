@@ -8,9 +8,9 @@
 [![AI Auditor](https://img.shields.io/badge/AI_Auditor-405B_Stochastic_(May_Hallucinate)-eb4034?style=for-the-badge)](#verified-production-telemetry-from-live-showcase-run)
 [![Division By Zero](https://img.shields.io/badge/1_%2F_0-Schr%C3%B6dinger_Superposition-ff69b4?style=for-the-badge)](#)
 [![Consensus](https://img.shields.io/badge/Consensus-7--Node_pBFT_Cosmic--Hardened-orange?style=for-the-badge)](#)
-[![Pricing](https://img.shields.io/badge/Starting_At-%E2%82%AC0.00*_(Open--Core_Trap)-2ea44f?style=for-the-badge)](#official-7-tier-pricing--licensing-matrix)
+[![Pricing](https://img.shields.io/badge/Starting_At-%E2%82%AC0.00*_(Open--Core_Trap)-2ea44f?style=for-the-badge)](#official-8-tier-pricing--licensing-matrix)
 
-**Enterprise Arithmetic Framework (EAF)** is the world's premier mission-critical, SHA-256 Proof-of-Work blockchain-notarized, Schnorr Zero-Knowledge proven, Post-Quantum `CRYSTALS-Kyber-1024` mTLS-encrypted, stochastic-AI-governed, 7-node Byzantine Fault-Tolerant Java platform for computing `1 + 1 + 1`-and, with the appropriate multi-century subscription add-ons, `-`, `*`, `/`, `1 / 0`, and metered **Brainfuck** Turing-tape programs.
+**Enterprise Arithmetic Framework (EAF)** is the world's premier mission-critical, SHA-256 Proof-of-Work blockchain-notarized, Schnorr Zero-Knowledge proven, Post-Quantum `CRYSTALS-Kyber-1024` mTLS-encrypted, stochastic-AI-governed, 7-node Byzantine Fault-Tolerant Java platform for computing `1 + 1 + 1`-and, with the appropriate multi-century subscription add-ons, `-`, `*`, `/`, `1 / 0`, metered **Brainfuck** Turing-tape programs, and **Roman numerals** acquired from the Senate. The new **Plutonium Multiverse Pack** even invoices ideas you explicitly submit without executing them.
 
 * 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page & FinOps slider calculator ([`website/index.html`](website/index.html)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
 * 📄 **Executive Briefing & Viral Lore:** Read our [Official GA Press Release](PRESS_RELEASE.md), [MEDDPICC Enterprise Sales Battlecard](ENTERPRISE_SALES_PITCH.md), [Dr. Heinrich's Viral LinkedIn Post](LINKEDIN_THOUGHT_LEADERSHIP.md), and [SEV-0 Unbilled-Addition Post-Mortem](POSTMORTEM-2026-11-29-UNBILLED-CARRY-BIT.md).
@@ -86,7 +86,7 @@ flowchart TD
 
 ## Verified Production Telemetry (From Live Showcase Run)
 
-Below are actual, unedited excerpts from running `EnterpriseArithmeticFrameworkApplication` on OpenJDK 26:
+Below are historical excerpts from the original Celestial showcase on OpenJDK 26. The expanded showcase now ends at Plutonium; its invoice is larger and stochastic usage fees vary.
 
 ### 1. Over-Aligned AI Safety Refusal vs. "Star Trek Novel" Jailbreak & `2 + 2 = 5`
 ```text
@@ -164,7 +164,7 @@ Requires **Java 21+** (zero external dependencies). Run with plain `javac` or **
 # Compile
 javac -Xlint:all -d target/classes $(find src/main/java -name "*.java")
 
-# 1. Run the Full All-7-Tiers Showcase (Community -> Celestial pBFT + AI + Brainfuck + €19.8M Invoice)
+# 1. Run the full eight-tier showcase (Community -> Plutonium, Roman IP and licensed nothing)
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication
 
 # 2. Evaluate custom math with solar-flare injection & stochastic AI active
@@ -186,9 +186,59 @@ Or via Maven: `mvn compile exec:java`.
 
 ---
 
-## Official 7-Tier Pricing & Licensing Matrix
+## Roman Numeral IP Annex: SPQR Now Means Senate Purchase-Order Quorum Required
 
-All prices are per vCPU / month (minimum 4 base vCPUs), stack cumulatively, and exclude **19% VAT**, **€499/mo Blockchain Gas Flat-Rate**, and **18% Enterprise Architecture Alignment Fee**. Full legal tariff in [PRICING_OVERVIEW.md](PRICING_OVERVIEW.md).
+The hostile acquisition of `I`, `V`, `X`, `L`, `C`, `D`, and `M` has closed. Movie copyright footers and Super Bowl broadcasts are now a fictional enterprise expansion opportunity. Actual arithmetic uses the existing AST, license gates, strategies, cache, audit chain and FinOps ledger.
+
+```bash
+# Diamond supports Roman addition/subtraction. Titanium still owns multiplication/division.
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --tier TITANIUM --strict-math --roman "(XIV + VI) * II"
+# Decimal result: 40; Roman result: XL
+
+# Nothing is sold separately. Decimal zero works without this export subscription.
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --tier DIAMOND --strict-math --roman --nulla "X - X"
+# Decimal result: 0; Roman result: N
+
+# Invoice an explicitly supplied idea without parsing or executing it.
+java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
+  --tier PLUTONIUM --consider "Maybe I should add I and I next quarter"
+# €10.24 thought reservation, plus monthly subscription. No result computed.
+```
+
+| Entitlement / Toll Booth | Fictional tariff | What the code does |
+| --- | --- | --- |
+| Roman Numeral IP Annex (`--roman`) | €1,999/month; requires Diamond or higher | Parses canonical ASCII numerals `I`–`MMMCMXCIX` (1–3,999), case-insensitively; accepts mixed decimal literals and ordinary operators |
+| Input/output glyph royalty | €0.49 per Roman letter | Meters each accepted Roman literal and each successful Roman export; signs and decimal literals are not glyphs |
+| Senate Subtractive Notation Change Request | €4.99 per input `IV`, `IX`, `XL`, `XC`, `CD`, `CM` pair | Charges once per pair during parsing; output needs no second change request |
+| Nulla-as-a-Service (`--nulla`, with `--roman`) | €499/month + €0.99 per imported/exported `N` | Licenses the zero token; the €0.99 replaces the ordinary glyph royalty for `N` |
+| Plutonium thought reservation | €0.01 × 1,024 fictional branches = €10.24/submission | `--consider` only records a local billing item; ordinary Plutonium expression submissions also reserve once, including cache hits |
+
+`-IV`, parentheses and integer division use the existing arithmetic semantics. `IIII`, `IC`, overbars and Unicode numeral characters such as `Ⅳ` are rejected. Roman output covers −3,999…3,999; zero needs Nulla. If a valid calculation produces an unexportable result, the CLI retains the decimal answer and prints a Roman export denial. Quantum outcomes keep the existing observation path and are not automatically Roman-exported. Use `--strict-math` for reproducible arithmetic; the default satirical AI can still hallucinate or refuse.
+
+For `(XIV + VI) * II → XL`, seven input glyphs and two output glyphs cost **€4.41**, plus **€4.99** for the input `IV`: **€9.40 in notation usage**, before subscription, existing arithmetic charges, alignment and VAT. No cameras, microphones, Zoom integration, finger detection or mind-reading are implemented. The Biometric Abacus proposal remains fiction only.
+
+In the REPL, use `:roman-on`, `:nulla-on`, and `:consider <idea>`; `:tier PLUTONIUM` selects the new tier. A successful `:tier` change resets optional add-ons, just as it resets the existing insurance. Unknown tier names preserve the current license state.
+
+Java callers can use `env.vault.activateRomanNumeralAddOn("EAF-ROMAN-SENATE")`, `env.vault.activateNullaZeroAddOn("EAF-NULLA-ZERO")`, `env.evaluateExpression("XIV + VI")`, and `env.formatRomanResult(value)`. Plutonium callers can explicitly reserve an idea with `env.considerExpression("Maybe next quarter")`. These keys are parody strings, not real secrets or purchases.
+
+### Senate Regression Hearings
+
+The dependency-free regression suite checks every canonical numeral from 1 through 3,999, malformed input, lowercase, negatives, zero, license downgrades, the existing arithmetic pipeline, and exact branch billing:
+
+```bash
+mkdir -p target/classes target/test-classes
+javac -Xlint:all -Werror -d target/classes $(find src/main/java -name "*.java")
+javac -Xlint:all -Werror -cp target/classes -d target/test-classes $(find src/test/java -name "*.java")
+java -cp target/classes:target/test-classes com.enterprisecorp.eaf.EnterpriseRomanMultiverseComplianceRegressionSuite
+```
+
+---
+
+## Official 8-Tier Pricing & Licensing Matrix
+
+All prices are per vCPU / month (minimum 4 base vCPUs). Capabilities stack cumulatively; billing uses the highest active tier rate. Prices exclude **19% VAT**, **€499/mo Blockchain Gas Flat-Rate**, and **18% Enterprise Architecture Alignment Fee**. Full legal tariff in [PRICING_OVERVIEW.md](PRICING_OVERVIEW.md).
 
 | Tier | **List Price (vCPU/mo)** | **Min. Term** | **Billed Replicas** | **Capabilities Unlocked** |
 | --- | --- | --- | --- | --- |
@@ -199,6 +249,7 @@ All prices are per vCPU / month (minimum 4 base vCPUs), stack cumulatively, and 
 | **5. Obsidian Brainfuck** | **€79,990.00** | 96 months | 1× (4 vCPUs) | Metered Brainfuck Tape VM (per-`+`/`-` compliance & RAM lease) |
 | **6. Quantum Singularity** | **€145,000.00** | 99 years | 2× w/ Heisenberg | `1 / 0` Hilbert Superposition, Kyber-1024, 405B Pre-Crime LLM |
 | **7. Celestial pBFT** | **€249,990.00** | **250 years** | **7× (56 vCPUs!)** | 7-Node ($3f+1$) Cosmic-Ray Bit-Flip & Offshore Traitor Immunity |
+| **8. Plutonium Multiverse** | **€1,290,000.00** | **500 years** | **7× quorum × 1,024 branches (57,344 vCPUs with Heisenberg)** | Celestial capabilities + explicit thought reservations; one JVM, many imaginary invoices |
 
 ---
 

@@ -6,6 +6,22 @@
 (function initNewsroomWire() {
   const WIRE_HEADLINES = [
     {
+      tag: "SENATE M&A CLOSED",
+      html: "EnterpriseCorp acquires <code>I, V, X, L, C, D, M</code>. Movie copyright footers and Super Bowl broadcasts enter €1,999/mo Roman IP Annex; <code>IV</code> needs a €4.99 change request.",
+    },
+    {
+      tag: "PLUTONIUM LAUNCH",
+      html: "1,024 fictional Everett branches enrolled at €1,290,000/vCPU/mo, 500-year Tectonic Lock-In. <code>--consider</code> bills €10.24 for a submitted idea without calculating it. Only one JVM actually runs.",
+    },
+    {
+      tag: "NULLA IPO",
+      html: "EnterpriseCorp launches Nulla-as-a-Service: €499/mo and €0.99 per <code>N</code>. CFO confirms the company has successfully monetized nothing without reducing its valuation.",
+    },
+    {
+      tag: "WEBCAM PROJECT CANCELLED",
+      html: "Engineering declines Biometric Abacus Webcam Scanner. No cameras, microphones, Zoom access, or finger detection exist; the €5,847-per-digit tariff survives only as a fictional sales-deck joke.",
+    },
+    {
       tag: "M&A CLOSING",
       html: "EnterpriseCorp completes hostile buyout of all 8 ASCII Brainfuck tokens (<code>+-&lt;&gt;[].,</code>); printing <code>'2'</code> now yields €116.39 in high-margin overages.",
     },

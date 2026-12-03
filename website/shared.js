@@ -78,6 +78,17 @@
       perOpFee: 22.6,
       defaultDisplayMonthly: 19829618.48,
     },
+    PLUTONIUM: {
+      code: "PLUTONIUM-MULTIVERSE",
+      ratePerVcpu: 1290000,
+      quorumNodes: 7,
+      multiverseBranches: 1024,
+      lockInLabel: "500-Year Tectonic Lock-In",
+      lockInMonths: 500 * 12,
+      hasGas: true,
+      perOpFee: 22.6,
+      defaultDisplayMonthly: (4 * 7 * 1024 * 1290000 + 499 + 1200) * 1.18 * 1.19,
+    },
   };
 
   const eurFormatter = new Intl.NumberFormat("en-IE", {
@@ -90,6 +101,9 @@
   const intFormatter = new Intl.NumberFormat("en-US");
 
   function formatCompactEur(amount) {
+    if (amount >= 1_000_000_000_000) {
+      return `€${(amount / 1_000_000_000_000).toFixed(2)} Trillion`;
+    }
     if (amount >= 1_000_000_000) {
       return `€${(amount / 1_000_000_000).toFixed(2)} Billion`;
     }
@@ -463,6 +477,7 @@
             <div>
               <span>Selected Package:</span>
               <strong id="modal-selected-tier">CELESTIAL-PBFT-COSMIC</strong>
+              <span id="modal-selected-term">250-Year Galactic Dynasty</span>
             </div>
             <div>
               <span>Live Net-0 SEPA Debit (with Sneak-Addons):</span>
@@ -531,7 +546,7 @@
         <div id="modal-step-certificate" hidden>
           <div class="certificate-box">
             <p class="cert-stamp">PARODY CERTIFICATE &bull; ZERO DATA &bull; NOT LEGALLY BINDING</p>
-            <h2 style="margin-top: 0;">Congratulations on Your 250-Year Dynasty Lock-In!</h2>
+            <h2 id="cert-term-heading" style="margin-top: 0;">Your Imaginary Contract Is Provisioned!</h2>
             <p id="cert-status-log" class="cert-log"></p>
             <dl class="cert-details">
               <div>
@@ -676,6 +691,7 @@
     const tier = TIER_CATALOG[checkoutState.tierKey] || TIER_CATALOG.CELESTIAL;
     const combinedTotal = checkoutState.baseMonthlyEur + computeSneakAddonTotal();
     modalSelectedTierEl.textContent = tier.code;
+    document.getElementById("modal-selected-term").textContent = tier.lockInLabel;
     modalSelectedPriceEl.textContent = `${eurFormatter.format(combinedTotal)} / mo`;
     return combinedTotal;
   }
@@ -745,6 +761,7 @@
 
     document.getElementById("cert-license-key").textContent =
       `EAF-${checkoutState.tierKey}-2026-PARODY-${randomHex}`;
+    document.getElementById("cert-term-heading").textContent = `Congratulations: ${tier.lockInLabel}!`;
     document.getElementById("cert-imaginary-bill").textContent =
       `${eurFormatter.format(finalBill)} / mo (100% Imaginary)`;
     document.getElementById("cert-status-log").textContent = [
@@ -752,6 +769,7 @@
       "✔ Preheated metaphorical compliance oven to 350°F",
       "✔ Confirmed 'strawberry' contains zero letter 'p's (8,450 thinking tokens)",
       `✔ Provisioned ${tier.quorumNodes}x imaginary validator pod(s) in Frankfurt Salt Mine`,
+      `✔ Registered ${tier.multiverseBranches || 1} fictional billing branch(es); no extra universes created`,
     ].join("\n");
 
     stepConfigure.hidden = true;
@@ -815,6 +833,8 @@
   // 8. FOMO Live Social-Proof Toast
   // ==========================================================================
   const FOMO_EVENTS = [
+    "<strong>Chief Antiquity Officer</strong> licensed <code>IV</code>; €4.99 Senate change request approved. The preceding <code>I</code> was not authorized to move left.",
+    "<strong>Alternate-Universe CFO</strong> considered adding two numbers; €10.24 Plutonium reservation billed. Result not computed. Shareholder value preserved.",
     "<strong>Chief Domestic Appliance Officer</strong> in Zurich locked in <strong>250-Yr Celestial pBFT</strong> (€19,829,618.48/mo).",
     "<strong>Junior Dev</strong> in Berlin hovered over an IntelliJ variable - <strong>€14.50 Wavefunction Collapse Fee</strong> auto-debited!",
     "<strong>Shadow-IT Bot</strong> caught <code>for (int i=0; i&lt;10; i++)</code> in London - <strong>€58,470.00 Net-0 True-Up</strong> collected!",

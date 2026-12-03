@@ -74,3 +74,15 @@ To justify multiplying every customer's base vCPU count by **`7×`** (or **`14×
 | --- | --- | --- | --- |
 | **[ADR-0001](ADR-0001-why-we-rejected-a-plus-b.md)** | **Why We Rejected Native `return a + b;` Primitive Execution** | `ACCEPTED (IRREVOCABLE UNTIL 2276)` | `1970-01-01` *(Ratified `2026-11-30`)* |
 | **[ADR-0002](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md)** | **Migrating `1 / 0` and `1 + 1` into a `4,294,967,296`-State Quantum Hilbert Space** | `ACCEPTED (WAVEFUNCTION COHERENT)` | `2025-04-01` *(Ratified `2026-11-30`)* |
+
+## 6. Senate Notation Gateway & Everett Revenue Replication
+
+`EnterpriseRomanNumeralLicensingAdapterFacade` is the notation Adapter/Facade at the edge of `EnterpriseExpressionCompiler`. It validates canonical Roman literals before metering their glyphs and subtractive pairs, then passes ordinary integers into the existing operand factory. Roman input never bypasses Diamond, Titanium, negative-number or AI policy checks. `N` adds an explicit Nulla entitlement; unary signs remain AST nodes. Output conversion is a separate metered call through `EnterpriseRuntimeEnvironment.formatRomanResult(int)` and cannot truncate values beyond ±3,999.
+
+The licensing vault tracks the Roman and Nulla add-ons separately from the highest cumulative tier. `activateUpToTier` validates the requested name before mutating state, then resets optional entitlements. Compilation runs before the existing tier-scoped cache lookup, preserving notation license enforcement and per-import royalties on cache hits.
+
+Plutonium activates Celestial prerequisites and exposes a fixed **1,024-branch billing multiplier**. `FinOpsBillingLedger` multiplies base vCPUs by quorum replicas, branch count and the optional Heisenberg factor; notation subscriptions remain flat. An explicit `considerExpression` call records one €10.24 local reservation without constructing an AST. Normal Plutonium expression submissions reserve before compiling, so failed compilation does not reverse the fictional reservation. No real multiverse state, extra processes or surveillance are involved.
+
+The website remains static and local: prerecorded terminal demonstrations plus a deterministic FinOps estimate. The Roman profile explains its glyph counts; optional add-ons follow tier prerequisites and the shared signup total. The mobile matrix's ninth column carries the Plutonium label. The Biometric Abacus scanner has no implementation, permissions, device access or hidden background work.
+
+The dependency-free `EnterpriseRomanMultiverseComplianceRegressionSuite` exhaustively round-trips all 3,999 canonical numerals and checks billing, license transitions, signed/zero notation and integration with the existing arithmetic pipeline. CI compiles it with the same strict lint gate as production sources.

@@ -32,8 +32,8 @@
     <div class="container top-banner-inner">
       <span class="ticker-pill">LUX: EAFQ ▲ 420.69%</span>
       <p class="top-banner-text">
-        <strong>BREAKING M&amp;A WIRE:</strong> EnterpriseCorp acquires global IP rights to all 8 ASCII tokens of
-        <code>Brainfuck</code> - closing the open-source <code>1 + 1</code> escape loophole.
+        <strong>BREAKING M&amp;A WIRE:</strong> EnterpriseCorp acquires <code>I, V, X, L, C, D, M</code>.
+        Movie copyright footers and Super Bowl broadcasts now require a Senate purchase order.
       </p>
       <a href="newsroom.html" class="top-banner-link">Read Live Press Ticker &rarr;</a>
     </div>
@@ -140,7 +140,7 @@
             </div>
             <div class="kpi-item">
               <dt>Max Contract Lock-In</dt>
-              <dd>250 Yrs</dd>
+              <dd>500 Yrs</dd>
             </div>
             <div class="kpi-item">
               <dt>Avg. Showcase Invoice</dt>
@@ -175,6 +175,8 @@
             <button type="button" class="preset-chip" data-demo="brainfuck">
               Brainfuck 1+1
             </button>
+            <button type="button" class="preset-chip" data-demo="roman">XIV + VI (Roman IP)</button>
+            <button type="button" class="preset-chip" data-demo="plutonium">Consider an Addition</button>
           </div>
 
           <pre class="terminal-screen" role="region" aria-labelledby="live-terminal-label"
@@ -299,7 +301,7 @@
             <div class="billing-cycle-trap">
               <label for="chk-reverse-annual" style="display: flex; align-items: center; gap: 0.65rem; cursor: pointer; font-weight: 700;">
                 <input type="checkbox" id="chk-reverse-annual" switch checked>
-                <span>Pre-Pay 250-Yr Dynasty Escrow (<strong>SAVE -15%!</strong>)</span>
+                <span>Pre-Pay Full Contract Escrow (<strong>SAVE -15%!</strong>)</span>
               </label>
               <span class="control-readout">+15% Escrow Custody Surcharge</span>
             </div>
@@ -317,7 +319,9 @@
                 <option value="OBSIDIAN">Obsidian Brainfuck - €79,990 / vCPU / mo (Metered Tape VM)</option>
                 <option value="QUANTUM">Quantum Singularity - €145,000 / vCPU / mo ('1 / 0' Hilbert)</option>
                 <option value="CELESTIAL" selected>Celestial pBFT - €249,990 / vCPU / mo (7x Quorum Nodes!)</option>
+                <option value="PLUTONIUM">Plutonium Multiverse - €1,290,000 / vCPU / mo (1,024 Branches!)</option>
               </select>
+              <p class="micro-trap-fineprint" id="multiverse-billing-note"></p>
             </div>
 
             <div class="control-group">
@@ -377,6 +381,23 @@
                 <input type="checkbox" id="chk-physicist">
                 <span><strong>Dedicated On-Site Physicist to Slap Hands Off Debugger</strong> (€48,000.00 / mo)</span>
               </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-roman">
+                <span><strong>Roman Numeral IP Annex</strong> (€1,999 / mo; Diamond or above).
+                  The Senate has acquired your movie's copyright year.</span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="chk-nulla" disabled>
+                <span><strong>Nulla-as-a-Service</strong> (€499 / mo; requires Roman IP).
+                  Finally, pay a recurring fee for absolutely nothing.</span>
+              </label>
+              <p class="micro-trap-fineprint">
+                Roman usage profile: each monthly calculation is <code>XIV + VI → XX</code>
+                (7 glyphs × €0.49 + one €4.99 subtractive-notation permit = €8.42).
+                With Nulla, the profile becomes <code>X - X → N</code> (2 glyphs × €0.49 + €0.99 zero certificate = €1.97).
+                Notation subscriptions are flat; neither they nor notation usage multiply across branches.
+                This is a workload estimate; the Java invoice meters the expression you actually submit.
+              </p>
             </fieldset>
           </form>
 
@@ -419,6 +440,18 @@
                 <dt>Shadow-IT Native Operator True-Up (3&times; Diamond)</dt>
                 <dd id="inv-val-shadow">€116,940.00</dd>
               </div>
+              <div class="invoice-row">
+                <dt>Roman IP &amp; Nulla Monthly Subscriptions</dt>
+                <dd id="inv-val-notation-subscriptions">€0.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Roman Glyph, Senate Permit &amp; Zero Certificate Usage</dt>
+                <dd id="inv-val-notation">€0.00</dd>
+              </div>
+              <div class="invoice-row">
+                <dt>Everett Thought Reservations (€10.24 / submission)</dt>
+                <dd id="inv-val-thoughts">€0.00</dd>
+              </div>
               <div class="invoice-row" id="inv-row-escrow">
                 <dt>Reverse-Discount Escrow Custody Surcharge (+15%)</dt>
                 <dd id="inv-val-escrow">€0.00</dd>
@@ -455,7 +488,7 @@
       </div>
     </section>
 
-    <!-- Full 7-Tier Pricing & Licensing Matrix (modern-web-guidance responsive-table) -->
+    <!-- Full 8-Tier Pricing & Licensing Matrix (modern-web-guidance responsive-table) -->
     <section id="pricing-section" class="section-block" aria-labelledby="pricing-heading">
       <div class="container">
         <div class="section-header">
@@ -482,6 +515,7 @@
                 <th scope="col">Obsidian Brainfuck</th>
                 <th scope="col">Quantum Singularity</th>
                 <th scope="col" class="highlight-col">Celestial pBFT</th>
+                <th scope="col">Plutonium Multiverse</th>
               </tr>
             </thead>
             <tbody>
@@ -494,6 +528,7 @@
                 <td><strong>€79,990</strong></td>
                 <td><strong>€145,000</strong></td>
                 <td class="highlight-col"><strong>€249,990</strong> <em>(&times;7!)</em></td>
+                <td><strong>€1,290,000</strong> <em>(×7 ×1,024!)</em></td>
               </tr>
               <tr>
                 <th scope="row">Minimum Term</th>
@@ -504,6 +539,7 @@
                 <td>96 months</td>
                 <td>99 years</td>
                 <td class="highlight-col"><strong>250 years</strong></td>
+                <td><strong>500 years</strong> (Tectonic)</td>
               </tr>
               <tr>
                 <th scope="row">Permitted Operands</th>
@@ -514,6 +550,7 @@
                 <td>+ 8-bit Tape RAM</td>
                 <td>All 2<sup>32</sup> at once</td>
                 <td class="highlight-col">ECC Rad-Hardened</td>
+                <td>Same integers; 1,024 fictional invoices</td>
               </tr>
               <tr>
                 <th scope="row">Addition &amp; Subtraction</th>
@@ -524,6 +561,7 @@
                 <td>+ Tape <code>+</code> / <code>-</code></td>
                 <td>Retroactive in time</td>
                 <td class="highlight-col">5/7 pBFT Quorum</td>
+                <td>5/7 quorum + thought reservation</td>
               </tr>
               <tr>
                 <th scope="row">Multiply &amp; Divide</th>
@@ -534,6 +572,7 @@
                 <td>&#9989; Unlocked</td>
                 <td>&#9989; + <strong><code>1 / 0</code> Hilbert</strong></td>
                 <td class="highlight-col">&#9989; No-Cloning <code>1/0</code></td>
+                <td>&#9989; Inherited from Celestial</td>
               </tr>
               <tr>
                 <th scope="row">Brainfuck Tape VM</th>
@@ -544,6 +583,7 @@
                 <td>&#9989; €0.89 / <code>+</code></td>
                 <td>&#9989; Quantum VM</td>
                 <td class="highlight-col">&#9989; 7-Node pBFT Tape</td>
+                <td>&#9989; Inherited; no extra VMs</td>
               </tr>
               <tr>
                 <th scope="row">AI Smart-Contract LLM</th>
@@ -554,6 +594,7 @@
                 <td>+ Halting Pre-Crime</td>
                 <td>405B Thinking (<code>2+2=5</code>)</td>
                 <td class="highlight-col">405B + Star Trek Appeal</td>
+                <td>405B + Counterfactual Procurement</td>
               </tr>
               <tr>
                 <th scope="row">Transport &amp; Ledger</th>
@@ -564,6 +605,7 @@
                 <td>DLP Byte Egress</td>
                 <td>CRYSTALS-Kyber-1024</td>
                 <td class="highlight-col">Salt Mine + L2 Orbit</td>
+                <td>One JVM, 1,024 billing branches</td>
               </tr>
               <tr>
                 <th scope="row">Support SLA</th>
@@ -574,10 +616,52 @@
                 <td>Dedicated Esotericist</td>
                 <td>On-Site Physicist</td>
                 <td class="highlight-col"><strong>Orbital Strike Team</strong></td>
+                <td>Continental Drift Escalation Desk</td>
               </tr>
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="section-block section-alt" aria-labelledby="acquisition-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">HISTORICAL TECHNICAL DEBT, NOW RECURRING</p>
+          <h2 id="acquisition-heading">We Acquired Antiquity. Then We Invoiced Every Universe.</h2>
+          <p class="section-subtitle">Three new procurement emergencies. Zero new reasons to use a calculator.</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-badge">M&amp;A CLOSED</span>
+            <h3>SPQR: Senate Purchase-Order Quorum Required</h3>
+            <p>Compute <code>(XIV + VI) * II = XL</code> through the same enterprise pipeline.
+              Pay €1,999/mo for seven letters, €0.49 per imported or exported glyph, and €4.99 per
+              input subtractive pair. <code>IV</code> is a change request; <code>IIII</code> is an architecture violation.</p>
+            <p class="pillar-meta">Diamond+ required. Multiplication still needs Titanium. The Romans cannot bypass Procurement.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-badge">NOTHING-AS-A-SERVICE</span>
+            <h3>Your Result Is Zero. Your Invoice Isn't.</h3>
+            <p><code>X - X</code> returns decimal zero, but exporting <code>N</code> requires the
+              €499/mo Nulla retainer plus €0.99 per zero certificate. Returning an empty string is
+              not a supported cancellation workflow.</p>
+            <p class="pillar-meta">Roman negatives use a minus sign. Results beyond ±3,999 remain decimal; marble overbars await procurement.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-badge">PLUTONIUM MULTIVERSE</span>
+            <h3>Every Possible You. One Unavoidable Invoice.</h3>
+            <p>€1,290,000/vCPU/mo × 7 replicas × 1,024 fictional branches. A 500-year Tectonic Lock-In
+              survives continental drift. Submit an idea with <code>--consider</code> and pay €10.24
+              without receiving the burden of an answer.</p>
+            <button type="button" class="btn btn-primary js-open-signup" data-preset-tier="PLUTONIUM">
+              Encumber My Alternate Selves &rarr;
+            </button>
+          </article>
+        </div>
+        <p class="micro-trap-fineprint">Biometric Abacus Webcam Scanner: rejected by Engineering.
+          The fictional €5,847-per-finger tariff remains a sales-deck joke. This site never accesses a camera,
+          microphone, video call, or your thoughts.</p>
       </div>
     </section>
 

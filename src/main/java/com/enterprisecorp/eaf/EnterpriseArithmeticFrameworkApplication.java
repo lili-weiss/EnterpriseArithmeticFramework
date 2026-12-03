@@ -23,8 +23,8 @@ import java.util.Scanner;
  * Standalone Unified Release combining:
  * - 23 Gang-of-Four Design Patterns for '+', '-', '*', '/', parentheses & unary
  * negation
- * - 7 Cumulative Enterprise Subscription Tiers (Community €0 Trap -> Celestial
- * €249,990/vCPU/mo)
+ * - 8 Cumulative Enterprise Subscription Tiers (Community -> Plutonium Multiverse)
+ * - Separately licensed Roman numerals and Nulla-as-a-Service zero certification
  * - Stochastic AI Smart-Contract Auditor (dynamic alignment/hallucination risk,
  * CoT token billing,
  * HR meme-number & occult-number surcharges, over-aligned moral refusals &
@@ -55,8 +55,14 @@ public class EnterpriseArithmeticFrameworkApplication {
         boolean strictMath = argList.remove("--strict-math");
         boolean forceHallucination = argList.remove("--force-hallucination");
         boolean forceRefusal = argList.remove("--force-refusal");
+        boolean romanNotation = argList.remove("--roman");
+        boolean nullaZero = argList.remove("--nulla");
+        if (nullaZero && !romanNotation) {
+            throw new IllegalArgumentException("--nulla requires --roman. Please purchase the concept before purchasing its absence.");
+        }
 
         String requestedTier = extractFlagValue(argList, "--tier");
+        String contemplation = extractFlagValue(argList, "--consider");
         String bfInlineCode = extractFlagValue(argList, "--brainfuck");
         if (bfInlineCode == null) {
             bfInlineCode = extractFlagValue(argList, "--bf");
@@ -64,16 +70,32 @@ public class EnterpriseArithmeticFrameworkApplication {
         String bfFilePath = extractFlagValue(argList, "--bf-file");
         String stdinData = extractFlagValue(argList, "--input");
 
-        if (interactive) {
-            runInteractiveRepl(requestedTier, aiChaos, strictMath);
+        if (contemplation != null) {
+            if (interactive || bfInlineCode != null || bfFilePath != null || !argList.isEmpty() || romanNotation) {
+                throw new IllegalArgumentException("--consider is a standalone reservation, not an execution or notation export.");
+            }
+            EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, false);
+            env.vault.activateUpToTier(requestedTier == null ? "PLUTONIUM" : requestedTier);
+            env.considerExpression(contemplation);
+            System.out.println("[RESULT]: Not computed. Revenue achieved without the overhead of providing a service.");
+            env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+        } else if (interactive) {
+            runInteractiveRepl(requestedTier, aiChaos, strictMath, romanNotation, nullaZero);
         } else if (bfInlineCode != null || bfFilePath != null) {
+            if (romanNotation) {
+                throw new IllegalArgumentException("--roman applies to arithmetic expressions, not Brainfuck byte output.");
+            }
             String code = bfFilePath != null ? Files.readString(Path.of(bfFilePath)) : bfInlineCode;
             runBrainfuckCli(code, stdinData, requestedTier, bfTrace, solarStorm, aiChaos, strictMath);
         } else if (!argList.isEmpty()) {
             String expression = String.join(" ", argList);
             runCustomExpressionCli(
-                    expression, requestedTier, solarStorm, aiChaos, strictMath, forceHallucination, forceRefusal);
+                    expression, requestedTier, solarStorm, aiChaos, strictMath, forceHallucination, forceRefusal,
+                    romanNotation, nullaZero);
         } else {
+            if (romanNotation) {
+                throw new IllegalArgumentException("Supply a Roman expression or use --interactive --roman.");
+            }
             runFullPublicEnterpriseShowcase();
         }
     }
@@ -92,7 +114,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("Usage:");
         System.out.println("  java ... EnterpriseArithmeticFrameworkApplication");
         System.out.println(
-                "      Runs the complete Enterprise Showcase across all 7 tiers, AI Auditor, Brainfuck & pBFT.");
+                "      Runs all 8 tiers, AI Auditor, Brainfuck, pBFT, Roman IP and multiverse billing.");
         System.out.println("  java ... EnterpriseArithmeticFrameworkApplication [flags] \"<math_expression>\"");
         System.out.println(
                 "      Evaluates +, -, *, /, ( ), unary - with live stochastic AI ethics & hallucination risk.");
@@ -102,7 +124,10 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  java ... EnterpriseArithmeticFrameworkApplication --interactive");
         System.out.println("      Starts the interactive Arithmetic, AI Auditor, Brainfuck, Quantum & FinOps REPL.");
         System.out.println("\nFlags:");
-        System.out.println("  --tier <NAME>           COMMUNITY|PLATINUM|DIAMOND|TITANIUM|OBSIDIAN|QUANTUM|CELESTIAL");
+        System.out.println("  --tier <NAME>           COMMUNITY|PLATINUM|DIAMOND|TITANIUM|OBSIDIAN|QUANTUM|CELESTIAL|PLUTONIUM");
+        System.out.println("  --roman                Buy Roman IP Annex; accept I..MMMCMXCIX and export signed Roman results (Diamond+)");
+        System.out.println("  --nulla                With --roman, license N (zero). Nothing costs €499/mo plus usage.");
+        System.out.println("  --consider \"<idea>\"    Reserve an unexecuted thought (€0.01 x 1,024 branches; defaults to Plutonium)");
         System.out.println(
                 "  --ai-chaos              Crank LLM temperature (frequent hallucinations & safety refusals!)");
         System.out.println("  --force-hallucination   Guarantee an AI sycophantic hallucination on the next operation");
@@ -215,8 +240,24 @@ public class EnterpriseArithmeticFrameworkApplication {
                 BrainfuckEnterpriseCatalog.CLASSIC_HELLO_WORLD, "", false);
         cosmicHello.printTelemetryReport("pBFT Radiation-Hardened 'Hello World!'");
 
-        // 6. Telemetry Summaries, True-Up Scan & Unified Invoice
-        System.out.println("\n━━━ [STAGE 6: AI TELEMETRY, pBFT QUORUM HEALTH & SHADOW-IT TRUE-UP] ━━━━━━━━");
+        // 6. Ancient notation and modern monetization, now across fictional branches.
+        System.out.println("\n━━━ [STAGE 6: ROMAN IP ACQUISITION & PLUTONIUM MULTIVERSE] ━━━━━━━━━━━━━━━");
+        env.vault.activatePlutoniumMultiverseAddOn("EAF-PLUTONIUM-EVERETT-500-YEAR-TECTONIC");
+        configureRomanAddOns(env, true, true);
+        AiBehaviorMode previousRomanDemoMode = env.aiAuditor.getBehaviorMode();
+        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+        try {
+            EvaluationOutcome romanOutcome = env.evaluateExpression("(XIV + VI) * II");
+            System.out.println("[SENATE-CERTIFIED RESULT]: ".concat(env.formatRomanResult(romanOutcome.getClassicalValue())));
+            EvaluationOutcome nullaOutcome = env.evaluateExpression("X - X");
+            System.out.println("[NULLA-AS-A-SERVICE]: ".concat(env.formatRomanResult(nullaOutcome.getClassicalValue())));
+            env.considerExpression("Maybe we should add I and I next quarter");
+        } finally {
+            env.aiAuditor.setBehaviorMode(previousRomanDemoMode);
+        }
+
+        // 7. Telemetry Summaries, True-Up Scan & Unified Invoice
+        System.out.println("\n━━━ [STAGE 7: AI TELEMETRY, pBFT QUORUM HEALTH & SHADOW-IT TRUE-UP] ━━━━━━━━");
         ShadowItGitComplianceScanner.scanSampleCustomerSnippet(
                 "for (int i = 0; i < 10; i++) { int total = price + tax; }",
                 env.billing);
@@ -268,9 +309,12 @@ public class EnterpriseArithmeticFrameworkApplication {
             boolean aiChaos,
             boolean strictMath,
             boolean forceHallucination,
-            boolean forceRefusal) throws Exception {
+            boolean forceRefusal,
+            boolean romanNotation,
+            boolean nullaZero) throws Exception {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
         env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+        configureRomanAddOns(env, romanNotation, nullaZero);
         if (env.vault.isTitaniumActive() && !forceRefusal) {
             env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
         }
@@ -289,6 +333,7 @@ public class EnterpriseArithmeticFrameworkApplication {
                         + " (±" + q.getHeisenbergTimestampJitterNanos() + " ns)");
             } else {
                 System.out.println("[FINAL ENTERPRISE RESULT]: " + outcome.getClassicalValue());
+                printRomanResultIfLicensed(env, outcome.getClassicalValue());
             }
             System.out.println(
                     "[BLOCKCHAIN VALID]: " + env.ledger.isChainValid() + " (" + env.ledger.getChainSize() + " blocks)");
@@ -310,9 +355,11 @@ public class EnterpriseArithmeticFrameworkApplication {
     // MODE 4: UNIFIED INTERACTIVE REPL
     // =============================================================================================
 
-    private static void runInteractiveRepl(String requestedTier, boolean aiChaos, boolean strictMath) {
+    private static void runInteractiveRepl(String requestedTier, boolean aiChaos, boolean strictMath,
+            boolean romanNotation, boolean nullaZero) {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, false);
         env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+        configureRomanAddOns(env, romanNotation, nullaZero);
         env.vault.activateAiHallucinationInsurance("EAF-INSURE-MORAL-MATH-1200");
         configureAiMode(env, aiChaos, strictMath, false, false);
 
@@ -329,6 +376,8 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  :ai-stats             Inspect AI Smart-Contract Auditor token & alignment stats");
         System.out.println("  :solar-storm / :quorum Arm a 400 GeV solar flare or inspect 7-node pBFT cluster");
         System.out.println("  :bf <code> / :bf-1plus1 / :bf-hello  Run metered Brainfuck programs");
+        System.out.println("  :roman-on / :nulla-on  License Roman notation / zero (reset when :tier changes)");
+        System.out.println("  :consider <idea>      Plutonium thought reservation; no arithmetic executed");
         System.out.println("  :tier <NAME> / :logs / :undo / :invoice / :ledger / :quit\n");
 
         try (Scanner scanner = new Scanner(System.in)) {
@@ -345,7 +394,7 @@ public class EnterpriseArithmeticFrameworkApplication {
                 try {
                     if (line.equalsIgnoreCase(":quit") || line.equalsIgnoreCase(":exit")) {
                         System.out.println(
-                                "[MSA NOTICE] Early termination prior to Year 2276 incurs a 250-year galactic dynasty buyout.");
+                                "[MSA NOTICE] Early termination incurs the remaining fictional term: ".concat(env.vault.getContractLockInTerm()));
                         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
                         break;
                     } else if (line.equalsIgnoreCase(":ai-chaos")) {
@@ -384,6 +433,12 @@ public class EnterpriseArithmeticFrameworkApplication {
                                 .printTelemetryReport("Hello World!");
                     } else if (line.toLowerCase(Locale.ROOT).startsWith(":tier ")) {
                         env.vault.activateUpToTier(line.substring(6).trim());
+                    } else if (line.equalsIgnoreCase(":roman-on")) {
+                        configureRomanAddOns(env, true, false);
+                    } else if (line.equalsIgnoreCase(":nulla-on")) {
+                        env.vault.activateNullaZeroAddOn("EAF-NULLA-NOTHING-TO-DECLARE");
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":consider ")) {
+                        env.considerExpression(line.substring(10).trim());
                     } else if (line.equalsIgnoreCase(":logs")) {
                         boolean next = !env.consoleLogger.isEnabled();
                         env.consoleLogger.setEnabled(next);
@@ -405,6 +460,7 @@ public class EnterpriseArithmeticFrameworkApplication {
                             System.out.println("  => [COLLAPSED SUPERPOSITION]: " + collapsed);
                         } else {
                             System.out.println("  => " + outcome.getClassicalValue());
+                            printRomanResultIfLicensed(env, outcome.getClassicalValue());
                         }
                     }
                 } catch (Exception e) {
@@ -412,6 +468,24 @@ public class EnterpriseArithmeticFrameworkApplication {
                             "  [ENTERPRISE EXCEPTION] " + e.getClass().getSimpleName() + ": " + e.getMessage());
                 }
             }
+        }
+    }
+
+    private static void configureRomanAddOns(EnterpriseRuntimeEnvironment env, boolean romanNotation, boolean nullaZero) {
+        if (romanNotation) {
+            env.vault.activateRomanNumeralAddOn("EAF-ROMAN-SENATE-HOSTILE-ACQUISITION");
+        }
+        if (nullaZero) {
+            env.vault.activateNullaZeroAddOn("EAF-NULLA-NOTHING-TO-DECLARE");
+        }
+    }
+
+    private static void printRomanResultIfLicensed(EnterpriseRuntimeEnvironment env, int value) {
+        if (!env.vault.isRomanNumeralsActive()) return;
+        try {
+            System.out.println("[ROMAN ENTERPRISE RESULT]: ".concat(env.formatRomanResult(value)));
+        } catch (IllegalArgumentException | IllegalStateException deniedExport) {
+            System.out.println("[ROMAN EXPORT DENIED]: ".concat(deniedExport.getMessage()));
         }
     }
 

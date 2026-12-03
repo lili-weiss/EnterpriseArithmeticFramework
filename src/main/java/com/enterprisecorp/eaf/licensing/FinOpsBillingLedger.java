@@ -36,7 +36,13 @@ public class FinOpsBillingLedger {
         // Celestial pBFT multiplies base vCPUs by 7 replicas across orbital/bunker zones!
         int replicaMultiplier = vault.isCelestialPbftActive() ? 7 : 1;
         int heisenbergMultiplier = heisenbergComplianceSurchargeActive ? 2 : 1;
-        return provisionedVcpus * replicaMultiplier * heisenbergMultiplier;
+        return Math.multiplyExact(Math.multiplyExact(provisionedVcpus, replicaMultiplier),
+                Math.multiplyExact(heisenbergMultiplier, vault.getRegisteredMultiverseBranches()));
+    }
+
+    public BigDecimal calculateNotationSubscriptions(EnterpriseLicenseVault vault) {
+        return (vault.isRomanNumeralsActive() ? new BigDecimal("1999.00") : BigDecimal.ZERO)
+                .add(vault.isNullaZeroActive() ? new BigDecimal("499.00") : BigDecimal.ZERO);
     }
 
     public BigDecimal calculateOverageSubtotal() {
@@ -53,7 +59,8 @@ public class FinOpsBillingLedger {
         BigDecimal insurance = vault.isAiHallucinationInsuranceActive() ? AI_INSURANCE_MONTHLY_FEE : BigDecimal.ZERO;
         BigDecimal gasFee = vault.isPlatinumActive() ? BLOCKCHAIN_GAS_FLAT_RATE : BigDecimal.ZERO;
 
-        BigDecimal netSubtotal = baseLicense.add(overages).add(insurance).add(gasFee);
+        BigDecimal netSubtotal = baseLicense.add(overages).add(insurance).add(gasFee)
+                .add(calculateNotationSubscriptions(vault));
         BigDecimal alignmentFee = netSubtotal.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
         BigDecimal preTax = netSubtotal.add(alignmentFee);
         BigDecimal vat = preTax.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
@@ -79,21 +86,25 @@ public class FinOpsBillingLedger {
                 ? BLOCKCHAIN_GAS_FLAT_RATE
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
-        BigDecimal netVolume = baseTotal.add(overageTotal).add(insurance).add(gasFee);
+        BigDecimal notationSubscriptions = calculateNotationSubscriptions(vault);
+        BigDecimal netVolume = baseTotal.add(overageTotal).add(insurance).add(gasFee).add(notationSubscriptions);
         BigDecimal alignmentFee = netVolume.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
         BigDecimal taxableAmount = netVolume.add(alignmentFee);
         BigDecimal vat = taxableAmount.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
         BigDecimal grandTotal = taxableAmount.add(vat);
 
-        String vcpuExplanation = effectiveVcpus + " vCPUs (4 base"
-                + (vault.isCelestialPbftActive() ? " x 7 pBFT" : "")
-                + (heisenbergComplianceSurchargeActive ? " x 2 Heisenberg" : "") + ")";
+        String vcpuExplanation = String.format("%d (4 base x %d pBFT x %d branches x %d audit)",
+                effectiveVcpus, vault.isCelestialPbftActive() ? 7 : 1,
+                vault.getRegisteredMultiverseBranches(), heisenbergComplianceSurchargeActive ? 2 : 1);
 
         System.out.println("\n╔═══════════════════════════════════════════════════════════════════════════╗");
         System.out.println("║      EAF OFFICIAL ENTERPRISE FINOPS & OVERAGE INVOICE (MSA ANNEX IV)      ║");
         System.out.println("╠═══════════════════════════════════════════════════════════════════════════╣");
         System.out.printf("║ Active Subscription Tier : %-46s ║%n", vault.getHighestActiveTierName());
         System.out.printf("║ Minimum Contract Lock-In : %-46s ║%n", vault.getContractLockInTerm());
+        if (vault.isPlutoniumMultiverseActive()) {
+            System.out.printf("║ Fictional Everett Branches: %-46d ║%n", vault.getRegisteredMultiverseBranches());
+        }
         System.out.printf("║ Billed vCPU Allocation   : %-46s ║%n", vcpuExplanation);
         System.out.println("╠───────────────────────────────────────────────────────────────────────────╣");
         System.out.printf("║ %-52s %20s ║%n", "Base vCPU Subscription (" + effectiveVcpus + " x €" + basePerVcpu + ")", "€" + baseTotal);
@@ -102,6 +113,12 @@ public class FinOpsBillingLedger {
         }
         if (vault.isAiHallucinationInsuranceActive()) {
             System.out.printf("║ %-52s %20s ║%n", "AI Hallucination & Halting-Problem Insurance", "€" + insurance);
+        }
+        if (vault.isRomanNumeralsActive()) {
+            System.out.printf("║ %-52s %20s ║%n", "Roman Numeral IP Annex (monthly)", "€1999.00");
+        }
+        if (vault.isNullaZeroActive()) {
+            System.out.printf("║ %-52s %20s ║%n", "Nulla-as-a-Service (monthly)", "€499.00");
         }
         System.out.println("╠─── Usage-Based Micropayments, Esoteric & Cosmic-Ray Fees ─────────────────╣");
         if (groupedSums.isEmpty()) {

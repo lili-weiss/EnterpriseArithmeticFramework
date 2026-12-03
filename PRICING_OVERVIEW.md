@@ -2,7 +2,7 @@
 
 > *Satire Disclaimer: Every price, contract duration, penalty clause, and invoice item in this document is 100% fictional comedy.*
 
-**Document ID:** `EAF-FINOPS-MSA-ANNEX-IV-IX-XIX-REV8`
+**Document ID:** `EAF-FINOPS-MSA-ANNEX-IV-IX-XIX-REV9`
 
 **Effective Date:** Q4 2026 - Until Thermodynamic Heat Death ( $\Delta S = 0$ )
 
@@ -19,25 +19,25 @@ All subscription rates below are quoted **per vCPU / month** (minimum **4 base v
 
 > **Mandatory Stacking Rule:** Tiers are strictly cumulative. You cannot purchase *Quantum Singularity* (`1 / 0`) without maintaining active, non-delinquent base subscriptions for *Platinum*, *Diamond*, *Titanium Tensor*, and *Obsidian Brainfuck*.
 
-| Feature / Commercial Metric | **Community** | **Platinum** | **Diamond** | **Titanium Tensor** | **Obsidian Brainfuck** | **Quantum Singularity** | **Celestial pBFT** |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **List Price / vCPU / Mo.** | **€0.00** *(Trap)* | **€4,990** | **€19,490** | **€34,990** | **€79,990** | **€145,000** | **€249,990** |
-| **Quorum Node Multiplier** | 1× | 1× | 1× | 1× | 1× | 1× | **7× Mandatory** |
-| **Billed vCPUs (w/ Heisenberg)** | 4 vCPUs | 4 vCPUs | 4 vCPUs | 4 vCPUs | 4 vCPUs | 8 vCPUs | **56 vCPUs** |
-| **Minimum Lock-In Term** | None | 36 months | 60 months | 84 months | 96 months | 99 years | **250 years** |
-| **Early-Exit Buyout Penalty** | €2,500 "Exit Audit" | 100% rem. term | 125% rem. term | 150% rem. term | 200% + Tape Wipe | Remaining Hubble era | **Dynasty Lien** |
-| **Whitelisted Operands** | Constant `1` only | `1` and `2` | All 32-bit `int`s | 32-bit + 1×1 Tensor | + Unsigned 8-bit Tape | All $2^{32}$ simultaneously | ECC Rad-Hardened |
-| **Max Operands / Expr.** | `1 + 1 + 1` (3) | Unlimited | Unlimited | Unlimited PEMDAS | 30,000 Tape Cells | $\aleph_0$ (Countably $\infty$) | $\aleph_1$ |
-| **Addition (`+`)** | ✅ (`1` only) | ✅ (`1`, `2`) | ✅ Unlocked | ✅ Unlocked | ✅ + Tape `+` | ✅ Unlocked | ✅ 5/7 Quorum |
-| **Subtraction & Chained `-`** | ❌ Exception | ✅ (`>= 0` only) | ✅ (`< 0` via ZKP) | ✅ Full PEMDAS | ✅ + Tape `-` | ✅ Retroactive | ✅ 5/7 Quorum |
-| **Multiplication (`*`)** | ❌ Exception | ❌ Exception | ❌ Exception | ✅ H200 Tensor GPU | ✅ H200 Tensor GPU | ✅ Entangled | ✅ 5/7 Quorum |
-| **Division (`a / b`, `b!=0`)** | ❌ Exception | ❌ Exception | ❌ Exception | ✅ Hazmat Disposal | ✅ Hazmat Disposal | ✅ Zero-Loss | ✅ 5/7 Quorum |
-| **Division by Zero (`1 / 0`)** | ❌ JVM Crash | ❌ JVM Crash | ❌ JVM Crash | ❌ Exception | ❌ Exception | ✅ Hilbert State | ✅ No-Cloning |
-| **Brainfuck Interpreter** | ❌ Covenant Breach | ❌ Breach | ❌ Breach | ❌ Breach | ✅ Metered VM | ✅ Quantum VM | ✅ pBFT Tape VM |
-| **AI Smart-Contract LLM** | ❌ None | ❌ None | 70B Instruct | 70B Instruct | + Halting Pre-Crime | 405B Thinking | 405B Thinking |
-| **mTLS Transport** | HTTP/1.0 Plain | Optional | TLS 1.3 X.509 | TLS 1.3 X.509 | TLS 1.3 X.509 | Kyber-1024 PQC | Kyber-1024 PQC |
-| **Hardware Requirements** | Smart Toaster | 4 GiB ZGC | 16 GiB + HSM | 1× NVIDIA H200 GPU | + SAN Tape Array | 15 mK Dilution Fridge | 40m Lead Bunker |
-| **Support SLA** | Bot closes in 14d | 99.9% (M–F 10–14h) | 99.999% (Slack) | 99.9995% (War Room) | 99.9999% (Esotericist) | 100.0% (Physicist) | **Astronaut Team** |
+| Feature / Commercial Metric | **Community** | **Platinum** | **Diamond** | **Titanium Tensor** | **Obsidian Brainfuck** | **Quantum Singularity** | **Celestial pBFT** | **Plutonium Multiverse** |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **List Price / vCPU / Mo.** | **€0.00** *(Trap)* | **€4,990** | **€19,490** | **€34,990** | **€79,990** | **€145,000** | **€249,990** | **€1,290,000** |
+| **Quorum Node Multiplier** | 1× | 1× | 1× | 1× | 1× | 1× | **7× Mandatory** | **7× quorum × 1,024 branches** |
+| **Billed vCPUs (w/ Heisenberg)** | 4 vCPUs | 4 vCPUs | 4 vCPUs | 4 vCPUs | 4 vCPUs | 8 vCPUs | **56 vCPUs** | **57,344 vCPUs** |
+| **Minimum Lock-In Term** | None | 36 months | 60 months | 84 months | 96 months | 99 years | **250 years** | **500 years** |
+| **Early-Exit Buyout Penalty** | €2,500 "Exit Audit" | 100% rem. term | 125% rem. term | 150% rem. term | 200% + Tape Wipe | Remaining Hubble era | **Dynasty Lien** | All alternate selves co-sign |
+| **Whitelisted Operands** | Constant `1` only | `1` and `2` | All 32-bit `int`s | 32-bit + 1×1 Tensor | + Unsigned 8-bit Tape | All $2^{32}$ simultaneously | ECC Rad-Hardened | Inherited Celestial integers |
+| **Max Operands / Expr.** | `1 + 1 + 1` (3) | Unlimited | Unlimited | Unlimited PEMDAS | 30,000 Tape Cells | $\aleph_0$ (Countably $\infty$) | $\aleph_1$ | Unlimited (finite JVM) |
+| **Addition (`+`)** | ✅ (`1` only) | ✅ (`1`, `2`) | ✅ Unlocked | ✅ Unlocked | ✅ + Tape `+` | ✅ Unlocked | ✅ 5/7 Quorum | ✅ Inherited + thought reservation |
+| **Subtraction & Chained `-`** | ❌ Exception | ✅ (`>= 0` only) | ✅ (`< 0` via ZKP) | ✅ Full PEMDAS | ✅ + Tape `-` | ✅ Retroactive | ✅ 5/7 Quorum | ✅ Inherited |
+| **Multiplication (`*`)** | ❌ Exception | ❌ Exception | ❌ Exception | ✅ H200 Tensor GPU | ✅ H200 Tensor GPU | ✅ Entangled | ✅ 5/7 Quorum | ✅ Inherited |
+| **Division (`a / b`, `b!=0`)** | ❌ Exception | ❌ Exception | ❌ Exception | ✅ Hazmat Disposal | ✅ Hazmat Disposal | ✅ Zero-Loss | ✅ 5/7 Quorum | ✅ Inherited |
+| **Division by Zero (`1 / 0`)** | ❌ JVM Crash | ❌ JVM Crash | ❌ JVM Crash | ❌ Exception | ❌ Exception | ✅ Hilbert State | ✅ No-Cloning | ✅ Inherited Hilbert State |
+| **Brainfuck Interpreter** | ❌ Covenant Breach | ❌ Breach | ❌ Breach | ❌ Breach | ✅ Metered VM | ✅ Quantum VM | ✅ pBFT Tape VM | ✅ Inherited; no extra VMs |
+| **AI Smart-Contract LLM** | ❌ None | ❌ None | 70B Instruct | 70B Instruct | + Halting Pre-Crime | 405B Thinking | 405B Thinking | 405B + Counterfactual Procurement |
+| **mTLS Transport** | HTTP/1.0 Plain | Optional | TLS 1.3 X.509 | TLS 1.3 X.509 | TLS 1.3 X.509 | Kyber-1024 PQC | Kyber-1024 PQC | Inherited Kyber-1024 PQC |
+| **Hardware Requirements** | Smart Toaster | 4 GiB ZGC | 16 GiB + HSM | 1× NVIDIA H200 GPU | + SAN Tape Array | 15 mK Dilution Fridge | 40m Lead Bunker | One JVM; 1,024 billing branches |
+| **Support SLA** | Bot closes in 14d | 99.9% (M–F 10–14h) | 99.999% (Slack) | 99.9995% (War Room) | 99.9999% (Esotericist) | 100.0% (Physicist) | **Astronaut Team** | Continental Drift Escalation Desk |
 
 ---
 
@@ -93,7 +93,7 @@ All subscription rates below are quoted **per vCPU / month** (minimum **4 base v
 
 ---
 
-## 4. Reference Invoice Walkthrough (€19,829,618.48 Showcase Run)
+## 4. Historical Celestial Reference Invoice (€19,829,618.48 Original Showcase)
 
 | Line Item | Calculation | Net Amount |
 | --- | --- | --- |
@@ -105,3 +105,25 @@ All subscription rates below are quoted **per vCPU / month** (minimum **4 base v
 | Enterprise Architecture Alignment Fee | `18% × €14,121,648.25` | `€2,541,896.69` |
 | Statutory VAT / MwSt. | `19% × (€14,121,648.25 + €2,541,896.69)` | `€3,166,073.54` |
 | **TOTAL DUE IMMEDIATELY (NET 0 DAYS)** | Grand Total | **`€19,829,618.48`** |
+
+## 5. Plutonium & Roman Acquisition Annex (Nothing Is Grandfathered In)
+
+**Stacking clarification:** Capabilities and prerequisites are cumulative; the runtime charges the highest active tier's rate, not the sum of all earlier rates. Plutonium requires Celestial and retains its seven-node quorum. The 1,024 Everett branches are a fixed, fictional billing registry, not actual universes, processes, network calls or a scientific simulation.
+
+**Plutonium base:** `4 base × 7 pBFT × 1,024 branches = 28,672 billed vCPUs × €1,290,000 = €36,986,880,000/month`. Exact-value/nanosecond telemetry doubles this to 57,344 billed vCPUs and **€73,973,760,000/month**, before gas, optional insurance, notation, usage, alignment and VAT. Minimum term: **500 years**, unaffected by tectonic plate migration or your alternate self becoming a fern.
+
+**Thought reservations:** Every nonblank idea explicitly submitted through `--consider` / `:consider`, and each normal expression submitted under Plutonium, incurs **€10.24** (`1,024 × €0.01`). Consider-only requests do not validate or execute math. Normal submissions reserve before compilation; a subsequent parse error, refusal or cache hit does not cancel the reservation. Existing arithmetic usage fees are metered on the single execution, not multiplied by 1,024. Brainfuck execution and direct cache replay do not constitute new expression submissions.
+
+| Roman acquisition SKU | Subscription | Usage tariff |
+| --- | --- | --- |
+| `EAF-ROMAN-*` Roman Numeral IP Annex | **€1,999/month**, Diamond or above | **€0.49** per accepted input/output glyph in `I,V,X,L,C,D,M`; signs and decimal literals are excluded |
+| Senate Subtractive Notation Change Request | Included approval queue; service not included | **€4.99** per input `IV`, `IX`, `XL`, `XC`, `CD`, `CM`; no second permit on export |
+| `EAF-NULLA-*` Nulla-as-a-Service | **€499/month**, requires Roman Annex | **€0.99** per accepted input/output `N`, replacing the glyph royalty for that zero |
+
+Notation subscriptions and usage are **not multiplied by pBFT replicas, vCPUs or multiverse branches**. They enter net volume once, before 18% alignment and 19% VAT. Invalid Roman literals and denied exports generate no notation charge for that literal/export; already processed literals and other pipeline fees are not refunded. Every normal expression is compiled before cache lookup, so accepted input glyphs are metered even on cache hits. Calling Roman formatting again purchases another export.
+
+Examples (notation usage only): `XIV + VI → XX` costs `7 × €0.49 + €4.99 = €8.42`; `(XIV + VI) * II → XL` costs `9 × €0.49 + €4.99 = €9.40`; `X - X → N` costs `2 × €0.49 + €0.99 = €1.97`. Parentheses, arithmetic, subscriptions and taxes are additional. Canonical Roman magnitudes are 1–3,999; signs use ordinary unary syntax. Zero and out-of-range results remain valid decimal results even if Roman export is unavailable.
+
+The website uses the first example as its optional Roman monthly workload profile and switches to the zero example when Nulla is selected. Its pre-existing reverse-discount escrow, physicist retainer and workload averages are marketing estimates, not extra Java entitlements. See [README.md](README.md) for executable examples.
+
+**Biometric Abacus Webcam Scanner:** Fictional sales proposal rejected. The €5,847-per-finger price is lore, never a camera permission request or runnable metering feature.

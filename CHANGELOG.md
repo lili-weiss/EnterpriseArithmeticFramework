@@ -12,9 +12,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
-- **Plutonium Multiverse Pack (`€1,290,000/vCPU/mo`, 500-Yr Tectonic Lock-In):** Bills your organization across all Everett Many-Worlds quantum branches simultaneously whenever a developer *considers* adding two numbers.
-- **Biometric Abacus Webcam Scanner:** Detects engineers counting on their fingers during Zoom standups and issues real-time Shadow-IT invoices (`€5,847.00` per raised digit).
-- **Hostile M&A Pipeline:** Pending acquisition of Roman numerals (`I`, `V`, `X`, `L`, `C`, `D`, `M`) to monetize movie copyright footers and Super Bowl broadcasts.
+- **Plutonium Multiverse Pack (`€1,290,000/vCPU/mo`, 500-Yr Tectonic Lock-In):** Now selectable in Java, the REPL and the website. Inherits Celestial and multiplies billed vCPUs by 1,024 fictional Everett branches. One JVM does the work; Finance does the branching. Four base vCPUs become 28,672, or 57,344 with Heisenberg telemetry.
+- **Arithmetic Contemplation Reservations:** `--consider "<idea>"` / `:consider <idea>` bills €0.01 per registered branch (€10.24 total) without parsing or calculating the idea. Regular Plutonium expression submissions also reserve once. No mind-reading, background monitoring, or parallel JVMs.
+- **Hostile Roman Numeral Acquisition / Roman IP Annex (`€1,999/mo`, Diamond+):** `--roman` and `:roman-on` unlock canonical ASCII `I` through `MMMCMXCIX`, lowercase, mixed decimal literals, and signed Roman output through the existing arithmetic pipeline. Film copyright footers and Super Bowl numerals have entered Procurement.
+- **Senate Subtractive Notation Change Requests:** Every input `IV`, `IX`, `XL`, `XC`, `CD`, or `CM` costs €4.99 in approval paperwork, plus €0.49 per imported/exported Roman glyph. `IIII` and `IC` are rejected as unauthorized architecture shortcuts.
+- **Nulla-as-a-Service (`€499/mo` + `€0.99/N`):** `--nulla` with `--roman`, or `:nulla-on`, licenses zero import/export as `N`. A recurring subscription for absolutely nothing. Decimal zero remains available without it.
+- **Regression Hearings:** Exhaustive 1–3,999 Roman round trips, malformed numerals, license gates, arithmetic integration, exact billing and downgrade checks, wired into CI.
+
+### Changed
+- Expanded the full showcase to eight tiers and synchronized the website calculator, terminal demos, newsroom, sales playbook, and English/German pricing documents.
+- Unknown tier names now fail before changing existing entitlements; successful tier changes reset the new optional add-ons.
+
+### Rejected by Engineering
+- **Biometric Abacus Webcam Scanner:** The fictional €5,847-per-raised-digit tariff survives only as a sales-deck joke. No webcam, microphone, Zoom, biometric, or finger-counting implementation will ship with this expansion.
 
 ---
 

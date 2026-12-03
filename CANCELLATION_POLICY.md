@@ -46,3 +46,12 @@ Should you somehow qualify for the February 29th lunar-eclipse window, self-serv
 
 Don't feel like descending into a salt mine during an eclipse? Switch to our popular **Enterprise Hibernation Pause\* Plan**!
 * *\*Pauses 100% of your arithmetic execution rights while continuing to bill **109% of your monthly Celestial invoice** (+9% Cold-Storage Seat Preservation Fee).*
+
+
+## 5. Plutonium & Roman IP Supplemental Offboarding Annex
+
+Plutonium replaces the 250-year term above with a **500-year Tectonic Lock-In**. Obtain matching cancellation signatures from all 1,024 registered fictional branches, including the branch where your CFO is a fern. A continental merger does not qualify as a change of billing address.
+
+The Roman Annex cancellation form must be numbered in Roman numerals, incurring €0.49 per exported glyph. The “Remaining Balance: N” field requires an active Nulla-as-a-Service subscription. Finance regards this circular dependency as a retention moat.
+
+Actual behavior: no contracts or payments exist. Selecting another tier in the local Java demo resets the optional Roman/Nulla licenses. The impossible offboarding ceremony is fiction only.
