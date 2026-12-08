@@ -129,3 +129,37 @@ Examples (notation usage only): `XIV + VI → XX` costs `7 × €0.49 + €4.99 
 The website uses the first example as its optional Roman monthly workload profile and switches to the zero example when Nulla is selected. Its pre-existing reverse-discount escrow, physicist retainer and workload averages are marketing estimates, not extra Java entitlements. See [README.md](README.md) for executable examples.
 
 **Biometric Abacus Webcam Scanner:** Fictional sales proposal rejected. The €5,847-per-finger price is lore, never a camera permission request or runnable metering feature.
+
+---
+
+## 6. FY 2027 Sovereign Expansion: IEEE-754 Precision, Formal Verification (FVaaS), GDPR Operand Consent & Carbon Credits
+
+### 6.1 Enterprise Floating-Point Arithmetic (`EnterpriseFloatingPointCarbonGovernanceCoordinator`)
+* **Monthly Decimal Precision Subscription (`€4,990.00` / decimal place / month):** Unlocks `0` through `17` IEEE-754 `binary64` fractional decimal places (`17 places = €84,830.00/mo`). Unlicensed trailing mantissa digits are truncated in EnterpriseCorp's favor.
+* **`NaN` — Numerical Ambiguity Negotiation Service (`€7,490.00 / mo` + `€89.00 / mediated NaN`):** Resolves `NaN != NaN` philosophical crises into an executive `5.0`.
+* **`±Infinity` — Unlimited Magnitude Subscription (`€29,990.00 / mo`):** Flat-rate cap preventing `1.0 / 0.0` from billing uncapped per-integer magnitude overages.
+* **`-0.0` — Dual Zero Identity Management (`€3,490.00 / mo`):** Enterprise SSO reconciliation between `+0.0` and `-0.0`.
+* **Rounding Error — Precision Loss Insurance (`€5,990.00 / mo`):** Indemnifies your ledger when `0.1 + 0.2` evaluates to `0.30000000000000004` (vendor retains the `4e-17` spread).
+* **`BigDecimal` — Enterprise Arbitrary Precision Upgrade (`€64,990.00 / mo`):** Unlocks `java.math.BigDecimal` with vendor-favorable ceiling rounding.
+
+### 6.2 Formal Verification as a Service (`FVaaS` — *"Formally verified. Mathematically incorrect. Financially optimized."*)
+EnterpriseCorp proves with machine-checked Dafny/Z3 certainty that software satisfies `ensures result == result` (allowing `result := a + b + 1` to pass 100% of audits), metered **per logical inference step**:
+
+| FVaaS SKU | Fictional Tariff |
+| --- | ---: |
+| **Mathematical Truth Subscription** | **€19,990.00 / month** |
+| **Hoare Triple Registration (`{P} C {Q}`)** | **€199.90** |
+| **Preconditions Compliance Check** | **€49.90** |
+| **Loop Invariant Certification** | **€799.00** |
+| **Quantifier Instantiation (`forall` / `exists`)** | **€0.49 / step** |
+| **Strategic SMT Solver Timeout** | **€99.90** |
+| **Failed Proof Investigation *(Blames Customer's Peano Spec)*** | **€4,990.00** |
+
+### 6.3 GDPR Operand Consent Management (`PreExistenceConsentResolutionAbstractFactory`)
+* **Input Operand Processing Consent (`€0.85` / operand):** Both `2` and `3` must consent before `2 + 3` executes.
+* **Pre-Existence Result Ontological Consent (`€4.90` / result):** The non-existent result `5` must retroactively consent to being brought into existence before execution!
+* **Art. 17 Right to Erasure (`€79.00` + `€49.90` substitution / `€199.00` restore), Art. 20 Portability XML (`€19.90`), & Art. 35 Multiplication DPIA (`€1,490.00`).**
+
+### 6.4 Enterprise Arithmetic Carbon Credits (`EACC`)
+* **Classifications:** `1 + 1` (*Scope 1 Arithmetic Emission*), `a * b` (*High-Density Tensor Emission*), `a / b` (*Hazardous Remainder Waste*), `Math.pow()` (*Exponential Climate Risk*), `Recursion` (*Unbounded Carbon Liability*), `Cache Hit` (*Renewable Arithmetic Credit — retained 100% by vendor*).
+* **Certified Carbon-Neutral Integers™ (`€14.90 / integer`):** Plants one imaginary spruce tree at `-400m` in Shaft 4B (0% sunlight). Peak sustainability is achieved via **Plutonium `--consider` Non-Execution** (`0.00g CO₂e`, still billed in full!).

@@ -23,7 +23,8 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         verifyLicensingAndBilling();
         verifyArithmeticPipelineAndContemplation();
         verifySatiricalPdfInvoiceGeneration();
-        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing, PDF invoice and AST integration)");
+        verifyFy27GdprFvaasCarbonAndFloatingPointMonetization();
+        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing, PDF invoice, GDPR/FVaaS/Carbon/IEEE-754 and AST integration)");
     }
 
     private static void verifyCanonicalNotationAndRoyalties() {
@@ -160,6 +161,72 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         require(pdfText.contains("Pod 06, Boulevard Royal, Grand Duchy of Luxembourg"), "offshore treasury");
         require(pdfText.contains("Halo Station 04, Sun\\226Earth Lagrange Point L2"), "orbital registered agent");
         require(pdfText.contains("THIS DOCUMENT IS PURE SATIRE AND NO ACTUAL INVOICE"), "explicit satire disclaimer footer");
+    }
+
+    private static void verifyFy27GdprFvaasCarbonAndFloatingPointMonetization() {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(0, false);
+        env.vault.activateUpToTier("DIAMOND");
+
+        // 1. GDPR Operand Consent & PreExistenceConsentResolutionAbstractFactory
+        expectFailure(IllegalStateException.class, () -> env.consentFactory.executeConsentedAddition(2, 3));
+        env.consentFactory.grantInputOperandConsent(2);
+        env.consentFactory.grantInputOperandConsent(3);
+        expectFailure(IllegalStateException.class, () -> env.consentFactory.executeConsentedAddition(2, 3));
+        env.consentFactory.grantPreExistenceResultConsent(5);
+        require(env.consentFactory.executeConsentedAddition(2, 3) == 5, "consented 2 and 3 yields 5");
+
+        // Art. 17 Right to Erasure & Art. 20 Portability
+        String xml = env.consentFactory.exportPortabilityXmlEnvelope(5);
+        require(xml.contains("0b101") && xml.contains("0x5"), "portability radix envelope");
+        env.consentFactory.exerciseRightToErasure(5);
+        env.consentFactory.grantPreExistenceResultConsent(5);
+        require(env.consentFactory.executeConsentedAddition(2, 3) == 6, "erased integer 5 substituted by 6");
+        env.consentFactory.restoreErasedInteger(5);
+
+        // Art. 35 Multiplication DPIA
+        env.consentFactory.grantPreExistenceResultConsent(6);
+        expectFailure(IllegalStateException.class, () -> env.consentFactory.executeConsentedMultiplication(2, 3));
+        env.consentFactory.fileMultiplicationImpactAssessmentDpia();
+        require(env.consentFactory.executeConsentedMultiplication(2, 3) == 6, "DPIA unlocks consented multiplication");
+
+        // 2. Formal Verification as a Service (ensures result == result)
+        expectFailure(IllegalStateException.class, () -> env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 10, false));
+        env.formalVerification.activateMathematicalTruthSubscription();
+        int tautologySum = env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 100, true);
+        require(tautologySum == 5, "Dafny tautology 'ensures result == result' returns a+b+1");
+        String blameVerdict = env.formalVerification.investigateFailedCustomerProof("result == a + b");
+        require(blameVerdict.contains("WONTFIX"), "failed proof blames customer Peano spec");
+
+        // 3. IEEE-754 Floating-Point Business Model & Carbon Credits
+        expectFailure(IllegalStateException.class, () -> env.floatingPointAndCarbon.evaluateLicensedIeee754Addition(0.1, 0.2));
+        env.floatingPointAndCarbon.activateDecimalPrecisionSubscription(2);
+        env.floatingPointAndCarbon.activatePrecisionLossInsurance();
+        require(env.floatingPointAndCarbon.evaluateLicensedIeee754Addition(0.1, 0.2).equals("0.30"), "2 licensed decimal places");
+
+        expectFailure(IllegalStateException.class, () -> env.floatingPointAndCarbon.settleAndFormatIeee754Value(Double.NaN));
+        env.floatingPointAndCarbon.activateNanAmbiguityNegotiationService();
+        require(env.floatingPointAndCarbon.settleAndFormatIeee754Value(Double.NaN).startsWith("5.0"), "NaN arbitrated");
+
+        env.floatingPointAndCarbon.activateInfinityUnlimitedMagnitudeSubscription();
+        require(env.floatingPointAndCarbon.settleAndFormatIeee754Value(Double.POSITIVE_INFINITY).contains("Infinity"), "Infinity capped");
+
+        env.floatingPointAndCarbon.activateNegativeZeroDualIdentityManagement();
+        require(env.floatingPointAndCarbon.settleAndFormatIeee754Value(Double.longBitsToDouble(Long.MIN_VALUE)).contains("-0.0"), "Negative zero SSO");
+
+        env.floatingPointAndCarbon.activateBigDecimalArbitraryPrecisionUpgrade();
+        require(env.floatingPointAndCarbon.evaluateEnterpriseBigDecimalDivision(BigDecimal.ONE, new BigDecimal("3"), 4)
+                .equals(new BigDecimal("0.3334")), "vendor-favorable BigDecimal ceiling");
+
+        require(env.floatingPointAndCarbon.classifyOperationCarbonFootprint("1+1").contains("Scope 1"), "Scope 1 emission");
+        require(env.floatingPointAndCarbon.classifyOperationCarbonFootprint("MATH.POW").contains("Exponential"), "Exponential climate risk");
+        env.floatingPointAndCarbon.purchaseCertifiedCarbonNeutralIntegers(10);
+
+        // 4. Corporate Revenue Canary & Satirical Status Report
+        String canaryReport = com.enterprisecorp.eaf.floatingpoint.EnterpriseFloatingPointCarbonGovernanceCoordinator
+                .renderSatiricalStatusAndRevenueCanaryReport();
+        require(canaryReport.contains("ALL BILLING SYSTEMS OPERATIONAL"), "master billing status");
+        require(canaryReport.contains("0.00000% DOWN"), "0% Cancellation API uptime");
+        require(canaryReport.contains("never voluntarily issued a refund"), "revenue canary refund clause");
     }
 
     private static void money(BigDecimal actual, String expected, String description) {

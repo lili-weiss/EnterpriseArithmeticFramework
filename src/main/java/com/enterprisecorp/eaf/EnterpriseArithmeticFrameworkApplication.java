@@ -4,6 +4,7 @@ import com.enterprisecorp.eaf.ai.AiSafetyGuardrailRefusalException;
 import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor.AiBehaviorMode;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckEnterpriseCatalog;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
+import com.enterprisecorp.eaf.floatingpoint.EnterpriseFloatingPointCarbonGovernanceCoordinator;
 import com.enterprisecorp.eaf.licensing.EnterprisePdfInvoiceDocumentBuilderAdapterFacade;
 import com.enterprisecorp.eaf.licensing.ShadowItGitComplianceScanner;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionInteger;
@@ -58,12 +59,17 @@ public class EnterpriseArithmeticFrameworkApplication {
         boolean forceRefusal = argList.remove("--force-refusal");
         boolean romanNotation = argList.remove("--roman");
         boolean nullaZero = argList.remove("--nulla");
+        boolean statusCanary = argList.remove("--status-canary");
+        boolean fvaasShowcase = argList.remove("--fvaas");
+        boolean gdprShowcase = argList.remove("--gdpr-consent");
         if (nullaZero && !romanNotation) {
             throw new IllegalArgumentException("--nulla requires --roman. Please purchase the concept before purchasing its absence.");
         }
 
         String requestedTier = extractFlagValue(argList, "--tier");
         String contemplation = extractFlagValue(argList, "--consider");
+        String fpDecimalsArg = extractFlagValue(argList, "--fp-decimals");
+        String carbonCreditsArg = extractFlagValue(argList, "--carbon-credits");
         String bfInlineCode = extractFlagValue(argList, "--brainfuck");
         if (bfInlineCode == null) {
             bfInlineCode = extractFlagValue(argList, "--bf");
@@ -72,6 +78,22 @@ public class EnterpriseArithmeticFrameworkApplication {
         String stdinData = extractFlagValue(argList, "--input");
         String invoicePdfPath = extractFlagValue(argList, "--invoice-pdf");
         String invoiceDebtor = extractFlagValue(argList, "--invoice-debtor");
+
+        if (statusCanary) {
+            System.out.println(EnterpriseFloatingPointCarbonGovernanceCoordinator.renderSatiricalStatusAndRevenueCanaryReport());
+            if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive
+                    && !fvaasShowcase && !gdprShowcase && fpDecimalsArg == null && carbonCreditsArg == null) {
+                return;
+            }
+        }
+
+        if (fvaasShowcase || gdprShowcase || fpDecimalsArg != null || carbonCreditsArg != null) {
+            runFy27GovernanceModulesCli(
+                    requestedTier, fvaasShowcase, gdprShowcase, fpDecimalsArg, carbonCreditsArg, invoicePdfPath, invoiceDebtor);
+            if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive) {
+                return;
+            }
+        }
 
         if (contemplation != null) {
             if (interactive || bfInlineCode != null || bfFilePath != null || !argList.isEmpty() || romanNotation) {
@@ -140,6 +162,11 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println(
                 "  --strict-math           Disable random LLM corruption/refusal while keeping dynamic scoring");
         System.out.println("  --solar-storm           Inject a 400 GeV cosmic-ray bit flip + offshore traitor on pBFT");
+        System.out.println("  --status-canary         Print satirical System Status (0% Cancel API) & Revenue Canary");
+        System.out.println("  --fvaas                 Run Formal Verification as a Service ('ensures result == result')");
+        System.out.println("  --gdpr-consent          Run GDPR Pre-Existence Operand Consent ('2 + 3 = 5') demo");
+        System.out.println("  --fp-decimals <0..17>   License IEEE-754 decimal places (€4,990/place/mo) & test 0.1+0.2");
+        System.out.println("  --carbon-credits <N>    Mint Certified Carbon-Neutral Integers (€14.90/integer)");
         System.out.println("  --invoice-pdf <file>    Export satirical EnterpriseCorp PDF 1.4 invoice (explicitly marked satire)");
         System.out.println("  --invoice-debtor <org>  Customize fictional Bill-To organization name on the exported PDF");
     }
@@ -391,6 +418,9 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  :bf <code> / :bf-1plus1 / :bf-hello  Run metered Brainfuck programs");
         System.out.println("  :roman-on / :nulla-on  License Roman notation / zero (reset when :tier changes)");
         System.out.println("  :consider <idea>      Plutonium thought reservation; no arithmetic executed");
+        System.out.println("  :status / :canary     Inspect satirical System Status (0% Cancel API) & Revenue Canary");
+        System.out.println("  :fvaas / :gdpr-demo   Run Formal Verification ('result==result') or GDPR Consent ('2+3')");
+        System.out.println("  :fp-demo / :carbon <N> Test IEEE-754 precision subscription or mint Carbon-Neutral Integers");
         System.out.println("  :invoice-pdf <file>   Export satirical EnterpriseCorp PDF invoice with explicit parody footer");
         System.out.println("  :tier <NAME> / :logs / :undo / :invoice / :ledger / :quit\n");
 
@@ -453,6 +483,36 @@ public class EnterpriseArithmeticFrameworkApplication {
                         env.vault.activateNullaZeroAddOn("EAF-NULLA-NOTHING-TO-DECLARE");
                     } else if (line.toLowerCase(Locale.ROOT).startsWith(":consider ")) {
                         env.considerExpression(line.substring(10).trim());
+                    } else if (line.equalsIgnoreCase(":status") || line.equalsIgnoreCase(":canary")) {
+                        System.out.println(EnterpriseFloatingPointCarbonGovernanceCoordinator.renderSatiricalStatusAndRevenueCanaryReport());
+                    } else if (line.equalsIgnoreCase(":fvaas")) {
+                        env.formalVerification.activateMathematicalTruthSubscription();
+                        int verifiedOut = env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 1420, false);
+                        System.out.println(String.format(
+                                Locale.ROOT,
+                                "[FVAAS Q.E.D.] EnterpriseAddition(2, 2) => %d (Proven 'ensures result == result'!)",
+                                verifiedOut));
+                    } else if (line.equalsIgnoreCase(":gdpr-demo")) {
+                        env.consentFactory.grantInputOperandConsent(2);
+                        env.consentFactory.grantInputOperandConsent(3);
+                        env.consentFactory.grantPreExistenceResultConsent(5);
+                        int consentedSum = env.consentFactory.executeConsentedAddition(2, 3);
+                        System.out.println(String.format(
+                                Locale.ROOT,
+                                "[GDPR-CMP] Lawful consented result for 2 and 3 => %d",
+                                consentedSum));
+                    } else if (line.equalsIgnoreCase(":fp-demo")) {
+                        env.floatingPointAndCarbon.activateDecimalPrecisionSubscription(2);
+                        env.floatingPointAndCarbon.activatePrecisionLossInsurance();
+                        String fpOut = env.floatingPointAndCarbon.evaluateLicensedIeee754Addition(0.1, 0.2);
+                        System.out.println("[IEEE-754 LICENSED SUM (2 DECIMALS)]: ".concat(fpOut));
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":carbon ")) {
+                        int count = Integer.parseInt(line.substring(8).trim());
+                        env.floatingPointAndCarbon.purchaseCertifiedCarbonNeutralIntegers(count);
+                        System.out.println(String.format(
+                                Locale.ROOT,
+                                "[EACC] Minted %d Certified Carbon-Neutral Integers in Shaft 4B (-400m).",
+                                count));
                     } else if (line.equalsIgnoreCase(":logs")) {
                         boolean next = !env.consoleLogger.isEnabled();
                         env.consoleLogger.setEnabled(next);
@@ -487,6 +547,63 @@ public class EnterpriseArithmeticFrameworkApplication {
                 }
             }
         }
+    }
+
+    private static void runFy27GovernanceModulesCli(
+            String requestedTier,
+            boolean fvaasShowcase,
+            boolean gdprShowcase,
+            String fpDecimalsArg,
+            String carbonCreditsArg,
+            String invoicePdfPath,
+            String invoiceDebtor) throws Exception {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, false);
+        env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+
+        if (gdprShowcase) {
+            env.consentFactory.grantInputOperandConsent(2);
+            env.consentFactory.grantInputOperandConsent(3);
+            env.consentFactory.grantPreExistenceResultConsent(5);
+            int consentedOut = env.consentFactory.executeConsentedAddition(2, 3);
+            System.out.println(String.format(
+                    Locale.ROOT,
+                    "[GDPR-CMP] Operand 2, Operand 3 & Pre-Existent Result 5 consented -> %d",
+                    consentedOut));
+        }
+        if (fvaasShowcase) {
+            env.formalVerification.activateMathematicalTruthSubscription();
+            int tautologyResult = env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 1420, true);
+            System.out.println(String.format(
+                    Locale.ROOT,
+                    "[FVAAS] Dafny 'ensures result == result' verified -> %d (Formally verified. Mathematically incorrect. Financially optimized.)",
+                    tautologyResult));
+        }
+        if (fpDecimalsArg != null) {
+            int licensedPlaces = Integer.parseInt(fpDecimalsArg.trim());
+            env.floatingPointAndCarbon.activateDecimalPrecisionSubscription(licensedPlaces);
+            env.floatingPointAndCarbon.activatePrecisionLossInsurance();
+            env.floatingPointAndCarbon.activateNanAmbiguityNegotiationService();
+            String truncatedSum = env.floatingPointAndCarbon.evaluateLicensedIeee754Addition(0.1, 0.2);
+            String arbitratedNan = env.floatingPointAndCarbon.settleAndFormatIeee754Value(Double.NaN);
+            System.out.println(String.format(
+                    Locale.ROOT,
+                    "[IEEE-754] 0.1 and 0.2 (%d licensed decimals) -> %s | Arbitrated NaN -> %s",
+                    licensedPlaces,
+                    truncatedSum,
+                    arbitratedNan));
+        }
+        if (carbonCreditsArg != null) {
+            int certCount = Integer.parseInt(carbonCreditsArg.trim());
+            env.floatingPointAndCarbon.purchaseCertifiedCarbonNeutralIntegers(certCount);
+            System.out.println(String.format(
+                    Locale.ROOT,
+                    "[CARBON-CREDITS] Classification(1+1)=%s | Minted %d Certified Carbon-Neutral Integers",
+                    env.floatingPointAndCarbon.classifyOperationCarbonFootprint("1+1"),
+                    certCount));
+        }
+
+        env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
+        exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
     }
 
     private static void exportInvoicePdfIfRequested(

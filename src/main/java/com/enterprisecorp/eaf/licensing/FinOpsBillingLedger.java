@@ -15,6 +15,7 @@ public class FinOpsBillingLedger {
     private static final BigDecimal STATUTORY_VAT_RATE = new BigDecimal("0.19");
 
     private final List<BillingLineItem> overageItems = new ArrayList<>();
+    private final Map<String, BigDecimal> recurringSubscriptions = new LinkedHashMap<>();
     private final int provisionedVcpus = 4;
     private boolean heisenbergComplianceSurchargeActive = false;
 
@@ -31,6 +32,20 @@ public class FinOpsBillingLedger {
 
     public void recordCharge(String category, BigDecimal amountEur, String detail) {
         overageItems.add(new BillingLineItem(category, amountEur, detail));
+    }
+
+    public void recordRecurringSubscription(String subscriptionLabel, BigDecimal monthlyAmountEur) {
+        recurringSubscriptions.put(subscriptionLabel, monthlyAmountEur.setScale(2, RoundingMode.HALF_UP));
+    }
+
+    public Map<String, BigDecimal> getRecurringSubscriptions() {
+        return Collections.unmodifiableMap(recurringSubscriptions);
+    }
+
+    public BigDecimal calculateCustomRecurringSubscriptions() {
+        return recurringSubscriptions.values().stream()
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     public List<BillingLineItem> getOverageItems() {
@@ -69,7 +84,8 @@ public class FinOpsBillingLedger {
         BigDecimal gasFee = vault.isPlatinumActive() ? BLOCKCHAIN_GAS_FLAT_RATE : BigDecimal.ZERO;
 
         BigDecimal netSubtotal = baseLicense.add(overages).add(insurance).add(gasFee)
-                .add(calculateNotationSubscriptions(vault));
+                .add(calculateNotationSubscriptions(vault))
+                .add(calculateCustomRecurringSubscriptions());
         BigDecimal alignmentFee = netSubtotal.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
         BigDecimal preTax = netSubtotal.add(alignmentFee);
         BigDecimal vat = preTax.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
@@ -96,7 +112,10 @@ public class FinOpsBillingLedger {
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
 
         BigDecimal notationSubscriptions = calculateNotationSubscriptions(vault);
-        BigDecimal netVolume = baseTotal.add(overageTotal).add(insurance).add(gasFee).add(notationSubscriptions);
+        BigDecimal customSubscriptions = calculateCustomRecurringSubscriptions();
+        BigDecimal netVolume = baseTotal.add(overageTotal).add(insurance).add(gasFee)
+                .add(notationSubscriptions)
+                .add(customSubscriptions);
         BigDecimal alignmentFee = netVolume.multiply(ARCHITECTURE_ALIGNMENT_RATE).setScale(2, RoundingMode.HALF_UP);
         BigDecimal taxableAmount = netVolume.add(alignmentFee);
         BigDecimal vat = taxableAmount.multiply(STATUTORY_VAT_RATE).setScale(2, RoundingMode.HALF_UP);
@@ -133,6 +152,13 @@ public class FinOpsBillingLedger {
         }
         if (vault.isNullaZeroActive()) {
             System.out.printf("║ %-52s %20s ║%n", "Nulla-as-a-Service (monthly)", "€499.00");
+        }
+        for (Map.Entry<String, BigDecimal> subEntry : recurringSubscriptions.entrySet()) {
+            String subLabel = subEntry.getKey();
+            if (subLabel.length() > 52) {
+                subLabel = subLabel.substring(0, 49).concat("...");
+            }
+            System.out.printf("║ %-52s %20s ║%n", subLabel, "€".concat(subEntry.getValue().toPlainString()));
         }
         System.out.println("╠─── Usage-Based Micropayments, Esoteric & Cosmic-Ray Fees ─────────────────╣");
         if (groupedSums.isEmpty()) {

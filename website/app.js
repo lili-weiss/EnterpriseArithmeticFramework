@@ -43,6 +43,39 @@
         '[CUSTOMER SUCCESS] Cancellation requires the same signature in every branch, including the one where you became a fern.',
       ],
     },
+    fvaas: {
+      bill: "FVaaS Proof: €21,035.50 / mo",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --verify-proof "2 + 2"',
+        '[FVAAS-TRUTH] Mathematical Truth Subscription active (€19,990.00/mo).',
+        '[HOARE-TRIPLE] Registered {true} result := a + b + 1 {ensures result == result} (€199.90).',
+        '[PRECONDITION] Preconditions Compliance Check passed: SEPA mandate solvent (€49.90).',
+        '[Z3-SOLVER] Unrolling 1,420 quantifier instantiations x €0.49 = €695.80...',
+        '[SMT-TIMEOUT] Strategic 30ms timeout triggered -> €99.90 fallback to reflexive tautology!',
+        '[Q.E.D.] Proven 5 == 5! Formally verified. Mathematically incorrect. Financially optimized.',
+      ],
+    },
+    gdpr: {
+      bill: "GDPR CMP: €6.60 / op + €1,490 DPIA",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --gdpr-consent "2 + 3"',
+        '[GDPR-CMP] Identified Numerical Data Subjects: Operand 2, Operand 3, Future Result 5.',
+        '[ART-6-CONSENT] Operand 2 (€0.85) & Operand 3 (€0.85) consented to identity aggregation.',
+        '[PRE-EXISTENCE] Invoking PreExistenceConsentResolutionAbstractFactory for non-existent 5...',
+        '[TEMPORAL-CONSENT] Future integer 5 consented to be brought into existence (€4.90 billed)!',
+        '[GDPR-LAWFUL-RESULT]: 2 + 3 = 5 (Zero Art. 17 erasure objections; DPO notified).',
+      ],
+    },
+    ieee754: {
+      bill: "Mantissa Sub: €9,980/mo + €5,990 Ins.",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --fp-decimals 2 "0.1 + 0.2"',
+        '[IEEE-754-VAULT] 2 Decimal Places licensed (2 x €4,990.00 = €9,980.00/mo).',
+        '[HARDWARE-ALU] Raw binary64 sum produced 0.30000000000000004 (4e-17 rounding drift!).',
+        '[PRECISION-INSURANCE] €5,990.00/mo Precision Loss Insurance absorbed ledger discrepancy.',
+        '[MANTISSA-GATE] Truncated unlicensed trailing bits -> 0.30 (4e-17 spread swept to Lux Pod 06).',
+      ],
+    },
     solar: {
       bill: "Accrued: €19,829,618.48",
       lines: [
@@ -283,6 +316,18 @@
   const chkReverseBounty = document.getElementById("chk-reverse-bounty");
   const chkHibernationPause = document.getElementById("chk-hibernation-pause");
 
+  // IEEE-754, Formal Verification (FVaaS), GDPR Consent & Carbon Credit Controls
+  const fpCalcSlider = document.getElementById("fp-calc-slider");
+  const carbonCalcSlider = document.getElementById("carbon-calc-slider");
+  const chkFpNan = document.getElementById("chk-fp-nan");
+  const chkFpInfinity = document.getElementById("chk-fp-infinity");
+  const chkFpNegzero = document.getElementById("chk-fp-negzero");
+  const chkFpRounding = document.getElementById("chk-fp-rounding");
+  const chkFpBigdecimal = document.getElementById("chk-fp-bigdecimal");
+  const chkFvaasTruth = document.getElementById("chk-fvaas-truth");
+  const chkFvaasFailed = document.getElementById("chk-fvaas-failed");
+  const chkGdprCmp = document.getElementById("chk-gdpr-cmp");
+
   // Debtor & Header Customizer Controls
   const debtorPresetSelect = document.getElementById("debtor-preset-select");
   const debtorOrgInput = document.getElementById("debtor-org-input");
@@ -365,6 +410,25 @@
     const notationFees = chkRoman.checked ? monthlyOps * notationUnit : 0.0;
     const thoughtFees = branches > 1 ? monthlyOps * branches * 0.01 : 0.0;
 
+    // IEEE-754 Floating-Point Precision & Special-Case Subscriptions
+    const fpDecimalPlaces = Number(fpCalcSlider.value);
+    const fpPrecisionSub = fpDecimalPlaces * 4990.0;
+    const fpNanFee = chkFpNan.checked ? 7490.0 : 0.0;
+    const fpInfinityFee = chkFpInfinity.checked ? 29990.0 : 0.0;
+    const fpNegZeroFee = chkFpNegzero.checked ? 3490.0 : 0.0;
+    const fpRoundingFee = chkFpRounding.checked ? 5990.0 : 0.0;
+    const fpBigDecimalFee = chkFpBigdecimal.checked ? 64990.0 : 0.0;
+    const fpTotalFees =
+      fpPrecisionSub + fpNanFee + fpInfinityFee + fpNegZeroFee + fpRoundingFee + fpBigDecimalFee;
+
+    // Formal Verification (FVaaS), GDPR Pre-Existence Consent & Carbon Credits
+    const carbonIntegers = Number(carbonCalcSlider.value);
+    const carbonOffsetFee = carbonIntegers * 14.9;
+    const fvaasTruthFee = chkFvaasTruth.checked ? 19990.0 + 199.9 + 49.9 + 695.8 + 99.9 : 0.0;
+    const fvaasFailedFee = chkFvaasFailed.checked ? 4990.0 : 0.0;
+    const gdprCmpFee = chkGdprCmp.checked ? 1490.0 + Math.min(monthlyOps, 500) * 6.6 : 0.0;
+    const newGovernanceTotal = carbonOffsetFee + fvaasTruthFee + fvaasFailedFee + gdprCmpFee;
+
     const extraSneakItems = Array.isArray(options.extraSneakItems) ? options.extraSneakItems : [];
     const sneakTotal = extraSneakItems.reduce((sum, item) => sum + (item.amountEur || 0), 0);
 
@@ -381,6 +445,8 @@
       notationSubscriptions +
       notationFees +
       thoughtFees +
+      fpTotalFees +
+      newGovernanceTotal +
       sneakTotal;
 
     const reverseEscrowSurcharge = chkReverseAnnual.checked ? rawSubtotal * 0.15 : 0.0;
@@ -649,6 +715,127 @@
       });
     }
 
+    if (fpPrecisionSub > 0) {
+      lineItems.push({
+        sku: "EAF-FP-MANTISSA",
+        title: "IEEE-754 Monthly Floating-Point Decimal Precision Subscription",
+        detail: "Unlocks fractional mantissa digits (€4,990/place/mo); unlicensed digits truncated in vendor favor",
+        qtyText: `${fpDecimalPlaces} places`,
+        unitPriceText: eurFormatter.format(4990),
+        amountEur: fpPrecisionSub,
+        amountText: eurFormatter.format(fpPrecisionSub),
+      });
+    }
+
+    if (fpNanFee > 0) {
+      lineItems.push({
+        sku: "EAF-FP-NAN-ARB",
+        title: "IEEE-754 'NaN' Numerical Ambiguity Negotiation Service",
+        detail: "Luxembourg arbitration retainer resolving non-reflexive NaN != NaN states",
+        qtyText: "1 mo",
+        unitPriceText: eurFormatter.format(7490),
+        amountEur: fpNanFee,
+        amountText: eurFormatter.format(fpNanFee),
+      });
+    }
+
+    if (fpInfinityFee > 0) {
+      lineItems.push({
+        sku: "EAF-FP-INF-CAP",
+        title: "IEEE-754 '±Infinity' Unlimited Magnitude Flat-Rate Subscription",
+        detail: "Prevents 1.0 / 0.0 = +Infinity from billing uncapped per-integer magnitude overages",
+        qtyText: "1 mo",
+        unitPriceText: eurFormatter.format(29990),
+        amountEur: fpInfinityFee,
+        amountText: eurFormatter.format(fpInfinityFee),
+      });
+    }
+
+    if (fpNegZeroFee > 0) {
+      lineItems.push({
+        sku: "EAF-FP-DUALZERO",
+        title: "IEEE-754 '-0.0' Dual Zero Identity Management (SSO)",
+        detail: "Enterprise identity federation reconciling +0.0 and -0.0 sign-bit drift",
+        qtyText: "1 mo",
+        unitPriceText: eurFormatter.format(3490),
+        amountEur: fpNegZeroFee,
+        amountText: eurFormatter.format(fpNegZeroFee),
+      });
+    }
+
+    if (fpRoundingFee > 0) {
+      lineItems.push({
+        sku: "EAF-FP-DRIFTINS",
+        title: "IEEE-754 Rounding Error & Precision Loss Insurance",
+        detail: "Indemnifies ledger when 0.1 + 0.2 evaluates to 0.30000000000000004 (vendor keeps 4e-17 spread)",
+        qtyText: "1 mo",
+        unitPriceText: eurFormatter.format(5990),
+        amountEur: fpRoundingFee,
+        amountText: eurFormatter.format(fpRoundingFee),
+      });
+    }
+
+    if (fpBigDecimalFee > 0) {
+      lineItems.push({
+        sku: "EAF-FP-BIGDEC",
+        title: "BigDecimal Enterprise Arbitrary Precision Upgrade",
+        detail: "Unlocks java.math.BigDecimal with RoundingMode.CEILING_IN_FAVOR_OF_VENDOR",
+        qtyText: "1 mo",
+        unitPriceText: eurFormatter.format(64990),
+        amountEur: fpBigDecimalFee,
+        amountText: eurFormatter.format(fpBigDecimalFee),
+      });
+    }
+
+    if (fvaasTruthFee > 0) {
+      lineItems.push({
+        sku: "EAF-FVAAS-PROOF",
+        title: "Formal Verification as a Service (FVaaS) & Mathematical Truth Sub",
+        detail: "€19,990 Truth Sub + €199.90 Hoare Triple + €49.90 Precond + 1,420x€0.49 Z3 Quantifiers + €99.90 Timeout ('ensures result == result')",
+        qtyText: "1 suite",
+        unitPriceText: eurFormatter.format(fvaasTruthFee),
+        amountEur: fvaasTruthFee,
+        amountText: eurFormatter.format(fvaasTruthFee),
+      });
+    }
+
+    if (fvaasFailedFee > 0) {
+      lineItems.push({
+        sku: "EAF-FVAAS-BLAME",
+        title: "FVaaS Failed Proof Investigation (Peano Spec Remediation)",
+        detail: "Consultant finding proving customer's 'result == a + b' postcondition was overly dogmatic",
+        qtyText: "1 audit",
+        unitPriceText: eurFormatter.format(4990),
+        amountEur: fvaasFailedFee,
+        amountText: eurFormatter.format(fvaasFailedFee),
+      });
+    }
+
+    if (gdprCmpFee > 0) {
+      const cappedConsentOps = Math.min(monthlyOps, 500);
+      lineItems.push({
+        sku: "EAF-GDPR-PREEX",
+        title: "GDPR Operand Consent Broker & Art. 35 Multiplication DPIA",
+        detail: `PreExistenceConsentResolutionAbstractFactory (${cappedConsentOps} pre-birth result consents x €6.60 + €1,490 DPIA)`,
+        qtyText: "1 filing",
+        unitPriceText: eurFormatter.format(gdprCmpFee),
+        amountEur: gdprCmpFee,
+        amountText: eurFormatter.format(gdprCmpFee),
+      });
+    }
+
+    if (carbonOffsetFee > 0) {
+      lineItems.push({
+        sku: "EAF-ESG-CARBON",
+        title: "Certified Carbon-Neutral Integer™ Emissions Offsets (Scope 1 Math)",
+        detail: "Plants imaginary subterranean spruce trees in Shaft 4B (-400m, 0% sunlight) per '1 + 1'",
+        qtyText: `${intFormatter.format(carbonIntegers)} certs`,
+        unitPriceText: eurFormatter.format(14.9),
+        amountEur: carbonOffsetFee,
+        amountText: eurFormatter.format(carbonOffsetFee),
+      });
+    }
+
     for (const sneak of extraSneakItems) {
       lineItems.push(sneak);
     }
@@ -715,6 +902,8 @@
       mushroomCount,
       traitorTribunals,
       hazmatRemainders,
+      fpDecimalPlaces,
+      carbonIntegers,
       baseSubscription,
       gasFlatRate,
       retainersTotal,
@@ -727,6 +916,8 @@
       notationSubscriptions,
       notationFees,
       thoughtFees,
+      fpTotalFees,
+      newGovernanceTotal,
       reverseEscrowSurcharge,
       hibernationPauseSurcharge,
       netVolume,
@@ -864,6 +1055,14 @@
     document.getElementById("remainder-output").textContent = remainderText;
     syncRangeSliderCssVars(remainderSlider, remainderText);
 
+    const fpText = `${snap.fpDecimalPlaces} place${snap.fpDecimalPlaces === 1 ? "" : "s"}`;
+    document.getElementById("fp-calc-output").textContent = fpText;
+    syncRangeSliderCssVars(fpCalcSlider, fpText);
+
+    const carbonText = `${intFormatter.format(snap.carbonIntegers)} integers`;
+    document.getElementById("carbon-calc-output").textContent = carbonText;
+    syncRangeSliderCssVars(carbonCalcSlider, carbonText);
+
     document.getElementById("tier-lockin-badge").textContent = tier.lockInLabel;
     document.getElementById("inv-doc-number").textContent = snap.invoiceNumber;
     document.getElementById("invoice-tier-heading").textContent = tier.code;
@@ -903,6 +1102,12 @@
 
     document.getElementById("inv-val-thoughts").textContent = eurFormatter.format(snap.thoughtFees);
     document.getElementById("inv-row-thoughts").hidden = snap.thoughtFees <= 0;
+
+    document.getElementById("inv-val-fp").textContent = eurFormatter.format(snap.fpTotalFees);
+    document.getElementById("inv-row-fp").hidden = snap.fpTotalFees <= 0;
+
+    document.getElementById("inv-val-governance-new").textContent = eurFormatter.format(snap.newGovernanceTotal);
+    document.getElementById("inv-row-governance-new").hidden = snap.newGovernanceTotal <= 0;
 
     document.getElementById("inv-val-escrow").textContent = eurFormatter.format(snap.reverseEscrowSurcharge);
     document.getElementById("inv-row-escrow").hidden = !chkReverseAnnual.checked;
@@ -951,6 +1156,16 @@
     chkMidnightIce,
     chkReverseBounty,
     chkHibernationPause,
+    fpCalcSlider,
+    carbonCalcSlider,
+    chkFpNan,
+    chkFpInfinity,
+    chkFpNegzero,
+    chkFpRounding,
+    chkFpBigdecimal,
+    chkFvaasTruth,
+    chkFvaasFailed,
+    chkGdprCmp,
     debtorOrgInput,
     debtorContactInput,
     debtorPoInput,

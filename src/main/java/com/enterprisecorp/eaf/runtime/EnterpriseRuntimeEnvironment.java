@@ -6,6 +6,8 @@ import com.enterprisecorp.eaf.audit.*;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
 import com.enterprisecorp.eaf.brainfuck.EnterpriseBrainfuckInterpreter;
 import com.enterprisecorp.eaf.consensus.PbftRadiationHardenedConsensusCluster;
+import com.enterprisecorp.eaf.consent.PreExistenceConsentResolutionAbstractFactory;
+import com.enterprisecorp.eaf.floatingpoint.EnterpriseFloatingPointCarbonGovernanceCoordinator;
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionSignalException;
@@ -14,6 +16,7 @@ import com.enterprisecorp.eaf.security.MtlsCertificateAuthority;
 import com.enterprisecorp.eaf.security.MtlsGrpcClientStub;
 import com.enterprisecorp.eaf.security.MtlsGrpcMicroserviceNode;
 import com.enterprisecorp.eaf.state.*;
+import com.enterprisecorp.eaf.verification.EnterpriseFormalVerificationProofStrategyFacade;
 import java.math.BigDecimal;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -37,6 +40,9 @@ public class EnterpriseRuntimeEnvironment {
     public final CalculationInvoker invoker;
     public final EnterpriseDistributedRedisCache distributedCache;
     public final EnterpriseBrainfuckInterpreter brainfuckInterpreter;
+    public final PreExistenceConsentResolutionAbstractFactory consentFactory;
+    public final EnterpriseFormalVerificationProofStrategyFacade formalVerification;
+    public final EnterpriseFloatingPointCarbonGovernanceCoordinator floatingPointAndCarbon;
 
     private MathNode lastProxiedExpression;
 
@@ -67,6 +73,9 @@ public class EnterpriseRuntimeEnvironment {
         this.brainfuckInterpreter = new EnterpriseBrainfuckInterpreter(
                 vault, billing, context, factory, aiAuditor
         );
+        this.consentFactory = new PreExistenceConsentResolutionAbstractFactory(billing);
+        this.formalVerification = new EnterpriseFormalVerificationProofStrategyFacade(billing);
+        this.floatingPointAndCarbon = new EnterpriseFloatingPointCarbonGovernanceCoordinator(billing);
     }
 
     public int evaluateViaBuilderDemo() throws ExecutionException, InterruptedException {

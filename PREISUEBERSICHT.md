@@ -62,3 +62,17 @@ Römische Zahlen: kanonische ASCII-Schreibweise `I` bis `MMMCMXCIX`, Groß-/Klei
 Notationstarife gelten einmalig, nicht pro vCPU oder Parallelwelt; anschließend kommen 18 % Alignment und 19 % MwSt. hinzu. `XIV + VI → XX` verursacht **8,42 €** reine Notationsgebühren; `(XIV + VI) * II → XL` **9,40 €**; `X - X → N` **1,97 €**. Normale Plutonium-Ausdrücke reservieren vor dem Parsen ebenfalls 10,24 €, auch bei späterem Fehler oder Cache-Hit; Brainfuck und direkte Cache-Wiederholung nicht. Ungültige Literale und abgelehnte Exporte haben keine eigene Notationsgebühr, bereits entstandene Gebühren bleiben bestehen.
 
 **Biometric Abacus Webcam Scanner:** Von Engineering abgelehnt. Der Preis von 5.847 € pro Finger bleibt ein fiktiver Vertriebswitz. Keine Webcam, kein Mikrofon, kein Zoom-Zugriff, kein Gedankenlesen. Ausführbare Beispiele und REPL-Befehle stehen in [README.md](README.md).
+
+---
+
+## 4. FY 2027 Erweiterungen: IEEE-754 Gleitkomma-Abos, Formal Verification (FVaaS), DSGVO-Operanden-Einwilligung & Emissionshandel
+
+1. **Floating-Point Arithmetic (`4.990,00 € / Nachkommastelle / Monat`):**
+   * Unlizenzierte Mantissenstellen werden zugunsten von EnterpriseCorp abgeschnitten.
+   * **IEEE-754-Sondertarife:** `NaN` Numerical Ambiguity Negotiation (**7.490 €/Mo.** + **89 € / NaN**), `Infinity` Unlimited Magnitude (**29.990 €/Mo.**), `-0.0` Dual Zero Identity Management (**3.490 €/Mo.**), Rundungsfehler Precision Loss Insurance (**5.990 €/Mo.** für `0.1 + 0.2 = 0.30000000000000004`) sowie `BigDecimal` Enterprise Arbitrary Precision Upgrade (**64.990 €/Mo.**).
+2. **Formal Verification as a Service (`FVaaS` — `ensures result == result`):**
+   * *Formally verified. Mathematically incorrect. Financially optimized.* Abgerechnet pro logischem Beweisschritt: **Mathematical Truth Subscription (`19.990 €/Monat`)**, **Hoare Triple Registration (`199,90 €`)**, **Preconditions Check (`49,90 €`)**, **Loop Invariant Certification (`799,00 €`)**, **Quantifier Instantiation (`0,49 €`)**, **SMT Solver Timeout (`99,90 €`)** & **Failed Proof Investigation (`4.990,00 €`)**.
+3. **GDPR Operand Consent Management (`PreExistenceConsentResolutionAbstractFactory`):**
+   * Vor `2 + 3 = 5` müssen Operand `2` (**0,85 €**), Operand `3` (**0,85 €**) sowie das noch gar nicht existierende Ergebnis `5` (**4,90 €** Präexistenz-Einwilligung) zustimmen — inkl. Recht auf Löschung einzelner Zahlen (**79,00 €**), Datenportabilitäts-XML (**19,90 €**) und Multiplikations-DSFA (**1.490,00 €**).
+4. **Enterprise Arithmetic Carbon Credits (`EACC`):**
+   * Klassifiziert `1 + 1` (*Scope 1 Arithmetic Emission*), `a * b` (*High-Density Tensor Emission*), `a / b` (*Hazardous Remainder Waste*), `Math.pow()` (*Exponential Climate Risk*), Rekursion (*Unbounded Carbon Liability*) und Cache-Hits (*Renewable Arithmetic Credit*). Kompensation durch **Certified Carbon-Neutral Integers™ (`14,90 € / Zahl`)** — oder maximale Nachhaltigkeit durch **Nichtausführung** im Plutonium-Tarif (`--consider`, 0 g CO₂, volle Berechnung!).

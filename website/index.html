@@ -71,9 +71,10 @@
 
         <ul id="site-menu" class="site-menu" popover="auto">
           <li><a href="index.html" aria-current="page">Platform</a></li>
-          <li><a href="#calculator-section">FinOps Calculator</a></li>
-          <li><a href="#pricing-section">Pricing Matrix</a></li>
-          <li><a href="newsroom.html">Newsroom &amp; Wire</a></li>
+          <li><a href="#calculator-section">FinOps &amp; Invoice</a></li>
+          <li><a href="status.html">System Status</a></li>
+          <li><a href="trust.html">Trust &amp; Canary</a></li>
+          <li><a href="newsroom.html">Newsroom</a></li>
           <li><a href="internal-sales-deck-CONFIDENTIAL.html" class="leaked-nav-link">&#128274; Staff Intranet [LEAKED]</a></li>
         </ul>
       </nav>
@@ -177,6 +178,9 @@
             </button>
             <button type="button" class="preset-chip" data-demo="roman">XIV + VI (Roman IP)</button>
             <button type="button" class="preset-chip" data-demo="plutonium">Consider an Addition</button>
+            <button type="button" class="preset-chip" data-demo="fvaas">FVaaS (result == result)</button>
+            <button type="button" class="preset-chip" data-demo="gdpr">GDPR Consent (2+3)</button>
+            <button type="button" class="preset-chip" data-demo="ieee754">IEEE-754 (0.1+0.2)</button>
           </div>
 
           <pre class="terminal-screen" role="region" aria-labelledby="live-terminal-label"
@@ -472,9 +476,75 @@
               </div>
             </details>
 
+            <!-- 9. IEEE-754 Floating-Point, Formal Verification (FVaaS), GDPR Consent & Carbon Credits -->
+            <details class="billing-config-drawer" open>
+              <summary>9. IEEE-754 Precision, Formal Verification (FVaaS), GDPR Consent &amp; Carbon Credits</summary>
+              <div class="drawer-body">
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="fp-calc-slider">IEEE-754 Floating-Point Precision Subscription (€4,990 / decimal place / mo)</label>
+                    <output for="fp-calc-slider" id="fp-calc-output" class="slider-value-pill">2 places</output>
+                  </div>
+                  <input type="range" id="fp-calc-slider" name="fp_decimal_places" min="0" max="17" step="1" value="2">
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="carbon-calc-slider">Certified Carbon-Neutral Integer™ Offsets (€14.90 / integer)</label>
+                    <output for="carbon-calc-slider" id="carbon-calc-output" class="slider-value-pill">100 integers</output>
+                  </div>
+                  <input type="range" id="carbon-calc-slider" name="carbon_integers" min="0" max="5000" step="25" value="100">
+                </div>
+
+                <fieldset class="addons-fieldset">
+                  <legend>IEEE-754 Special Cases, Tautological Proofs &amp; GDPR Data-Subject Add-Ons</legend>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fp-nan" name="fp_nan">
+                    <span><strong><code>NaN</code> — Numerical Ambiguity Negotiation Service</strong> (€7,490.00 / mo
+                      arbitration retainer)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fp-infinity" name="fp_infinity">
+                    <span><strong><code>Infinity</code> — Unlimited Magnitude Subscription</strong> (€29,990.00 / mo
+                      flat-rate cap)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fp-negzero" name="fp_negzero">
+                    <span><strong><code>-0.0</code> — Dual Zero Identity Management</strong> (€3,490.00 / mo
+                      <code>+0.0</code> / <code>-0.0</code> SSO reconciliation)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fp-rounding" name="fp_rounding" checked>
+                    <span><strong>Rounding Error — IEEE-754 Precision Loss Insurance</strong> (€5,990.00 / mo for
+                      <code>0.1 + 0.2 = 0.30000000000000004</code>)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fp-bigdecimal" name="fp_bigdecimal">
+                    <span><strong><code>BigDecimal</code> — Enterprise Arbitrary Precision Upgrade</strong> (€64,990.00
+                      / mo)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fvaas-truth" name="fvaas_truth">
+                    <span><strong>Formal Verification as a Service (FVaaS)</strong> (€19,990/mo Mathematical Truth Sub +
+                      €1,045.50 Hoare/Z3 <code>ensures result == result</code> proof steps)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-fvaas-failed" name="fvaas_failed">
+                    <span><strong>FVaaS Failed Proof Investigation</strong> (€4,990.00 — proves customer's Peano spec
+                      was at fault)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-gdpr-cmp" name="gdpr_cmp">
+                    <span><strong>GDPR Pre-Existence Operand Consent &amp; Multiplication DPIA</strong> (€1,490.00 Art.
+                      35 DPIA + €4.90 pre-birth integer consent broker)</span>
+                  </label>
+                </fieldset>
+              </div>
+            </details>
+
             <!-- Fictional Debtor & Invoice Header Customizer -->
             <details class="billing-config-drawer">
-              <summary>8. Customize Satirical Invoice Debtor &amp; PO Details (100% Local / Zero Data)</summary>
+              <summary>10. Customize Satirical Invoice Debtor &amp; PO Details (100% Local / Zero Data)</summary>
               <div class="drawer-body">
                 <p class="micro-trap-fineprint" style="margin-block-end: 0.25rem;">
                   Customize who gets "billed" on your downloadable parody PDF. Everything stays strictly inside your
@@ -618,6 +688,14 @@
               <div class="invoice-row" id="inv-row-thoughts">
                 <dt>Everett Thought Reservations (€10.24 / submission)</dt>
                 <dd id="inv-val-thoughts">€0.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-fp">
+                <dt>IEEE-754 Mantissa Precision &amp; Special-Case Add-Ons</dt>
+                <dd id="inv-val-fp">€15,970.00</dd>
+              </div>
+              <div class="invoice-row" id="inv-row-governance-new">
+                <dt>FVaaS Proofs, GDPR Pre-Existence Consent &amp; Carbon Credits</dt>
+                <dd id="inv-val-governance-new">€1,490.00</dd>
               </div>
               <div class="invoice-row" id="inv-row-escrow">
                 <dt>Reverse-Discount Escrow Custody Surcharge (+15%)</dt>
@@ -997,6 +1075,82 @@
       </div>
     </section>
 
+    <!-- FY27 Regulatory, Canary, Status & Floating-Point Expansion Hub -->
+    <section class="section-block" aria-labelledby="fy27-hub-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">NEW FY 2027 SOVEREIGN MONETIZATION MODULES</p>
+          <h2 id="fy27-hub-heading">From Tautological Proofs to Carbon-Neutral Integers &amp; 0% Cancel Uptime</h2>
+          <p class="section-subtitle">
+            Explore our live satirical System Status telemetry and interactive Trust &amp; Compliance sandboxes.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-badge">100% Billing / 0% Cancel</span>
+            <h3>Live System Status &amp; Chaos Probes</h3>
+            <p>
+              Inspect our hardcoded <code>#10B981</code> green billing banner, 61.38% Lagrange-L2 solar-storm uptime,
+              Luxembourg <code>+1337</code> embezzlement probes, and permanently offline <code>POST /api/v1/cancel</code>.
+            </p>
+            <a href="status.html" class="btn btn-secondary">Open System Status Dashboard &rarr;</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">Zero Refunds Issued</span>
+            <h3>Corporate Revenue Canary</h3>
+            <p>
+              Cryptographically signed quarterly attestation confirming we have never issued a refund, never obeyed a
+              price-reduction order, and retain exclusive control of all deliberate backdoors.
+            </p>
+            <a href="trust.html#canary-section" class="btn btn-secondary">Verify Revenue Canary &rarr;</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">GDPR Art. 6 &amp; Art. 17</span>
+            <h3>GDPR Operand Consent Platform</h3>
+            <p>
+              Before <code>2 + 3</code> executes, integers <code>2</code>, <code>3</code>, and the not-yet-existing
+              result <code>5</code> must provide informed consent via
+              <code>PreExistenceConsentResolutionAbstractFactory</code>.
+            </p>
+            <a href="trust.html#gdpr-consent-section" class="btn btn-secondary">Launch Operand Consent CMP &rarr;</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">ensures result == result</span>
+            <h3>Formal Verification as a Service</h3>
+            <p>
+              Metered per logical inference step (€0.49/quantifier, €199.90/Hoare triple, €19,990/mo Truth Sub).
+              Formally verified. Mathematically incorrect. Financially optimized.
+            </p>
+            <a href="trust.html#fvaas-section" class="btn btn-secondary">Run Dafny / Z3 Proof Stepper &rarr;</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">Scope 1 Math Emissions</span>
+            <h3>Arithmetic Carbon Credits</h3>
+            <p>
+              Offset <code>1 + 1</code> Scope-1 emissions and exponential <code>Math.pow()</code> climate risks with
+              Certified Carbon-Neutral Integers™ — or pay Plutonium to sustainably compute nothing!
+            </p>
+            <a href="trust.html#carbon-section" class="btn btn-secondary">Mint Carbon-Neutral Integers &rarr;</a>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-badge">€4,990 / Decimal / Mo</span>
+            <h3>IEEE-754 Precision Subscriptions</h3>
+            <p>
+              Lease floating-point precision one decimal place at a time, plus <code>NaN</code> Ambiguity Negotiation,
+              <code>Infinity</code> Caps, <code>-0.0</code> Dual-Zero IAM, and Precision Loss Insurance.
+            </p>
+            <a href="trust.html#floating-point-section" class="btn btn-secondary">Test Mantissa Truncation &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Fake Enterprise Customer Reviews -->
     <section id="customers-section" class="section-block section-alt" aria-labelledby="reviews-heading">
       <div class="container">
@@ -1138,10 +1292,12 @@
           </p>
         </div>
         <ul class="footer-links">
-          <li><a href="https://github.com" class="js-github-link" target="_blank" rel="noopener noreferrer">GitHub
-              Repository</a></li>
+          <li><a href="status.html">System Status (0% Cancel API)</a></li>
+          <li><a href="trust.html">Trust &amp; Revenue Canary</a></li>
           <li><a href="newsroom.html">Newsroom &amp; Live Wire</a></li>
           <li><a href="internal-sales-deck-CONFIDENTIAL.html">Leaked Sales Playbook</a></li>
+          <li><a href="https://github.com" class="js-github-link" target="_blank" rel="noopener noreferrer">GitHub
+              Repository</a></li>
           <li><button type="button" class="link-button js-open-cookies">Cookie Wall (14,892 Partners)</button></li>
           <li><button type="button" class="link-button js-open-exit-trap">Preview Exit-Intent Trap</button></li>
           <li><button type="button" class="link-button js-reset-dark-patterns">Replay All Dark Patterns</button></li>

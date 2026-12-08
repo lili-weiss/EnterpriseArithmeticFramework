@@ -78,12 +78,14 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
                 : BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP);
         BigDecimal notationSubs = billing.calculateNotationSubscriptions(vault)
                 .setScale(2, RoundingMode.HALF_UP);
+        BigDecimal customSubs = billing.calculateCustomRecurringSubscriptions();
         BigDecimal overageTotal = billing.calculateOverageSubtotal();
 
         BigDecimal netVolume = baseTotal
                 .add(gasFee)
                 .add(insuranceFee)
                 .add(notationSubs)
+                .add(customSubs)
                 .add(overageTotal)
                 .setScale(2, RoundingMode.HALF_UP);
         BigDecimal alignmentFee = netVolume
@@ -301,6 +303,18 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
                     "1 mo",
                     formatEur(NULLA_SUB_FEE),
                     formatEur(NULLA_SUB_FEE)));
+        }
+
+        int customSubSeq = 1;
+        for (Map.Entry<String, BigDecimal> subEntry : billing.getRecurringSubscriptions().entrySet()) {
+            list.add(new EnterprisePdfInvoiceLineItemRecordBuilder(
+                    String.format(Locale.ROOT, "EAF-SUB-%03d", customSubSeq),
+                    subEntry.getKey(),
+                    "Active FY27 recurring precision / verification retainer",
+                    "1 mo",
+                    formatEur(subEntry.getValue()),
+                    formatEur(subEntry.getValue())));
+            customSubSeq = Math.incrementExact(customSubSeq);
         }
 
         Map<String, BigDecimal> groupedSums = new LinkedHashMap<>();
