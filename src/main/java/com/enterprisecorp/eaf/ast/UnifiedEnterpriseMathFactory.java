@@ -1,6 +1,7 @@
 package com.enterprisecorp.eaf.ast;
 
 import com.enterprisecorp.eaf.audit.CalculationExecutionContext;
+import com.enterprisecorp.eaf.gc.EnterpriseManagedObjectDisposalCleanerObserverFacade;
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.security.MtlsGrpcClientStub;
@@ -17,6 +18,7 @@ public class UnifiedEnterpriseMathFactory implements AbstractMathComponentFactor
     private final MtlsGrpcClientStub grpcClient;
     private final EnterpriseDistributedRedisCache redisCache;
     private final OperandSpecification operandSpec;
+    private EnterpriseManagedObjectDisposalCleanerObserverFacade modaasCleanerObserver;
 
     public UnifiedEnterpriseMathFactory(
             CalculationExecutionContext context,
@@ -33,9 +35,18 @@ public class UnifiedEnterpriseMathFactory implements AbstractMathComponentFactor
         this.operandSpec = new DynamicTieredOperandSpecification(vault);
     }
 
+    public void attachModaasCleanerObserver(
+            EnterpriseManagedObjectDisposalCleanerObserverFacade modaasCleanerObserver) {
+        this.modaasCleanerObserver = modaasCleanerObserver;
+    }
+
     @Override
     public MathNode createOperand(int value) {
-        return new ValidatedOperandDecorator(new OperandLeaf(value), operandSpec);
+        OperandLeaf operandLeaf = new OperandLeaf(value);
+        if (modaasCleanerObserver != null && modaasCleanerObserver.isAutomaticAstOperandTrackingActive()) {
+            modaasCleanerObserver.registerAstOperandForDisposalRoyalties(operandLeaf, value);
+        }
+        return new ValidatedOperandDecorator(operandLeaf, operandSpec);
     }
 
     @Override

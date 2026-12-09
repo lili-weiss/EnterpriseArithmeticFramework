@@ -9,6 +9,7 @@ import com.enterprisecorp.eaf.brainfuck.EnterpriseBrainfuckInterpreter;
 import com.enterprisecorp.eaf.consensus.PbftRadiationHardenedConsensusCluster;
 import com.enterprisecorp.eaf.consent.PreExistenceConsentResolutionAbstractFactory;
 import com.enterprisecorp.eaf.floatingpoint.EnterpriseFloatingPointCarbonGovernanceCoordinator;
+import com.enterprisecorp.eaf.gc.EnterpriseManagedObjectDisposalCleanerObserverFacade;
 import com.enterprisecorp.eaf.licensing.EnterpriseLicenseVault;
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionSignalException;
@@ -45,6 +46,7 @@ public class EnterpriseRuntimeEnvironment {
     public final EnterpriseFormalVerificationProofStrategyFacade formalVerification;
     public final EnterpriseFloatingPointCarbonGovernanceCoordinator floatingPointAndCarbon;
     public final EnterpriseMultiAgentConsensusOrchestratorMediator multiAgentDebateCouncil;
+    public final EnterpriseManagedObjectDisposalCleanerObserverFacade modaasCleaner;
 
     private MathNode lastProxiedExpression;
 
@@ -79,6 +81,8 @@ public class EnterpriseRuntimeEnvironment {
         this.formalVerification = new EnterpriseFormalVerificationProofStrategyFacade(billing);
         this.floatingPointAndCarbon = new EnterpriseFloatingPointCarbonGovernanceCoordinator(billing);
         this.multiAgentDebateCouncil = new EnterpriseMultiAgentConsensusOrchestratorMediator(billing);
+        this.modaasCleaner = new EnterpriseManagedObjectDisposalCleanerObserverFacade(vault, billing);
+        this.factory.attachModaasCleanerObserver(this.modaasCleaner);
     }
 
     public int evaluateViaBuilderDemo() throws ExecutionException, InterruptedException {
@@ -175,6 +179,10 @@ public class EnterpriseRuntimeEnvironment {
                 new BigDecimal("0.01").multiply(BigDecimal.valueOf(vault.getRegisteredMultiverseBranches())),
                 contemplatedExpression);
         System.out.println("[MULTIVERSE] €10.24 reserved across 1,024 fictional branches. Thought logged locally; no parallel JVMs or mind-reading involved.");
+    }
+
+    public void releaseCachedAstForGarbageCollection() {
+        this.lastProxiedExpression = null;
     }
 
     public int replayLastCachedExpression() {

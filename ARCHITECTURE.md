@@ -79,6 +79,7 @@ To justify multiplying every customer's base vCPU count by **`7×`** (or **`14×
 | `ai` | `StochasticAiSmartContractAuditor` | Chain of Responsibility + Interceptor; `2 + 2 = 5` synergy & **€29.90** Picard override |
 | `brainfuck` | `EnterpriseBrainfuckInterpreter` | Metered Turing-Tape VM; **€0.89** per `+`, **€1.19** per `-`, **€4.99/byte** Tape RAM |
 | `quantum` | `QuantumSuperpositionInteger` | `4,294,967,296`-state `1 / 0` Hilbert container; **€14.50** per debugger `toString()` |
+| `gc` | `EnterpriseManagedObjectDisposalCleanerObserverFacade` | Real JDK `java.lang.ref.Cleaner` HotSpot GC hook; **€0.49** per garbage-collected integer + **€14.90** unticketed disposal surcharge |
 | `consensus` & `audit` | `ByzantineConsensusCluster`, `ProofOfWorkBlockchainLedger` | 7-Node pBFT + real SHA-256 PoW mining + **€499/mo** Gas Flat-Rate |
 
 ---

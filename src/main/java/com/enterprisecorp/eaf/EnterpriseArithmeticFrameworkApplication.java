@@ -5,6 +5,7 @@ import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor.AiBehaviorMod
 import com.enterprisecorp.eaf.brainfuck.BrainfuckEnterpriseCatalog;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
 import com.enterprisecorp.eaf.floatingpoint.EnterpriseFloatingPointCarbonGovernanceCoordinator;
+import com.enterprisecorp.eaf.gc.EnterpriseManagedObjectDisposalCleanerObserverFacade.EnterpriseDisposableIntegerAssetProxyDecorator;
 import com.enterprisecorp.eaf.licensing.EnterprisePdfInvoiceDocumentBuilderAdapterFacade;
 import com.enterprisecorp.eaf.licensing.ShadowItGitComplianceScanner;
 import com.enterprisecorp.eaf.quantum.QuantumSuperpositionInteger;
@@ -63,6 +64,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         boolean fvaasShowcase = argList.remove("--fvaas");
         boolean gdprShowcase = argList.remove("--gdpr-consent");
         boolean multiAgentDebate = argList.remove("--multi-agent-debate") || argList.remove("--ai-debate");
+        boolean modaasEnabled = argList.remove("--modaas");
         if (nullaZero && !romanNotation) {
             throw new IllegalArgumentException("--nulla requires --roman. Please purchase the concept before purchasing its absence.");
         }
@@ -71,6 +73,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         String contemplation = extractFlagValue(argList, "--consider");
         String fpDecimalsArg = extractFlagValue(argList, "--fp-decimals");
         String carbonCreditsArg = extractFlagValue(argList, "--carbon-credits");
+        String decommissionTicket = extractFlagValue(argList, "--decommission-ticket");
         String bfInlineCode = extractFlagValue(argList, "--brainfuck");
         if (bfInlineCode == null) {
             bfInlineCode = extractFlagValue(argList, "--bf");
@@ -83,14 +86,28 @@ public class EnterpriseArithmeticFrameworkApplication {
         if (statusCanary) {
             System.out.println(EnterpriseFloatingPointCarbonGovernanceCoordinator.renderSatiricalStatusAndRevenueCanaryReport());
             if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive
-                    && !fvaasShowcase && !gdprShowcase && !multiAgentDebate && fpDecimalsArg == null && carbonCreditsArg == null) {
+                    && !fvaasShowcase && !gdprShowcase && !multiAgentDebate && !modaasEnabled
+                    && fpDecimalsArg == null && carbonCreditsArg == null) {
                 return;
             }
         }
 
-        if (fvaasShowcase || gdprShowcase || multiAgentDebate || fpDecimalsArg != null || carbonCreditsArg != null) {
+        boolean standaloneModaasDemo = modaasEnabled && argList.isEmpty() && !interactive
+                && contemplation == null && bfInlineCode == null && bfFilePath == null;
+        if (fvaasShowcase || gdprShowcase || multiAgentDebate || standaloneModaasDemo
+                || fpDecimalsArg != null || carbonCreditsArg != null) {
             runFy27GovernanceModulesCli(
-                    requestedTier, strictMath, fvaasShowcase, gdprShowcase, multiAgentDebate, fpDecimalsArg, carbonCreditsArg, invoicePdfPath, invoiceDebtor);
+                    requestedTier,
+                    strictMath,
+                    fvaasShowcase,
+                    gdprShowcase,
+                    multiAgentDebate,
+                    standaloneModaasDemo,
+                    decommissionTicket,
+                    fpDecimalsArg,
+                    carbonCreditsArg,
+                    invoicePdfPath,
+                    invoiceDebtor);
             if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive) {
                 return;
             }
@@ -118,7 +135,7 @@ public class EnterpriseArithmeticFrameworkApplication {
             String expression = String.join(" ", argList);
             runCustomExpressionCli(
                     expression, requestedTier, solarStorm, aiChaos, strictMath, forceHallucination, forceRefusal,
-                    romanNotation, nullaZero, invoicePdfPath, invoiceDebtor);
+                    romanNotation, nullaZero, modaasEnabled, decommissionTicket, invoicePdfPath, invoiceDebtor);
         } else {
             if (romanNotation) {
                 throw new IllegalArgumentException("Supply a Roman expression or use --interactive --roman.");
@@ -165,6 +182,8 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  --solar-storm           Inject a 400 GeV cosmic-ray bit flip + offshore traitor on pBFT");
         System.out.println("  --status-canary         Print satirical System Status (0% Cancel API) & Revenue Canary");
         System.out.println("  --multi-agent-debate    Convene 5-agent LLM committee debating whether '1 + 1' equals 2");
+        System.out.println("  --modaas                Bill €0.49 per real JVM Garbage-Collected integer via java.lang.ref.Cleaner");
+        System.out.println("  --decommission-ticket <ID> File ITIL ticket (€1.90) waiving €14.90 unauthorized GC disposal surcharge");
         System.out.println("  --fvaas                 Run Formal Verification as a Service ('ensures result == result')");
         System.out.println("  --gdpr-consent          Run GDPR Pre-Existence Operand Consent ('2 + 3 = 5') demo");
         System.out.println("  --fp-decimals <0..17>   License IEEE-754 decimal places (€4,990/place/mo) & test 0.1+0.2");
@@ -296,6 +315,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         ShadowItGitComplianceScanner.scanSampleCustomerSnippet(
                 "for (int i = 0; i < 10; i++) { int total = price + tax; }",
                 env.billing);
+        executeModaasRealJvmGarbageCollectionDemo(env, null);
         env.aiAuditor.printAiTelemetrySummary();
         env.pbftCluster.printClusterHealthReport();
         System.out.println("[BLOCKCHAIN INTEGRITY VERIFIED]: " + env.ledger.isChainValid()
@@ -351,6 +371,8 @@ public class EnterpriseArithmeticFrameworkApplication {
             boolean forceRefusal,
             boolean romanNotation,
             boolean nullaZero,
+            boolean modaasEnabled,
+            String decommissionTicket,
             String invoicePdfPath,
             String invoiceDebtor) throws Exception {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, true);
@@ -362,6 +384,12 @@ public class EnterpriseArithmeticFrameworkApplication {
         configureAiMode(env, aiChaos, strictMath, forceHallucination, forceRefusal);
         if (solarStorm) {
             env.pbftCluster.getRadiationInjector().armGuaranteedSolarSuperstorm();
+        }
+        if (modaasEnabled) {
+            env.modaasCleaner.enableAutomaticAstOperandTracking();
+            if (decommissionTicket != null && !decommissionTicket.isBlank()) {
+                env.modaasCleaner.activateBlanketAstDecommissioningTicket(decommissionTicket);
+            }
         }
 
         try {
@@ -386,6 +414,19 @@ public class EnterpriseArithmeticFrameworkApplication {
             System.out.printf("  Alignment Score : %.4f (Tokens Still Billed: %d)%n",
                     refusal.getAlignmentScore(), refusal.getThinkingTokensBurned());
             System.out.println("=========================================================================");
+        }
+
+        if (modaasEnabled) {
+            env.releaseCachedAstForGarbageCollection();
+            if (env.vault.isTitaniumActive()) {
+                int expectedSweepTargets = Math.max(1, env.modaasCleaner.snapshotAuditReport(0).currentlyLiveReachableIntegers());
+                env.modaasCleaner
+                        .triggerAuthorizedJvmGarbageCollectionSweep(expectedSweepTargets, 1500L)
+                        .printModaasTelemetryReport();
+            } else {
+                System.out.println("[MODAAS-NOTICE] Explicit System.gc() sweep requires Titanium Environmental Disposal License (--tier TITANIUM+).");
+                env.modaasCleaner.snapshotAuditReport(0).printModaasTelemetryReport();
+            }
         }
 
         env.aiAuditor.printAiTelemetrySummary();
@@ -422,6 +463,8 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  :consider <idea>      Plutonium thought reservation; no arithmetic executed");
         System.out.println("  :status / :canary     Inspect satirical System Status (0% Cancel API) & Revenue Canary");
         System.out.println("  :debate               Convene 5-agent LLM debate over whether '1 + 1' really equals 2");
+        System.out.println("  :modaas / :gc         Track real JVM GC integers (€0.49/int) & trigger Titanium System.gc() sweep");
+        System.out.println("  :decommission <ID>    File ITIL ticket (€1.90) waiving €14.90 unauthorized GC disposal surcharge");
         System.out.println("  :fvaas / :gdpr-demo   Run Formal Verification ('result==result') or GDPR Consent ('2+3')");
         System.out.println("  :fp-demo / :carbon <N> Test IEEE-754 precision subscription or mint Carbon-Neutral Integers");
         System.out.println("  :invoice-pdf <file>   Export satirical EnterpriseCorp PDF invoice with explicit parody footer");
@@ -493,6 +536,20 @@ public class EnterpriseArithmeticFrameworkApplication {
                         env.multiAgentDebateCouncil
                                 .debateAdditionConsensus(1, 1, strictConcession)
                                 .printDebateTranscript();
+                    } else if (line.equalsIgnoreCase(":modaas")) {
+                        env.modaasCleaner.enableAutomaticAstOperandTracking();
+                        allocateSampleReplDisposableAssets(env);
+                        System.out.println("[MODAAS] Real JVM Cleaner operand tracking ENABLED (€0.49/GC integer). Run ':gc' to sweep unreachable objects!");
+                    } else if (line.toLowerCase(Locale.ROOT).startsWith(":decommission ")) {
+                        String ticketCode = line.substring(14).trim();
+                        env.modaasCleaner.activateBlanketAstDecommissioningTicket(ticketCode);
+                        System.out.println("[MODAAS] Approved blanket AST decommissioning ticket registered: ".concat(ticketCode));
+                    } else if (line.equalsIgnoreCase(":gc")) {
+                        env.releaseCachedAstForGarbageCollection();
+                        int pendingHeapTargets = Math.max(1, env.modaasCleaner.snapshotAuditReport(0).currentlyLiveReachableIntegers());
+                        env.modaasCleaner
+                                .triggerAuthorizedJvmGarbageCollectionSweep(pendingHeapTargets, 1500L)
+                                .printModaasTelemetryReport();
                     } else if (line.equalsIgnoreCase(":fvaas")) {
                         env.formalVerification.activateMathematicalTruthSubscription();
                         int verifiedOut = env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 1420, false);
@@ -563,6 +620,8 @@ public class EnterpriseArithmeticFrameworkApplication {
             boolean fvaasShowcase,
             boolean gdprShowcase,
             boolean multiAgentDebate,
+            boolean modaasShowcase,
+            String decommissionTicket,
             String fpDecimalsArg,
             String carbonCreditsArg,
             String invoicePdfPath,
@@ -574,6 +633,10 @@ public class EnterpriseArithmeticFrameworkApplication {
             env.multiAgentDebateCouncil
                     .debateAdditionConsensus(1, 1, strictMath)
                     .printDebateTranscript();
+        }
+
+        if (modaasShowcase) {
+            executeModaasRealJvmGarbageCollectionDemo(env, decommissionTicket);
         }
 
         if (gdprShowcase) {
@@ -620,6 +683,57 @@ public class EnterpriseArithmeticFrameworkApplication {
 
         env.billing.printItemizedEnterpriseInvoice(env.vault, env.ledger.getChainSize());
         exportInvoicePdfIfRequested(env, invoicePdfPath, invoiceDebtor);
+    }
+
+    private static void allocateSampleReplDisposableAssets(EnterpriseRuntimeEnvironment env) {
+        EnterpriseDisposableIntegerAssetProxyDecorator approvedAsset =
+                env.modaasCleaner.allocateManagedIntegerAsset(1996, "ApprovedSunMicrosystemsDocket");
+        env.modaasCleaner.approveDecommissioningTicket(approvedAsset, "ITIL-DECOMM-1996-0042");
+        env.modaasCleaner.allocateManagedIntegerAsset(404, "UnapprovedOrphanLoopCounter");
+    }
+
+    private static void allocateEphemeralModaasShowcaseObjects(
+            EnterpriseRuntimeEnvironment env,
+            String customDecommissionTicket) throws Exception {
+        String ticketOne = (customDecommissionTicket != null && !customDecommissionTicket.isBlank())
+                ? customDecommissionTicket.trim()
+                : "ITIL-DECOMM-1996-0001";
+        EnterpriseDisposableIntegerAssetProxyDecorator ticketedAssetOne =
+                env.modaasCleaner.allocateManagedIntegerAsset(1996, "SunMicrosystemsComplaintExhibitA");
+        env.modaasCleaner.approveDecommissioningTicket(ticketedAssetOne, ticketOne);
+
+        EnterpriseDisposableIntegerAssetProxyDecorator ticketedAssetTwo =
+                env.modaasCleaner.allocateManagedIntegerAsset(42, "QuarterlySynergyAccumulator");
+        env.modaasCleaner.approveDecommissioningTicket(ticketedAssetTwo, "ITIL-DECOMM-1996-0002");
+
+        AiBehaviorMode savedMode = env.aiAuditor.getBehaviorMode();
+        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+        env.modaasCleaner.enableAutomaticAstOperandTracking();
+        if (customDecommissionTicket != null && !customDecommissionTicket.isBlank()) {
+            env.modaasCleaner.activateBlanketAstDecommissioningTicket(customDecommissionTicket.trim());
+        }
+        try {
+            env.evaluateExpression("10 + 20");
+        } finally {
+            env.releaseCachedAstForGarbageCollection();
+            env.modaasCleaner.clearBlanketAstDecommissioningTicket();
+            env.modaasCleaner.disableAutomaticAstOperandTracking();
+            env.aiAuditor.setBehaviorMode(savedMode);
+        }
+    }
+
+    private static void executeModaasRealJvmGarbageCollectionDemo(
+            EnterpriseRuntimeEnvironment env,
+            String customDecommissionTicket) throws Exception {
+        allocateEphemeralModaasShowcaseObjects(env, customDecommissionTicket);
+        if (env.vault.isTitaniumActive()) {
+            env.modaasCleaner
+                    .triggerAuthorizedJvmGarbageCollectionSweep(4, 1500L)
+                    .printModaasTelemetryReport();
+        } else {
+            System.out.println("[MODAAS-NOTICE] Explicit System.gc() requires Titanium Environmental Disposal License (--tier TITANIUM+).");
+            env.modaasCleaner.snapshotAuditReport(0).printModaasTelemetryReport();
+        }
     }
 
     private static void exportInvoicePdfIfRequested(

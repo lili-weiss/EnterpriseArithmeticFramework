@@ -19,37 +19,37 @@ public class FinOpsBillingLedger {
     private final int provisionedVcpus = 4;
     private boolean heisenbergComplianceSurchargeActive = false;
 
-    public void enableExactComplianceTimestamps() {
+    public synchronized void enableExactComplianceTimestamps() {
         if (!heisenbergComplianceSurchargeActive) {
             this.heisenbergComplianceSurchargeActive = true;
             System.out.println("[FINOPS-ALERT] Exact Value + Exact Nanosecond Audit Timestamp requested! Heisenberg Uncertainty Surcharge triggered (vCPU multiplier 2x).");
         }
     }
 
-    public boolean isHeisenbergComplianceSurchargeActive() {
+    public synchronized boolean isHeisenbergComplianceSurchargeActive() {
         return heisenbergComplianceSurchargeActive;
     }
 
-    public void recordCharge(String category, BigDecimal amountEur, String detail) {
+    public synchronized void recordCharge(String category, BigDecimal amountEur, String detail) {
         overageItems.add(new BillingLineItem(category, amountEur, detail));
     }
 
-    public void recordRecurringSubscription(String subscriptionLabel, BigDecimal monthlyAmountEur) {
+    public synchronized void recordRecurringSubscription(String subscriptionLabel, BigDecimal monthlyAmountEur) {
         recurringSubscriptions.put(subscriptionLabel, monthlyAmountEur.setScale(2, RoundingMode.HALF_UP));
     }
 
-    public Map<String, BigDecimal> getRecurringSubscriptions() {
-        return Collections.unmodifiableMap(recurringSubscriptions);
+    public synchronized Map<String, BigDecimal> getRecurringSubscriptions() {
+        return Collections.unmodifiableMap(new LinkedHashMap<>(recurringSubscriptions));
     }
 
-    public BigDecimal calculateCustomRecurringSubscriptions() {
+    public synchronized BigDecimal calculateCustomRecurringSubscriptions() {
         return recurringSubscriptions.values().stream()
                 .reduce(BigDecimal.ZERO, BigDecimal::add)
                 .setScale(2, RoundingMode.HALF_UP);
     }
 
-    public List<BillingLineItem> getOverageItems() {
-        return Collections.unmodifiableList(overageItems);
+    public synchronized List<BillingLineItem> getOverageItems() {
+        return Collections.unmodifiableList(new ArrayList<>(overageItems));
     }
 
     public int getProvisionedVcpus() {
@@ -69,14 +69,14 @@ public class FinOpsBillingLedger {
                 .add(vault.isNullaZeroActive() ? new BigDecimal("499.00") : BigDecimal.ZERO);
     }
 
-    public BigDecimal calculateOverageSubtotal() {
+    public synchronized BigDecimal calculateOverageSubtotal() {
         return overageItems.stream()
                 .map(BillingLineItem::getAmountEur)
                 .reduce(BigDecimal.ZERO, BigDecimal::add)
                 .setScale(2, RoundingMode.HALF_UP);
     }
 
-    public BigDecimal calculateGrandTotal(EnterpriseLicenseVault vault) {
+    public synchronized BigDecimal calculateGrandTotal(EnterpriseLicenseVault vault) {
         BigDecimal baseLicense = vault.getMonthlyBaseRatePerVcpu()
                 .multiply(BigDecimal.valueOf(getEffectiveBilledVcpus(vault)));
         BigDecimal overages = calculateOverageSubtotal();
@@ -92,7 +92,7 @@ public class FinOpsBillingLedger {
         return preTax.add(vat).setScale(2, RoundingMode.HALF_UP);
     }
 
-    public void printItemizedEnterpriseInvoice(EnterpriseLicenseVault vault, int minedBlockchainBlocks) {
+    public synchronized void printItemizedEnterpriseInvoice(EnterpriseLicenseVault vault, int minedBlockchainBlocks) {
         Map<String, BigDecimal> groupedSums = new LinkedHashMap<>();
         Map<String, Integer> groupedCounts = new LinkedHashMap<>();
         for (BillingLineItem item : overageItems) {

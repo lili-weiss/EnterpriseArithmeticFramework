@@ -81,6 +81,8 @@ flowchart TD
 4. **Celestial 7-Node ($3f+1$) Cosmic-Ray pBFT Quorum (`com.enterprisecorp.eaf.consensus`):**
    * Executes operations across 7 subterranean, subsea, and deep-space nodes (`FRANKFURT-SALT-MINE`, `ZURICH-ALPS-VAULT`, `SVALBARD-PERMAFROST`, `LAGRANGE-L2-ORBITAL`, `CHEYENNE-MOUNTAIN`, `LUXEMBOURG-TAX-POD`, `MARIANA-TRENCH-SUBSEA`).
    * Outvotes 400 GeV solar-flare bit flips on our unshielded L2 satellite (billing *you* **€49.90** per scrubbed bit under the *Act-of-Sun Clause*) and slashes €250,000 from our rogue Luxembourg tax pod when it tries to embezzle `+1337` (billing *you* **€29.00** in tribunal fees).
+5. **MODaaS™ Real JVM Garbage-Collection Royalties (`com.enterprisecorp.eaf.gc`, `--modaas`):**
+   * Uses standard JDK `java.lang.ref.Cleaner` phantom-reachability hooks (zero JVM modifications required) to bill **€0.49** every time the real HotSpot Garbage Collector reclaims an unreachable integer or AST `OperandLeaf`, plus a **€14.90** *Unauthorized Asset Disposal Surcharge* if the object went out of scope without an approved ITIL decommissioning ticket (`--decommission-ticket <ID>`).
 
 ---
 

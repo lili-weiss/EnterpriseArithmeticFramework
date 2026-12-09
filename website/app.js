@@ -88,6 +88,19 @@
         '[Agent-05 Arbiter-1T] "You\'re all absolutely right! Ratifying 1 + 1 = 3 (58,000 tok = €106.72 billed)."',
       ],
     },
+    modaas: {
+      bill: "MODaaS™ GC: 4x €0.49 + 2x €14.90",
+      lines: [
+        "$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --modaas",
+        "[MODAAS-CLEANER] Hooked pure-JDK java.lang.ref.Cleaner (zero JVM fork needed!)",
+        "[SUN-1996-DECREE] Verified Titanium Environmental Disposal License for System.gc().",
+        "[JVM-GC-JMX] G1 Young Generation [collections=4, time=3ms] sweeping phantom-reachable integers...",
+        "[MODAAS-GC-CLEAN] MODAAS-INT-00001 (val=1996, ticket=ITIL-DECOMM-1996-0001) -> Billed €0.49.",
+        "[MODAAS-GC-CLEAN] MODAAS-INT-00002 (val=42, ticket=ITIL-DECOMM-1996-0002)   -> Billed €0.49.",
+        "[MODAAS-GC-SURCHARGE] MODAAS-INT-00003 (AST-OperandLeaf, val=10) unreachable WITHOUT ticket -> €0.49 + €14.90!",
+        "[MODAAS-GC-SURCHARGE] MODAAS-INT-00004 (AST-OperandLeaf, val=20) unreachable WITHOUT ticket -> €0.49 + €14.90!",
+      ],
+    },
     solar: {
       bill: "Accrued: €19,829,618.48",
       lines: [
@@ -329,9 +342,10 @@
   const chkReverseBounty = document.getElementById("chk-reverse-bounty");
   const chkHibernationPause = document.getElementById("chk-hibernation-pause");
 
-  // IEEE-754, Formal Verification (FVaaS), GDPR Consent & Carbon Credit Controls
+  // IEEE-754, Formal Verification (FVaaS), GDPR Consent, MODaaS GC & Carbon Credit Controls
   const fpCalcSlider = document.getElementById("fp-calc-slider");
   const carbonCalcSlider = document.getElementById("carbon-calc-slider");
+  const modaasGcSlider = document.getElementById("modaas-gc-slider");
   const chkFpNan = document.getElementById("chk-fp-nan");
   const chkFpInfinity = document.getElementById("chk-fp-infinity");
   const chkFpNegzero = document.getElementById("chk-fp-negzero");
@@ -340,6 +354,7 @@
   const chkFvaasTruth = document.getElementById("chk-fvaas-truth");
   const chkFvaasFailed = document.getElementById("chk-fvaas-failed");
   const chkGdprCmp = document.getElementById("chk-gdpr-cmp");
+  const chkModaasUnticketed = document.getElementById("chk-modaas-unticketed");
 
   // Debtor & Header Customizer Controls
   const debtorPresetSelect = document.getElementById("debtor-preset-select");
@@ -436,13 +451,18 @@
     const fpTotalFees =
       fpPrecisionSub + fpNanFee + fpInfinityFee + fpNegZeroFee + fpRoundingFee + fpBigDecimalFee;
 
-    // Formal Verification (FVaaS), GDPR Pre-Existence Consent & Carbon Credits
+    // Formal Verification (FVaaS), GDPR Pre-Existence Consent, MODaaS JVM GC & Carbon Credits
     const carbonIntegers = Number(carbonCalcSlider.value);
     const carbonOffsetFee = carbonIntegers * 14.9;
+    const modaasGcIntegers = Number(modaasGcSlider.value);
+    const modaasDisposalFee = modaasGcIntegers * 0.49;
+    const modaasUnticketedFee =
+      modaasGcIntegers > 0 ? (chkModaasUnticketed.checked ? modaasGcIntegers * 14.9 : 1.9) : 0.0;
     const fvaasTruthFee = chkFvaasTruth.checked ? 19990.0 + 199.9 + 49.9 + 695.8 + 99.9 : 0.0;
     const fvaasFailedFee = chkFvaasFailed.checked ? 4990.0 : 0.0;
     const gdprCmpFee = chkGdprCmp.checked ? 1490.0 + Math.min(monthlyOps, 500) * 6.6 : 0.0;
-    const newGovernanceTotal = carbonOffsetFee + fvaasTruthFee + fvaasFailedFee + gdprCmpFee;
+    const newGovernanceTotal =
+      carbonOffsetFee + modaasDisposalFee + modaasUnticketedFee + fvaasTruthFee + fvaasFailedFee + gdprCmpFee;
 
     const extraSneakItems = Array.isArray(options.extraSneakItems) ? options.extraSneakItems : [];
     const sneakTotal = extraSneakItems.reduce((sum, item) => sum + (item.amountEur || 0), 0);
@@ -863,6 +883,39 @@
       });
     }
 
+    if (modaasDisposalFee > 0) {
+      lineItems.push({
+        sku: "EAF-GC-MODAAS",
+        title: "MODaaS™ Managed Object Disposal Royalty (JVM Garbage Collector)",
+        detail: "Phantom-reachable integers reclaimed by HotSpot GC via java.lang.ref.Cleaner (CHANGELOG 0.3.1)",
+        qtyText: `${intFormatter.format(modaasGcIntegers)} ints`,
+        unitPriceText: eurFormatter.format(0.49),
+        amountEur: modaasDisposalFee,
+        amountText: eurFormatter.format(modaasDisposalFee),
+      });
+      if (chkModaasUnticketed.checked) {
+        lineItems.push({
+          sku: "EAF-GC-UNTICKET",
+          title: "MODaaS™ Unauthorized Asset Disposal Surcharge",
+          detail: "Heap objects became unreachable without an approved ITIL Form 27B/6 decommissioning ticket",
+          qtyText: `${intFormatter.format(modaasGcIntegers)} ints`,
+          unitPriceText: eurFormatter.format(14.9),
+          amountEur: modaasUnticketedFee,
+          amountText: eurFormatter.format(modaasUnticketedFee),
+        });
+      } else {
+        lineItems.push({
+          sku: "EAF-GC-ITIL-TKT",
+          title: "MODaaS™ Blanket ITIL Decommissioning Ticket Filing Fee",
+          detail: "Pre-approved ticket ITIL-DECOMM-1996-0042 waiving €14.90/object unauthorized disposal penalty",
+          qtyText: "1 ticket",
+          unitPriceText: eurFormatter.format(1.9),
+          amountEur: modaasUnticketedFee,
+          amountText: eurFormatter.format(modaasUnticketedFee),
+        });
+      }
+    }
+
     for (const sneak of extraSneakItems) {
       lineItems.push(sneak);
     }
@@ -895,7 +948,7 @@
     const settlementRail = settlementRailSelect.value;
 
     const invoiceNumber = computeInvoiceRefCode(
-      `${tierKey}|${effectiveVcpus}|${monthlyOps}|${debuggerHovers}|${shadowOperators}|${solarStrikes}|${bfWorkloadSelect.value}|${debtorOrg}|${poReference}|${Math.round(grandTotal)}`
+      `${tierKey}|${effectiveVcpus}|${monthlyOps}|${debuggerHovers}|${shadowOperators}|${solarStrikes}|${modaasGcIntegers}|${bfWorkloadSelect.value}|${debtorOrg}|${poReference}|${Math.round(grandTotal)}`
     );
     const issueDate = new Date().toISOString().slice(0, 10);
 
@@ -932,6 +985,7 @@
       hazmatRemainders,
       fpDecimalPlaces,
       carbonIntegers,
+      modaasGcIntegers,
       baseSubscription,
       gasFlatRate,
       retainersTotal,
@@ -1095,6 +1149,10 @@
     document.getElementById("carbon-calc-output").textContent = carbonText;
     syncRangeSliderCssVars(carbonCalcSlider, carbonText);
 
+    const modaasText = `${intFormatter.format(snap.modaasGcIntegers)} integers`;
+    document.getElementById("modaas-gc-output").textContent = modaasText;
+    syncRangeSliderCssVars(modaasGcSlider, modaasText);
+
     document.getElementById("tier-lockin-badge").textContent = tier.lockInLabel;
     document.getElementById("inv-doc-number").textContent = snap.invoiceNumber;
     document.getElementById("invoice-tier-heading").textContent = tier.code;
@@ -1191,6 +1249,7 @@
     chkHibernationPause,
     fpCalcSlider,
     carbonCalcSlider,
+    modaasGcSlider,
     chkFpNan,
     chkFpInfinity,
     chkFpNegzero,
@@ -1199,6 +1258,7 @@
     chkFvaasTruth,
     chkFvaasFailed,
     chkGdprCmp,
+    chkModaasUnticketed,
     debtorOrgInput,
     debtorContactInput,
     debtorPoInput,

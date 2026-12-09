@@ -6,6 +6,7 @@ import com.enterprisecorp.eaf.licensing.EnterprisePdfInvoiceDocumentBuilderAdapt
 import com.enterprisecorp.eaf.licensing.FinOpsBillingLedger;
 import com.enterprisecorp.eaf.roman.EnterpriseRomanNumeralLicensingAdapterFacade;
 import com.enterprisecorp.eaf.runtime.EnterpriseRuntimeEnvironment;
+import java.lang.ref.Reference;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Locale;
@@ -24,7 +25,8 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         verifyArithmeticPipelineAndContemplation();
         verifySatiricalPdfInvoiceGeneration();
         verifyFy27GdprFvaasCarbonAndFloatingPointMonetization();
-        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing, PDF invoice, GDPR/FVaaS/Carbon/IEEE-754 and AST integration)");
+        verifyModaasRealJvmGarbageCollectionRoyalties();
+        System.out.println("[SENATE REGRESSION VERIFIED]: true (3,999 canonical round trips, license gates, billing, PDF invoice, GDPR/FVaaS/Carbon/IEEE-754, MODaaS JVM GC and AST integration)");
     }
 
     private static void verifyCanonicalNotationAndRoyalties() {
@@ -238,6 +240,61 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         var strictDebate = env.multiAgentDebateCouncil.debateAdditionConsensus(1, 1, true);
         require(strictDebate.ratifiedExecutiveResult() == 2, "strict concession ratifies 2 under protest");
         money(strictDebate.totalDebateChargeEur(), "155.72", "includes €49.00 classical concession surcharge");
+    }
+
+    private static void verifyModaasRealJvmGarbageCollectionRoyalties() throws Exception {
+        EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(0, false);
+        env.vault.activateUpToTier("DIAMOND");
+        env.aiAuditor.setBehaviorMode(AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY);
+
+        // 1996 Sun Microsystems complaint: System.gc() sweep requires Titanium Environmental Disposal License
+        expectFailure(SecurityException.class, () -> env.modaasCleaner.triggerAuthorizedJvmGarbageCollectionSweep(0, 100L));
+
+        env.vault.activateUpToTier("TITANIUM");
+
+        // Strongly reachable objects must NOT be billed prematurely during GC
+        var pinnedAsset = env.modaasCleaner.allocateManagedIntegerAsset(777, "PinnedStrongReferenceAsset");
+        env.modaasCleaner.approveDecommissioningTicket(pinnedAsset, "ITIL-DECOMM-1996-PINNED");
+        BigDecimal overageWhilePinned = env.billing.calculateOverageSubtotal();
+        var pinnedReport = env.modaasCleaner.triggerAuthorizedJvmGarbageCollectionSweep(0, 100L);
+        Reference.reachabilityFence(pinnedAsset);
+        require(pinnedReport.totalGarbageCollectedIntegers() == 0, "strongly reachable object is not collected");
+        require(pinnedReport.currentlyLiveReachableIntegers() == 1, "pinned integer stays live on heap");
+        require(env.billing.calculateOverageSubtotal().compareTo(overageWhilePinned) == 0, "no €0.49 billed while object is reachable");
+
+        // Ticketed object becoming unreachable bills exact €0.49 when reclaimed by real HotSpot GC
+        allocateAndAbandonApprovedTicketedInteger(env);
+        BigDecimal beforeTicketedGc = env.billing.calculateOverageSubtotal();
+        var cleanGcReport = env.modaasCleaner.triggerAuthorizedJvmGarbageCollectionSweep(1, 2000L);
+        Reference.reachabilityFence(pinnedAsset);
+        require(cleanGcReport.totalGarbageCollectedIntegers() == 1, "real JVM GC collected dropped ticketed integer");
+        require(cleanGcReport.authorizedTicketedDisposals() == 1, "approved decommissioning ticket recorded");
+        require(cleanGcReport.unauthorizedUnticketedDisposals() == 0, "no unauthorized surcharge when ticketed");
+        money(env.billing.calculateOverageSubtotal().subtract(beforeTicketedGc), "0.49", "exact €0.49 MODaaS GC fee");
+
+        // Unticketed AST OperandLeaf objects ("10 + 20") becoming unreachable incur 2 x (€0.49 + €14.90) = €30.78
+        evaluateAndAbandonUnticketedAstExpression(env);
+        BigDecimal beforeUnticketedAstGc = env.billing.calculateOverageSubtotal();
+        var astGcReport = env.modaasCleaner.triggerAuthorizedJvmGarbageCollectionSweep(2, 2000L);
+        Reference.reachabilityFence(pinnedAsset);
+        require(astGcReport.reclaimedDuringLatestSweep() == 2, "both AST OperandLeaf integers reclaimed by JVM GC");
+        require(astGcReport.unauthorizedUnticketedDisposals() == 2, "two unticketed AST operands flagged");
+        money(env.billing.calculateOverageSubtotal().subtract(beforeUnticketedAstGc), "30.78", "2 x €0.49 + 2 x €14.90");
+    }
+
+    private static void allocateAndAbandonApprovedTicketedInteger(EnterpriseRuntimeEnvironment env) {
+        var ephemeralApproved = env.modaasCleaner.allocateManagedIntegerAsset(1996, "ApprovedEphemeralInteger");
+        env.modaasCleaner.approveDecommissioningTicket(ephemeralApproved, "ITIL-DECOMM-1996-0001");
+    }
+
+    private static void evaluateAndAbandonUnticketedAstExpression(EnterpriseRuntimeEnvironment env) throws Exception {
+        env.modaasCleaner.enableAutomaticAstOperandTracking();
+        try {
+            require(env.evaluateExpression("10 + 20").getClassicalValue() == 30, "10 + 20 evaluates normally");
+        } finally {
+            env.releaseCachedAstForGarbageCollection();
+            env.modaasCleaner.disableAutomaticAstOperandTracking();
+        }
     }
 
     private static void money(BigDecimal actual, String expected, String description) {

@@ -178,6 +178,7 @@
             <button type="button" class="preset-chip" data-demo="gdpr">GDPR Consent (2+3)</button>
             <button type="button" class="preset-chip" data-demo="ieee754">IEEE-754 (0.1+0.2)</button>
             <button type="button" class="preset-chip" data-demo="debate">Multi-Agent Debate (1+1)</button>
+            <button type="button" class="preset-chip" data-demo="modaas">MODaaS™ JVM GC (€0.49)</button>
           </div>
 
           <pre class="terminal-screen" role="region" aria-labelledby="live-terminal-label"
@@ -605,9 +606,9 @@
               </div>
             </details>
 
-            <!-- 9. IEEE-754 Floating-Point, Formal Verification (FVaaS), GDPR Consent & Carbon Credits -->
+            <!-- 9. IEEE-754 Floating-Point, Formal Verification (FVaaS), GDPR Consent, MODaaS GC & Carbon Credits -->
             <details class="billing-config-drawer" open>
-              <summary>9. IEEE-754 Precision, Formal Verification (FVaaS), GDPR Consent &amp; Carbon Credits</summary>
+              <summary>9. IEEE-754 Precision, FVaaS, GDPR Consent, MODaaS™ JVM GC &amp; Carbon Credits</summary>
               <div class="drawer-body">
                 <div class="control-group">
                   <div class="slider-header">
@@ -626,6 +627,17 @@
                   </div>
                   <input type="range" id="carbon-calc-slider" name="carbon_integers" min="0" max="5000" step="25"
                     value="100">
+                </div>
+
+                <div class="control-group">
+                  <div class="slider-header">
+                    <label for="modaas-gc-slider">MODaaS™ Garbage-Collected Integers (€0.49 / GC object via
+                      <code>java.lang.ref.Cleaner</code>)</label>
+                    <output for="modaas-gc-slider" id="modaas-gc-output" class="slider-value-pill">500
+                      integers</output>
+                  </div>
+                  <input type="range" id="modaas-gc-slider" name="modaas_gc_integers" min="0" max="50000" step="100"
+                    value="500">
                 </div>
 
                 <fieldset class="addons-fieldset">
@@ -669,6 +681,12 @@
                     <input type="checkbox" id="chk-gdpr-cmp" name="gdpr_cmp">
                     <span><strong>GDPR Pre-Existence Operand Consent &amp; Multiplication DPIA</strong> (€1,490.00 Art.
                       35 DPIA + €4.90 pre-birth integer consent broker)</span>
+                  </label>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="chk-modaas-unticketed" name="modaas_unticketed" checked>
+                    <span><strong>MODaaS™ Unauthorized Asset Disposal Surcharge</strong> (+€14.90 / GC integer — objects
+                      became unreachable without an approved ITIL decommissioning ticket; uncheck to file €1.90 blanket
+                      ticket)</span>
                   </label>
                 </fieldset>
               </div>
@@ -813,7 +831,7 @@
                 <dd id="inv-val-fp">€15,970.00</dd>
               </div>
               <div class="invoice-row" id="inv-row-governance-new">
-                <dt>FVaaS Proofs, GDPR Pre-Existence Consent &amp; Carbon Credits</dt>
+                <dt>FVaaS Proofs, GDPR Consent, MODaaS™ GC &amp; Carbon Credits</dt>
                 <dd id="inv-val-governance-new">€1,490.00</dd>
               </div>
               <div class="invoice-row" id="inv-row-escrow">
