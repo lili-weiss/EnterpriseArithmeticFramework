@@ -15,7 +15,7 @@
 * 🌐 **Official Marketing Site ([`enterprisecorp.org`](https://enterprisecorp.org/)):** Multi-page 2026 corporate-web & dark-pattern satire in [`website/`](website/) - featuring the B2B-SaaS landing page, expanded FinOps billing studio & zero-dependency **Satirical EnterpriseCorp PDF Invoice Generator** ([`website/index.html`](website/index.html), [`website/invoice-pdf.js`](website/invoice-pdf.js)), **Satirical System Status Dashboard** with 100% billing uptime vs. 0% Cancellation API uptime ([`website/status.html`](website/status.html)), **Trust Center & Corporate Revenue Canary** with interactive GDPR Operand Consent, Formal Verification (`ensures result == result`), Carbon Credits & IEEE-754 sandboxes ([`website/trust.html`](website/trust.html)), live financial & cosmic-ray press wire ([`website/newsroom.html`](website/newsroom.html)), and "accidentally leaked" sales playbook ([`website/internal-sales-deck-CONFIDENTIAL.html`](website/internal-sales-deck-CONFIDENTIAL.html)).
 * 📄 **Executive Briefing & Viral Lore:** Read our [Official GA Press Release](PRESS_RELEASE.md), [MEDDPICC Enterprise Sales Battlecard](ENTERPRISE_SALES_PITCH.md), [Dr. Heinrich's Viral LinkedIn Post](LINKEDIN_THOUGHT_LEADERSHIP.md), and [SEV-0 Unbilled-Addition Post-Mortem](POSTMORTEM-2026-11-29-UNBILLED-CARRY-BIT.md).
 * 💰 **FinOps & Offboarding Transparency:** Inspect the complete [Pricing & Overage Schedule (EN)](PRICING_OVERVIEW.md) / [Preisübersicht (DE)](PREISUEBERSICHT.md), [Customer Gaslighting Support SLA](SUPPORT.md), and [47-Step Lunar-Eclipse Cancellation Policy](CANCELLATION_POLICY.md).
-* 🏛️ **Architecture & Epoch History:** Study our [Reference Architecture](ARCHITECTURE.md), [ADR-0001: Why We Rejected `return a + b;`](ADR-0001-why-we-rejected-a-plus-b.md), [ADR-0002: Quantum Hilbert Space & IDE Hover Billing](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md), and [1970–2026 Predatory Changelog](CHANGELOG.md).
+* 🏛️ **Architecture & Epoch History:** Study our [Reference Architecture & EnterpriseCorp Acronym Glossary](ARCHITECTURE.md), [ADR-0001: Why We Rejected `return a + b;`](ADR-0001-why-we-rejected-a-plus-b.md), [ADR-0002: Quantum Hilbert Space & IDE Hover Billing](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md), [ADR-0003: Why We Adopted Open Source Without Adopting Freedom](ADR-0003-why-we-adopted-open-source-without-adopting-freedom.md), and [1970–2026 Predatory Changelog](CHANGELOG.md).
 * ⚖️ **Governance, Conduct & Security:** Review our CI-enforced [Contribution Guidelines](CONTRIBUTING.md), [Community Thought-Alignment Code of Conduct](CODE_OF_CONDUCT.md), [Reverse Bug-Bounty Security Policy](SECURITY.md), [Self-Blame Issue Forms](.github/ISSUE_TEMPLATE/), and [Epistemic & Cognitive Lock-In License](LICENSE).
 
 ---
@@ -182,11 +182,11 @@ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkAppl
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
   --solar-storm --invoice-pdf satirical-invoice.pdf "((12 + 8) * 3 - 6) / 9 + 420"
 
-# 6. Run FY27 Modules: Status & Revenue Canary, GDPR Operand Consent, Formal Verification (FVaaS), Carbon Credits & IEEE-754
+# 6. Run FY27 Modules: Status & Revenue Canary, 5-Agent Debate on '1+1', GDPR Consent, FVaaS, Carbon Credits & IEEE-754
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication \
-  --status-canary --gdpr-consent --fvaas --fp-decimals 2 --carbon-credits 100 --invoice-pdf fy27-invoice.pdf
+  --status-canary --multi-agent-debate --gdpr-consent --fvaas --fp-decimals 2 --carbon-credits 100 --invoice-pdf fy27-invoice.pdf
 
-# 7. Interactive Enterprise REPL (:status, :canary, :fvaas, :gdpr-demo, :fp-demo, :carbon, :invoice, :invoice-pdf)
+# 7. Interactive Enterprise REPL (:status, :canary, :debate, :fvaas, :gdpr-demo, :fp-demo, :carbon, :invoice, :invoice-pdf)
 java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --interactive
 ```
 

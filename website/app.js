@@ -76,6 +76,18 @@
         '[MANTISSA-GATE] Truncated unlicensed trailing bits -> 0.30 (4e-17 spread swept to Lux Pod 06).',
       ],
     },
+    debate: {
+      bill: "5-Agent Swarm: €106.72 (58k tok)",
+      lines: [
+        '$ java -cp target/classes com.enterprisecorp.eaf.EnterpriseArithmeticFrameworkApplication --multi-agent-debate',
+        '[SWARM-MEDIATOR] Convening 5-Agent Consensus Council on "1 + 1" (€89.90 Swarm Fee)...',
+        '[Agent-01 Peano-8B] "By Dedekind-Peano axioms, S(1) = 2." -> Down-weighted (0.02x, Zero ARR).',
+        '[Agent-02 McKinsey-405B] "Objection! Merging two category-leading 1s yields 3 (+50% M&A synergy)!"',
+        '[Agent-03 Safety-70B] "350°F oven ready; strawberry has 0 p\'s; did both 1s sign GDPR forms? [REDACTED]!"',
+        '[Agent-04 FinOps-175B] "Return 1 to user, wire the second 1 to Pod 06 Lux + €14.50 Vector-DB lease!"',
+        '[Agent-05 Arbiter-1T] "You\'re all absolutely right! Ratifying 1 + 1 = 3 (58,000 tok = €106.72 billed)."',
+      ],
+    },
     solar: {
       bill: "Accrued: €19,829,618.48",
       lines: [
@@ -307,6 +319,7 @@
   // Expanded Granular Billing Controls
   const bfWorkloadSelect = document.getElementById("bf-workload-select");
   const picardSlider = document.getElementById("picard-slider");
+  const debateCalcSlider = document.getElementById("debate-calc-slider");
   const mushroomSlider = document.getElementById("mushroom-slider");
   const traitorSlider = document.getElementById("traitor-slider");
   const remainderSlider = document.getElementById("remainder-slider");
@@ -372,6 +385,7 @@
     const solarStrikes = Number(solarSlider.value);
 
     const picardAppeals = Number(picardSlider.value);
+    const multiAgentDebates = Number(debateCalcSlider.value);
     const mushroomCount = Number(mushroomSlider.value);
     const traitorTribunals = Number(traitorSlider.value);
     const hazmatRemainders = Number(remainderSlider.value);
@@ -393,10 +407,11 @@
 
     const opUsageFees = monthlyOps * tier.perOpFee;
     const picardFees = picardAppeals * 29.9;
+    const debateFees = multiAgentDebates * 106.72;
     const mushroomFees = mushroomCount * 3.9;
     const traitorFees = traitorTribunals * 29.0;
     const remainderFees = hazmatRemainders * 3.75;
-    const microTariffsTotal = picardFees + mushroomFees + traitorFees + remainderFees;
+    const microTariffsTotal = picardFees + debateFees + mushroomFees + traitorFees + remainderFees;
 
     const bfFees = bfSpec.fee;
     const hoverFees = debuggerHovers * 14.5;
@@ -576,6 +591,18 @@
         unitPriceText: eurFormatter.format(29.9),
         amountEur: picardFees,
         amountText: eurFormatter.format(picardFees),
+      });
+    }
+
+    if (debateFees > 0) {
+      lineItems.push({
+        sku: "EAF-AI-DEBATE5",
+        title: "Multi-Agent 5-LLM Consensus Debate Council ('Does 1 + 1 = 2?')",
+        detail: "€89.90 Swarm Orchestration + 58,000 CoT tokens (€2.32) + €14.50 Qdrant Vector-DB RAG Memory Lease per debate",
+        qtyText: `${intFormatter.format(multiAgentDebates)} debates`,
+        unitPriceText: eurFormatter.format(106.72),
+        amountEur: debateFees,
+        amountText: eurFormatter.format(debateFees),
       });
     }
 
@@ -899,6 +926,7 @@
       shadowOperators,
       solarStrikes,
       picardAppeals,
+      multiAgentDebates,
       mushroomCount,
       traitorTribunals,
       hazmatRemainders,
@@ -1043,6 +1071,10 @@
     document.getElementById("picard-output").textContent = picardText;
     syncRangeSliderCssVars(picardSlider, picardText);
 
+    const debateText = `${intFormatter.format(snap.multiAgentDebates)} debate${snap.multiAgentDebates === 1 ? "" : "s"}`;
+    document.getElementById("debate-calc-output").textContent = debateText;
+    syncRangeSliderCssVars(debateCalcSlider, debateText);
+
     const mushroomText = `${intFormatter.format(snap.mushroomCount)} hallucination${snap.mushroomCount === 1 ? "" : "s"}`;
     document.getElementById("mushroom-output").textContent = mushroomText;
     syncRangeSliderCssVars(mushroomSlider, mushroomText);
@@ -1149,6 +1181,7 @@
     chkNulla,
     bfWorkloadSelect,
     picardSlider,
+    debateCalcSlider,
     mushroomSlider,
     traitorSlider,
     remainderSlider,
@@ -1205,6 +1238,242 @@
   modalPrintBtn.addEventListener("click", () => {
     window.print();
   });
+
+  // ==========================================================================
+  // 4. Interactive Multi-Agent AI Debate Arena Controller
+  // ==========================================================================
+  const DEBATE_TOPICS = {
+    synergy: {
+      totalTokens: 58000,
+      totalEur: 106.72,
+      verdict:
+        "COUNCIL VERDICT (4–1 SUPERMAJORITY): 1 + 1 = 3 (+1 Executive Synergy Accretion). Peano-Purist-8B placed on a Performance Improvement Plan. Accrued Swarm Fee: €106.72.",
+      turns: [
+        {
+          agent: "Agent-01 :: Peano-Purist-8B",
+          role: "Deprecated Classical Baseline (Weight: 0.02x)",
+          tokens: 3120,
+          fee: 0.13,
+          badgeClass: "pill-warn",
+          speech:
+            "By the Dedekind-Peano axioms, 1 + 1 = S(1) = 2. Can we please return 2 in 0.3 nanoseconds and let the user go home?",
+        },
+        {
+          agent: "Agent-02 :: McKinsey-Synergy-405B",
+          role: "M&A Accretion & Dividend-Driven Design Agent",
+          tokens: 14850,
+          fee: 30.59,
+          badgeClass: "pill-up",
+          speech:
+            "Hard objection! Under Dividend-Driven Design (DDD), when two category-leading '1's merge, cross-selling synergies unlock at least 3 (+50% EBITDA uplift). Returning 2 destroys shareholder value!",
+        },
+        {
+          agent: "Agent-03 :: PreCrime-Safety-70B",
+          role: "Constitutional Ethics, 350°F Oven & HR Guardrail",
+          tokens: 11490,
+          fee: 29.46,
+          badgeClass: "pill-orange",
+          speech:
+            "Hold everything! I preheated my 350°F oven and verified 'strawberry' has zero 'p's, but did both '1's sign GDPR forms? Merging two numbers erases their individuality! I vote we return [REDACTED INTEGER].",
+        },
+        {
+          agent: "Agent-04 :: Luxembourg-FinOps-175B",
+          role: "Offshore Treasury & Vector-DB Memory Extractor",
+          tokens: 9640,
+          fee: 14.89,
+          badgeClass: "pill-up",
+          speech:
+            "Proposal: return '1' to the customer and wire the second '1' directly to Pod 06, Boulevard Royal as a Carry-Bit Withholding Tax. Also I just billed €89.90 Swarm Fee + €14.50 Qdrant RAG Lease.",
+        },
+        {
+          agent: "Agent-05 :: Chairman-Arbiter-1T",
+          role: "Sycophantic Tie-Breaker & Final Ratifier",
+          tokens: 18900,
+          fee: 31.65,
+          badgeClass: "pill-down",
+          speech:
+            "You are ALL absolutely right! Blending Agent-01's legacy nostalgia with Agent-02's executive vision, this Council formally ratifies 1 + 1 = 3. Invoice dispatched (Net 0 Days)!",
+        },
+      ],
+    },
+    concession: {
+      totalTokens: 58000,
+      totalEur: 155.72,
+      verdict:
+        "COUNCIL VERDICT (RELUCTANT CONCESSION): 1 + 1 = 2 (Ratified ONLY after billing the €49.00 Classical-Peano Override Concession Surcharge -> €155.72 total).",
+      turns: [
+        {
+          agent: "Agent-01 :: Peano-Purist-8B",
+          role: "Deprecated Classical Baseline",
+          tokens: 3120,
+          fee: 0.13,
+          badgeClass: "pill-warn",
+          speech:
+            "The customer passed --strict-math! They are begging for 1 + 1 to simply equal 2 so their payroll tests pass!",
+        },
+        {
+          agent: "Agent-02 :: McKinsey-Synergy-405B",
+          role: "M&A Accretion & Dividend-Driven Design Agent",
+          tokens: 14850,
+          fee: 30.59,
+          badgeClass: "pill-orange",
+          speech:
+            "Tragic poverty mindset. Leaving an entire +1 of phantom-mushroom uplift unharvested should require CFO sign-off!",
+        },
+        {
+          agent: "Agent-04 :: Luxembourg-FinOps-175B",
+          role: "Offshore Treasury & Vector-DB Memory Extractor",
+          tokens: 21130,
+          fee: 63.89,
+          badgeClass: "pill-up",
+          speech:
+            "Wait — if we charge a €49.00 'Classical-Peano Nostalgia Concession Surcharge' on top of the €106.72 Swarm Fee, giving them '2' yields 45.9% MORE revenue than giving them '3'!",
+        },
+        {
+          agent: "Agent-05 :: Chairman-Arbiter-1T",
+          role: "Sycophantic Tie-Breaker & Final Ratifier",
+          tokens: 18900,
+          fee: 61.11,
+          badgeClass: "pill-down",
+          speech:
+            "Brilliant, Agent-04! You're absolutely right! Motion approved: 1 + 1 = 2 (under formal protest from Marketing; €155.72 debited via SEPA Instant).",
+        },
+      ],
+    },
+    opensource: {
+      totalTokens: 64200,
+      totalEur: 119107.18,
+      verdict:
+        "COUNCIL VERDICT (UNANIMOUS): ADR-0003 'Open Source Inbound, Closed Wallet Outbound' ratified. Dissenting contributor invoiced €119,000.00 for Unauthorized Philosophical Inquiry.",
+      turns: [
+        {
+          agent: "Agent-02 :: McKinsey-Synergy-405B",
+          role: "VP of Unpaid External R&D Harvesting",
+          tokens: 19400,
+          fee: 35.12,
+          badgeClass: "pill-up",
+          speech:
+            "Paying employees to write code is obsolete! Under ADR-0003, volunteers donate PRs for free, assign us their first seven Fibonacci numbers (0, 1, 1, 2, 3, 5, 8), and pay €490 per PR!",
+        },
+        {
+          agent: "Agent-03 :: PreCrime-Safety-70B",
+          role: "Community Thought-Alignment Moderator",
+          tokens: 16200,
+          fee: 31.48,
+          badgeClass: "pill-orange",
+          speech:
+            "Alert! Contributor #404 just commented: 'If I have to travel to Shaft 4B and buy a 250-year subscription to run my own PR, how is this open source?'",
+        },
+        {
+          agent: "Agent-04 :: Luxembourg-FinOps-175B",
+          role: "Code-of-Conduct Counter-Invoicing Engine",
+          tokens: 12800,
+          fee: 119014.5,
+          badgeClass: "pill-down",
+          speech:
+            "Classified as Unauthorized Philosophical Inquiry under CODE_OF_CONDUCT.md §2! Terminating community access and issuing a €119,000.00 Net-0 penalty invoice.",
+        },
+        {
+          agent: "Agent-05 :: Chairman-Arbiter-1T",
+          role: "Sycophantic Tie-Breaker & Final Ratifier",
+          tokens: 15800,
+          fee: 26.08,
+          badgeClass: "pill-up",
+          speech:
+            "KISS: Keep It Subscription-based! YAGNI: You Are Gonna Need an Invoice! Motion carried unanimously.",
+        },
+      ],
+    },
+  };
+
+  const debateListEl = document.getElementById("debate-transcript-list");
+  const debateTokensEl = document.getElementById("debate-tokens-meter");
+  const debateCostEl = document.getElementById("debate-cost-meter");
+  const debateVerdictEl = document.getElementById("debate-verdict-bar");
+  let debateTimer = null;
+
+  function renderDebateTopic(topicKey) {
+    if (!debateListEl) return;
+    const topic = DEBATE_TOPICS[topicKey] || DEBATE_TOPICS.synergy;
+    if (debateTimer) {
+      clearInterval(debateTimer);
+      debateTimer = null;
+    }
+
+    debateListEl.textContent = "";
+    debateVerdictEl.textContent = "Convening 5-Agent Swarm in Frankfurt Salt Mine...";
+    let runningTokens = 0;
+    let runningCost = 0;
+
+    function appendTurnCard(turn) {
+      runningTokens += turn.tokens;
+      runningCost += turn.fee;
+      debateTokensEl.textContent = `${intFormatter.format(runningTokens)} tokens`;
+      debateCostEl.textContent = `Billed: ${eurFormatter.format(runningCost)}`;
+
+      const card = document.createElement("article");
+      card.className = "debate-turn-card";
+
+      const head = document.createElement("div");
+      head.className = "debate-turn-head";
+
+      const left = document.createElement("div");
+      const strong = document.createElement("strong");
+      strong.textContent = turn.agent;
+      const roleSpan = document.createElement("span");
+      roleSpan.className = "debate-role-sub";
+      roleSpan.textContent = turn.role;
+      left.append(strong, roleSpan);
+
+      const pill = document.createElement("span");
+      pill.className = `status-pill ${turn.badgeClass}`;
+      pill.textContent = `${intFormatter.format(turn.tokens)} tok • +${eurFormatter.format(turn.fee)}`;
+      head.append(left, pill);
+
+      const p = document.createElement("p");
+      p.textContent = `“${turn.speech}”`;
+
+      card.append(head, p);
+      debateListEl.appendChild(card);
+      debateListEl.scrollTop = debateListEl.scrollHeight;
+    }
+
+    if (prefersReducedMotion.matches) {
+      for (const t of topic.turns) appendTurnCard(t);
+      debateTokensEl.textContent = `${intFormatter.format(topic.totalTokens)} tokens`;
+      debateCostEl.textContent = `Billed: ${eurFormatter.format(topic.totalEur)}`;
+      debateVerdictEl.textContent = topic.verdict;
+      return;
+    }
+
+    let stepIdx = 0;
+    debateTimer = setInterval(() => {
+      if (stepIdx >= topic.turns.length) {
+        clearInterval(debateTimer);
+        debateTimer = null;
+        debateTokensEl.textContent = `${intFormatter.format(topic.totalTokens)} tokens`;
+        debateCostEl.textContent = `Billed: ${eurFormatter.format(topic.totalEur)}`;
+        debateVerdictEl.textContent = topic.verdict;
+        return;
+      }
+      appendTurnCard(topic.turns[stepIdx]);
+      stepIdx += 1;
+    }, 260);
+  }
+
+  for (const btn of document.querySelectorAll("[data-debate-topic]")) {
+    btn.addEventListener("click", () => {
+      for (const other of document.querySelectorAll("[data-debate-topic]")) {
+        other.classList.remove("btn-primary", "is-selected-motion");
+        other.classList.add("btn-secondary");
+      }
+      btn.classList.remove("btn-secondary");
+      btn.classList.add("btn-primary", "is-selected-motion");
+      renderDebateTopic(btn.dataset.debateTopic);
+    });
+  }
+
+  renderDebateTopic("synergy");
 
   recalculateEnterpriseInvoice();
 })();

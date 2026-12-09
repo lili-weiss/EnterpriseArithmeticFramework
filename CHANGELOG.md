@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- **Multi-Agent AI Consensus Debate Council (`EnterpriseMultiAgentConsensusOrchestratorMediator`, `--multi-agent-debate`, `:debate`):** Convened a 5-agent adversarial LLM committee (`Peano-Purist-8B`, `McKinsey-Synergy-405B`, `PreCrime-Safety-70B`, `Luxembourg-FinOps-175B`, and `Chairman-Arbiter-1T`) that burns 58,000 Chain-of-Thought tokens (€106.72 per deliberation) debating whether `1 + 1` actually equals `2` or a synergistic `3`.
+- **ADR-0003 & EnterpriseCorp Engineering Acronyms (`ADR-0003-why-we-adopted-open-source-without-adopting-freedom.md`, `ARCHITECTURE.md`):** Formalized *"Open Source Inbound, Closed Wallet Outbound"* governance (requiring assignment of contributors' first seven Fibonacci numbers) and redefined `KISS` (*Keep It Subscription-based*), `YAGNI` (*You Are Gonna Need an Invoice*), `DRY` (*Duplicate Recurring Yield*), `SOLID`, `DDD`, `TDD`, `CI`, and `MVP` (*Maximum Vendor Profit*).
 - **Satirical System Status Dashboard (`website/status.html`, `--status-canary`):** Displays `🟢 ALL BILLING SYSTEMS OPERATIONAL` (100.00000% Invoice & Direct Debit SLA), 61.38% `NODE-04-LAGRANGE-L2-ORBITAL` solar-storm availability, 74.12% `NODE-06-LUXEMBOURG-TAX-POD` offshore `+1337` embezzlement investigation status, and **0.00000% Self-Service Cancellation API uptime**, with interactive fault-injection and `POST /api/v1/cancel` HTTP 402 probes.
 - **Trust Center & Corporate Revenue Canary (`website/trust.html`):** Signed `CRYSTALS-Kyber-1024` quarterly attestation confirming zero voluntary refunds, zero court-ordered price reductions, uninterrupted invoicing, exclusive corporate control of deliberate backdoors, and zero shareholder losses from customer security incidents.
 - **GDPR Operand Consent Management Platform (`PreExistenceConsentResolutionAbstractFactory`, `--gdpr-consent`):** Requires informed consent from both input operands and the *not-yet-existing result integer* prior to execution, plus Art. 17 Right to Erasure of individual numbers, Art. 20 cross-radix XML portability, and Art. 35 Multiplication DPIAs.
@@ -80,6 +82,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.6.1-CLOUD-NATIVE-IDENTITY-CRISIS] - 2014-06-07
+
+### Added
+- Migrated the addition operator to a Kubernetes-native microservice architecture.
+- Introduced a `CustomResourceDefinition` for integer provisioning (`apiVersion: math.enterprisecorp.org/v1alpha1`, `kind: LicensedInteger`).
+- Added horizontal pod autoscaling based on quarterly revenue targets rather than CPU utilization.
+
+### Known Issues
+- Under certain conditions, Kubernetes scales arithmetic workloads to zero.
+- Finance has confirmed that invoices remain fully available during these incidents.
+
+---
+
+## [0.6.0-CONTAINERIZED-REVENUE] - 2013-03-20
+
+### Added
+- Containerized individual integer operands to eliminate dangerous cross-number dependencies.
+- Introduced a dedicated Kubernetes namespace for every decimal digit.
+- Established the **Enterprise Container Density Surcharge** (**€299.00** per container per arithmetic operation).
+
+### Fixed
+- Fixed an issue where customers could calculate `1 + 1` inside a single process.
+
+---
+
 ## [0.5.0-ABSTRACT-BEAN-GOLDEN-AGE] - 2006-08-22
 
 ### Added
@@ -88,6 +115,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Deprecated
 - Deprecated single-letter loop variables (`i`, `j`, `k`) as unprofessional peasant nomenclature; offenders reassigned to maintain XML-SOAP WSDLs in Shaft 9C of the Frankfurt Salt Mine.
+
+---
+
+## [0.4.1-UNAUTHORIZED-SOURCE-DISTRIBUTION] - 2005-04-07
+
+### Security
+- Classified the release of **Git** as a critical threat to centralized intellectual property monetization.
+- Introduced the **Distributed Repository Compensation Framework**, charging **€499.00** per `git clone`, **€29.90** per branch, and **€14.90** per line of `git diff`.
+
+### Known Issues
+- Customers continue to create local branches without obtaining written approval from the Board of Directors.
+- `git blame` remains temporarily exempt from licensing because it supports our Customer Accountability Strategy.
 
 ---
 
@@ -101,11 +140,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [0.3.1-GARBAGE-COLLECTION-ROYALTIES] - 1996-01-23
+
+### Added
+- Introduced **Managed Object Disposal as a Service (MODaaS™)** at **€0.49** per garbage-collected integer.
+- Objects becoming unreachable without an approved decommissioning ticket are subject to an unauthorized asset disposal surcharge.
+
+### Legal
+- Submitted a formal complaint to Sun Microsystems regarding the JVM's unauthorized destruction of potentially billable objects.
+- Requested that `System.gc()` be restricted to customers holding a Titanium Environmental Disposal License.
+
+---
+
 ## [0.3.0-JAVA-OAK-MIGRATION] - 1995-05-23
 
 ### Changed
 - Ported EnterpriseCorp's 400,000-card COBOL arithmetic deck to **Java 1.0**.
 - Petitioned Sun Microsystems (unsuccessfully) to remove primitive `int` and `+` from the Java Language Specification on grounds of "reckless anti-consulting simplicity."
+
+---
+
+## [0.2.1-OPEN-SOURCE-CONTAINMENT] - 1991-08-25
+
+### Security
+- Classified Linus Torvalds' announcement of a free operating system as a Critical Revenue Exposure (`CRE-1991-0001`).
+- Established the **Enterprise Open Source Containment Committee** to investigate why customers were obtaining functional software without first consulting an Account Executive.
+- Introduced the **GPL Interpretation Consulting Package** (**€49,990.00** per paragraph, excluding moral distress).
 
 ---
 

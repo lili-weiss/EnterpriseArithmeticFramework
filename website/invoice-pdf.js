@@ -190,36 +190,37 @@
     const BODY_BOTTOM_Y = 104; // Everything below y=96 is strictly reserved for the Satire Disclaimer Footer
 
     const pages = [];
-    let ops = [];
+    let bgOps = [];
+    let fgOps = [];
 
-    function pushOp(cmd) {
-      ops.push(cmd);
+    function pushBg(cmd) {
+      bgOps.push(cmd);
     }
 
-    function rectFill(x, y, w, h, r, g, b) {
-      pushOp(`${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} rg ${fmtNum(x)} ${fmtNum(y)} ${fmtNum(w)} ${fmtNum(h)} re f`);
+    function pushFg(cmd) {
+      fgOps.push(cmd);
     }
 
-    function rectStroke(x, y, w, h, lineW, r, g, b) {
-      pushOp(
-        `${fmtNum(lineW)} w ${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} RG ${fmtNum(x)} ${fmtNum(y)} ${fmtNum(w)} ${fmtNum(h)} re S`
-      );
+    function rectFill(x, y, w, h, r, g, b, toBackground = false) {
+      const cmd = `${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} rg ${fmtNum(x)} ${fmtNum(y)} ${fmtNum(w)} ${fmtNum(h)} re f`;
+      if (toBackground) pushBg(cmd);
+      else pushFg(cmd);
     }
 
-    function rectFillStroke(x, y, w, h, lineW, fr, fg, fb, sr, sg, sb) {
-      pushOp(
-        `${fmtNum(lineW)} w ${fmtNum(fr)} ${fmtNum(fg)} ${fmtNum(fb)} rg ${fmtNum(sr)} ${fmtNum(sg)} ${fmtNum(sb)} RG ${fmtNum(x)} ${fmtNum(y)} ${fmtNum(w)} ${fmtNum(h)} re B`
-      );
+    function rectFillStroke(x, y, w, h, lineW, fr, fg, fb, sr, sg, sb, toBackground = false) {
+      const cmd = `${fmtNum(lineW)} w ${fmtNum(fr)} ${fmtNum(fg)} ${fmtNum(fb)} rg ${fmtNum(sr)} ${fmtNum(sg)} ${fmtNum(sb)} RG ${fmtNum(x)} ${fmtNum(y)} ${fmtNum(w)} ${fmtNum(h)} re B`;
+      if (toBackground) pushBg(cmd);
+      else pushFg(cmd);
     }
 
-    function hLine(x1, x2, y, lineW, r, g, b) {
-      pushOp(
-        `${fmtNum(lineW)} w ${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} RG ${fmtNum(x1)} ${fmtNum(y)} m ${fmtNum(x2)} ${fmtNum(y)} l S`
-      );
+    function hLine(x1, x2, y, lineW, r, g, b, toBackground = false) {
+      const cmd = `${fmtNum(lineW)} w ${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} RG ${fmtNum(x1)} ${fmtNum(y)} m ${fmtNum(x2)} ${fmtNum(y)} l S`;
+      if (toBackground) pushBg(cmd);
+      else pushFg(cmd);
     }
 
     function drawText(text, x, y, fontKey, size, r = 0.06, g = 0.09, b = 0.16) {
-      pushOp(
+      pushFg(
         `BT /${fontKey} ${fmtNum(size)} Tf ${fmtNum(r)} ${fmtNum(g)} ${fmtNum(b)} rg 1 0 0 1 ${fmtNum(x)} ${fmtNum(y)} Tm (${pdfEscapeWinAnsi(text)}) Tj ET`
       );
     }
@@ -229,14 +230,17 @@
       drawText(text, rightEdgeX - width, y, fontKey, size, r, g, b);
     }
 
-    function drawWatermark() {
-      // Subtle centered diagonal background watermark so nobody could mistake a screenshot for a real invoice
-      pushOp("q");
-      pushOp("0.93 0.91 0.92 rg");
-      // cos(33)=0.8387, sin(33)=0.5446
-      pushOp("BT /F2 28.5 Tf 0.8387 0.5446 -0.5446 0.8387 82 280 Tm (100% SATIRE  /  NO ACTUAL INVOICE) Tj ET");
-      pushOp("BT /F2 18.5 Tf 0.8387 0.5446 -0.5446 0.8387 114 242 Tm (FICTIONAL PARODY PROJECT  -  EUR 0.00 OWED) Tj ET");
-      pushOp("Q");
+    function buildWatermarkOps() {
+      // Rendered ABOVE background fills/zebra rows (with Multiply blend) and BELOW foreground text,
+      // so gray zebra rows never occlude the watermark while invoice text stays 100% crisp!
+      return [
+        "q",
+        "/GSwm gs",
+        "0.87 0.82 0.84 rg",
+        "BT /F2 28.5 Tf 0.8387 0.5446 -0.5446 0.8387 82 280 Tm (100% SATIRE  /  NO ACTUAL INVOICE) Tj ET",
+        "BT /F2 18.5 Tf 0.8387 0.5446 -0.5446 0.8387 114 242 Tm (FICTIONAL PARODY PROJECT  -  EUR 0.00 OWED) Tj ET",
+        "Q",
+      ];
     }
 
     function drawBrandEmblem(x, y, size) {
@@ -252,9 +256,9 @@
     }
 
     function startNewPage(isFirstPage) {
-      ops = [];
-      pages.push(ops);
-      drawWatermark();
+      bgOps = [];
+      fgOps = [];
+      pages.push({ bgOps, fgOps });
 
       if (isFirstPage) {
         // Top accent stripe
@@ -348,8 +352,8 @@
     const rightBoxW = CONTENT_W - leftBoxW - 10;
     const rightBoxX = MARGIN_X + leftBoxW + 10;
 
-    // Left Box: Bill-To Debtor
-    rectFillStroke(MARGIN_X, metaBoxY, leftBoxW, metaBoxH, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
+    // Left Box: Bill-To Debtor (background fill placed in bgOps so watermark isn't occluded)
+    rectFillStroke(MARGIN_X, metaBoxY, leftBoxW, metaBoxH, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89, true);
     drawText("BILL TO (CONTAMINATED CORTEX LICENSEE)", MARGIN_X + 8, metaBoxY + metaBoxH - 12, "F2", 7.1, 0.11, 0.31, 0.85);
 
     const orgLines = wrapTextToWidth(invoiceData.debtorOrg || "SubZero IceDebt AG", "F2", 8.6, leftBoxW - 16).slice(0, 2);
@@ -372,7 +376,7 @@
     }
 
     // Right Box: Contract & Quorum Metadata
-    rectFillStroke(rightBoxX, metaBoxY, rightBoxW, metaBoxH, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
+    rectFillStroke(rightBoxX, metaBoxY, rightBoxW, metaBoxH, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89, true);
     drawText("CONTRACT, QUORUM & TELEMETRY SUMMARY", rightBoxX + 8, metaBoxY + metaBoxH - 12, "F2", 7.1, 0.11, 0.31, 0.85);
 
     const metaPairs = [
@@ -412,9 +416,9 @@
 
       const rowBottomY = cursorY - rowH;
       if (rowIdx % 2 === 1) {
-        rectFill(MARGIN_X, rowBottomY, CONTENT_W, rowH, 0.965, 0.975, 0.99);
+        rectFill(MARGIN_X, rowBottomY, CONTENT_W, rowH, 0.965, 0.975, 0.99, true);
       }
-      hLine(MARGIN_X, RIGHT_X, rowBottomY, 0.45, 0.84, 0.88, 0.92);
+      hLine(MARGIN_X, RIGHT_X, rowBottomY, 0.45, 0.84, 0.88, 0.92, true);
 
       const firstBaselineY = cursorY - 10.2;
       const skuClipped = wrapTextToWidth(item.sku || "EAF-SKU", "F4", 6.7, 78)[0];
@@ -513,7 +517,7 @@
     // Left Column: Fictional Treasury, Cancellation Ritual & AI Apostille Box
     const notesBoxBottomY = Math.min(lockBoxY, blockTopY - 142);
     const notesBoxH = blockTopY - notesBoxBottomY;
-    rectFillStroke(MARGIN_X, notesBoxBottomY, notesW, notesBoxH, 0.6, 0.975, 0.98, 0.99, 0.80, 0.84, 0.90);
+    rectFillStroke(MARGIN_X, notesBoxBottomY, notesW, notesBoxH, 0.6, 0.975, 0.98, 0.99, 0.80, 0.84, 0.90, true);
 
     let noteY = blockTopY - 12;
     drawText("OFFSHORE SETTLEMENT & GOVERNANCE NOTES (PARODY)", MARGIN_X + 8, noteY, "F2", 7.2, 0.11, 0.31, 0.85);
@@ -549,8 +553,9 @@
     // Stamp Explicit Satire Footer + Full Company Details on EVERY Page
     // ========================================================================
     const totalPages = pages.length;
-    pages.forEach((pageOps, pageIdx) => {
-      ops = pageOps;
+    pages.forEach((pageLayer, pageIdx) => {
+      bgOps = pageLayer.bgOps;
+      fgOps = pageLayer.fgOps;
 
       // Statutory Tri-Jurisdictional Company Strip just above Satire Box (y = 77..94)
       hLine(MARGIN_X, RIGHT_X, 94, 0.6, 0.78, 0.83, 0.88);
@@ -644,27 +649,30 @@
     setObj(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
     setObj(5, "<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
     setObj(6, "<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>");
+    setObj(7, "<< /Type /ExtGState /BM /Multiply >>");
 
     const kidsRefs = [];
-    pages.forEach((pageOps, idx) => {
-      const pageObjId = 7 + idx * 2;
-      const streamObjId = 8 + idx * 2;
+    const watermarkCmds = buildWatermarkOps();
+    pages.forEach((pageLayer, idx) => {
+      const pageObjId = 8 + idx * 2;
+      const streamObjId = 9 + idx * 2;
       kidsRefs.push(`${pageObjId} 0 R`);
 
-      const streamData = pageOps.join("\n") + "\n";
+      const combinedOps = [...pageLayer.bgOps, ...watermarkCmds, ...pageLayer.fgOps];
+      const streamData = combinedOps.join("\n") + "\n";
       setObj(
         streamObjId,
         `<< /Length ${streamData.length} >>\nstream\n${streamData}endstream`
       );
       setObj(
         pageObjId,
-        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fmtNum(PAGE_W)} ${fmtNum(PAGE_H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents ${streamObjId} 0 R >>`
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fmtNum(PAGE_W)} ${fmtNum(PAGE_H)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> /ExtGState << /GSwm 7 0 R >> >> /Contents ${streamObjId} 0 R >>`
       );
     });
 
     setObj(2, `<< /Type /Pages /Kids [${kidsRefs.join(" ")}] /Count ${pages.length} >>`);
 
-    const infoObjId = 7 + pages.length * 2;
+    const infoObjId = 8 + pages.length * 2;
     const pdfTitle = pdfEscapeWinAnsi(
       `[SATIRE / NOT A REAL INVOICE] ${invoiceData.invoiceNumber || "EAF-INVOICE"} - EnterpriseCorp Parody`
     );

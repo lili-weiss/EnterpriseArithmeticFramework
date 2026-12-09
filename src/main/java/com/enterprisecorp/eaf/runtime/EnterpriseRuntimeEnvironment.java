@@ -1,6 +1,7 @@
 package com.enterprisecorp.eaf.runtime;
 
 import com.enterprisecorp.eaf.ai.AiSmartContractAuditorInterceptor;
+import com.enterprisecorp.eaf.ai.EnterpriseMultiAgentConsensusOrchestratorMediator;
 import com.enterprisecorp.eaf.ast.*;
 import com.enterprisecorp.eaf.audit.*;
 import com.enterprisecorp.eaf.brainfuck.BrainfuckExecutionResult;
@@ -43,6 +44,7 @@ public class EnterpriseRuntimeEnvironment {
     public final PreExistenceConsentResolutionAbstractFactory consentFactory;
     public final EnterpriseFormalVerificationProofStrategyFacade formalVerification;
     public final EnterpriseFloatingPointCarbonGovernanceCoordinator floatingPointAndCarbon;
+    public final EnterpriseMultiAgentConsensusOrchestratorMediator multiAgentDebateCouncil;
 
     private MathNode lastProxiedExpression;
 
@@ -76,6 +78,7 @@ public class EnterpriseRuntimeEnvironment {
         this.consentFactory = new PreExistenceConsentResolutionAbstractFactory(billing);
         this.formalVerification = new EnterpriseFormalVerificationProofStrategyFacade(billing);
         this.floatingPointAndCarbon = new EnterpriseFloatingPointCarbonGovernanceCoordinator(billing);
+        this.multiAgentDebateCouncil = new EnterpriseMultiAgentConsensusOrchestratorMediator(billing);
     }
 
     public int evaluateViaBuilderDemo() throws ExecutionException, InterruptedException {

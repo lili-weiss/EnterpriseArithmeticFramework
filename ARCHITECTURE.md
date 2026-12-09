@@ -11,7 +11,22 @@ Conventional software architecture mistakenly optimizes for **low latency, simpl
 
 Therefore, **Enterprise Arithmetic Framework (EAF)** adheres to **Revenue-Driven Indirection Architecture (RDIA)**: every integer operation must traverse enough Gang-of-Four design patterns, cryptographic handshakes, stochastic LLM guardrails, and deep-sea/deep-space consensus nodes to make a **€19,829,618.48 monthly invoice** feel spiritually inevitable to your Chief Financial Officer.
 
-> 📜 **Foundational Architecture Decision Record:** Before inspecting any class in `src/main/java`, all architects MUST read **[ADR-0001: Rejection of Native `return a + b;` Primitive Execution](ADR-0001-why-we-rejected-a-plus-b.md)**, which documents why straightforward addition posed an existential threat to our Mariana Trench infrastructure budget and 18% Monaco Yacht Alignment Fee.
+### 1.1 EnterpriseCorp Engineering Principles & Methodology Glossary
+
+All classical software-engineering maxims are officially deprecated in favor of **EnterpriseCorp Fiduciary Engineering Doctrine**:
+
+| Acronym / Methodology | Naive Classical Software Engineering | **EnterpriseCorp Sovereign Doctrine** |
+| --- | --- | --- |
+| **`KISS`** | Keep It Simple, Stupid | **Keep It Subscription-based, Stupid** |
+| **`YAGNI`** | You Aren't Gonna Need It | **You Are Gonna Need an Invoice** |
+| **`DRY`** | Don't Repeat Yourself | **Duplicate Recurring Yield** |
+| **`SOLID`** | Single-Responsibility, Open-Closed, Liskov... | **Shareholder-Oriented Licensing and Invoice Distribution** |
+| **`DDD`** | Domain-Driven Design | **Dividend-Driven Design** |
+| **`TDD`** | Test-Driven Development | **Tariff-Driven Development** |
+| **`CI`** | Continuous Integration | **Continuous Invoicing** |
+| **`MVP`** | Minimum Viable Product | **Maximum Vendor Profit** |
+
+> 📜 **Foundational Architecture Decision Records:** Before inspecting any class in `src/main/java`, all architects MUST read **[ADR-0001: Rejection of Native `return a + b;` Primitive Execution](ADR-0001-why-we-rejected-a-plus-b.md)**, **[ADR-0002: Quantum Hilbert Space & IDE Hover Billing](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md)**, and **[ADR-0003: Why We Adopted Open Source Without Adopting Freedom](ADR-0003-why-we-adopted-open-source-without-adopting-freedom.md)**.
 
 ---
 
@@ -74,6 +89,7 @@ To justify multiplying every customer's base vCPU count by **`7×`** (or **`14×
 | --- | --- | --- | --- |
 | **[ADR-0001](ADR-0001-why-we-rejected-a-plus-b.md)** | **Why We Rejected Native `return a + b;` Primitive Execution** | `ACCEPTED (IRREVOCABLE UNTIL 2276)` | `1970-01-01` *(Ratified `2026-11-30`)* |
 | **[ADR-0002](ADR-0002-migrating-1-plus-1-to-quantum-hilbert-space.md)** | **Migrating `1 / 0` and `1 + 1` into a `4,294,967,296`-State Quantum Hilbert Space** | `ACCEPTED (WAVEFUNCTION COHERENT)` | `2025-04-01` *(Ratified `2026-11-30`)* |
+| **[ADR-0003](ADR-0003-why-we-adopted-open-source-without-adopting-freedom.md)** | **Why We Adopted Open Source Without Adopting Freedom (*Open Source Inbound, Closed Wallet Outbound*)** | `ACCEPTED (SUBJECT TO RECURRING FEES)` | `2026-12-01` *(Retroactive to `1991`)* |
 
 ## 6. Senate Notation Gateway & Everett Revenue Replication
 

@@ -62,6 +62,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         boolean statusCanary = argList.remove("--status-canary");
         boolean fvaasShowcase = argList.remove("--fvaas");
         boolean gdprShowcase = argList.remove("--gdpr-consent");
+        boolean multiAgentDebate = argList.remove("--multi-agent-debate") || argList.remove("--ai-debate");
         if (nullaZero && !romanNotation) {
             throw new IllegalArgumentException("--nulla requires --roman. Please purchase the concept before purchasing its absence.");
         }
@@ -82,14 +83,14 @@ public class EnterpriseArithmeticFrameworkApplication {
         if (statusCanary) {
             System.out.println(EnterpriseFloatingPointCarbonGovernanceCoordinator.renderSatiricalStatusAndRevenueCanaryReport());
             if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive
-                    && !fvaasShowcase && !gdprShowcase && fpDecimalsArg == null && carbonCreditsArg == null) {
+                    && !fvaasShowcase && !gdprShowcase && !multiAgentDebate && fpDecimalsArg == null && carbonCreditsArg == null) {
                 return;
             }
         }
 
-        if (fvaasShowcase || gdprShowcase || fpDecimalsArg != null || carbonCreditsArg != null) {
+        if (fvaasShowcase || gdprShowcase || multiAgentDebate || fpDecimalsArg != null || carbonCreditsArg != null) {
             runFy27GovernanceModulesCli(
-                    requestedTier, fvaasShowcase, gdprShowcase, fpDecimalsArg, carbonCreditsArg, invoicePdfPath, invoiceDebtor);
+                    requestedTier, strictMath, fvaasShowcase, gdprShowcase, multiAgentDebate, fpDecimalsArg, carbonCreditsArg, invoicePdfPath, invoiceDebtor);
             if (argList.isEmpty() && contemplation == null && bfInlineCode == null && bfFilePath == null && !interactive) {
                 return;
             }
@@ -163,6 +164,7 @@ public class EnterpriseArithmeticFrameworkApplication {
                 "  --strict-math           Disable random LLM corruption/refusal while keeping dynamic scoring");
         System.out.println("  --solar-storm           Inject a 400 GeV cosmic-ray bit flip + offshore traitor on pBFT");
         System.out.println("  --status-canary         Print satirical System Status (0% Cancel API) & Revenue Canary");
+        System.out.println("  --multi-agent-debate    Convene 5-agent LLM committee debating whether '1 + 1' equals 2");
         System.out.println("  --fvaas                 Run Formal Verification as a Service ('ensures result == result')");
         System.out.println("  --gdpr-consent          Run GDPR Pre-Existence Operand Consent ('2 + 3 = 5') demo");
         System.out.println("  --fp-decimals <0..17>   License IEEE-754 decimal places (€4,990/place/mo) & test 0.1+0.2");
@@ -419,6 +421,7 @@ public class EnterpriseArithmeticFrameworkApplication {
         System.out.println("  :roman-on / :nulla-on  License Roman notation / zero (reset when :tier changes)");
         System.out.println("  :consider <idea>      Plutonium thought reservation; no arithmetic executed");
         System.out.println("  :status / :canary     Inspect satirical System Status (0% Cancel API) & Revenue Canary");
+        System.out.println("  :debate               Convene 5-agent LLM debate over whether '1 + 1' really equals 2");
         System.out.println("  :fvaas / :gdpr-demo   Run Formal Verification ('result==result') or GDPR Consent ('2+3')");
         System.out.println("  :fp-demo / :carbon <N> Test IEEE-754 precision subscription or mint Carbon-Neutral Integers");
         System.out.println("  :invoice-pdf <file>   Export satirical EnterpriseCorp PDF invoice with explicit parody footer");
@@ -485,6 +488,11 @@ public class EnterpriseArithmeticFrameworkApplication {
                         env.considerExpression(line.substring(10).trim());
                     } else if (line.equalsIgnoreCase(":status") || line.equalsIgnoreCase(":canary")) {
                         System.out.println(EnterpriseFloatingPointCarbonGovernanceCoordinator.renderSatiricalStatusAndRevenueCanaryReport());
+                    } else if (line.equalsIgnoreCase(":debate") || line.toLowerCase(Locale.ROOT).startsWith(":debate ")) {
+                        boolean strictConcession = env.aiAuditor.getBehaviorMode() == AiBehaviorMode.DETERMINISTIC_COMPLIANCE_ONLY;
+                        env.multiAgentDebateCouncil
+                                .debateAdditionConsensus(1, 1, strictConcession)
+                                .printDebateTranscript();
                     } else if (line.equalsIgnoreCase(":fvaas")) {
                         env.formalVerification.activateMathematicalTruthSubscription();
                         int verifiedOut = env.formalVerification.verifyTautologicalEnterpriseAddition(2, 2, 1420, false);
@@ -551,14 +559,22 @@ public class EnterpriseArithmeticFrameworkApplication {
 
     private static void runFy27GovernanceModulesCli(
             String requestedTier,
+            boolean strictMath,
             boolean fvaasShowcase,
             boolean gdprShowcase,
+            boolean multiAgentDebate,
             String fpDecimalsArg,
             String carbonCreditsArg,
             String invoicePdfPath,
             String invoiceDebtor) throws Exception {
         EnterpriseRuntimeEnvironment env = new EnterpriseRuntimeEnvironment(2, false);
         env.vault.activateUpToTier(requestedTier == null ? "CELESTIAL" : requestedTier);
+
+        if (multiAgentDebate) {
+            env.multiAgentDebateCouncil
+                    .debateAdditionConsensus(1, 1, strictMath)
+                    .printDebateTranscript();
+        }
 
         if (gdprShowcase) {
             env.consentFactory.grantInputOperandConsent(2);

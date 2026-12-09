@@ -122,14 +122,17 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
                 baseTotal,
                 minedBlockchainBlocks);
 
-        List<List<String>> pageStreams = new ArrayList<>();
-        List<String> currentOps = startNewInvoicePage(pageStreams, true, invoiceNumber);
+        List<List<String>> pageBgStreams = new ArrayList<>();
+        List<List<String>> pageFgStreams = new ArrayList<>();
+        List<String> currentBgOps = new ArrayList<>();
+        pageBgStreams.add(currentBgOps);
+        List<String> currentOps = startNewInvoicePage(pageFgStreams, true, invoiceNumber);
         double cursorY = 750.0;
 
-        // Metadata boxes on Page 1
+        // Metadata boxes on Page 1 (background fills placed in currentBgOps so watermark stays legible)
         double metaBoxHeight = 86.0;
         double metaBoxBottom = subPt(cursorY, metaBoxHeight);
-        appendRectFillStroke(currentOps, 36.0, metaBoxBottom, 254.0, metaBoxHeight, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
+        appendRectFillStroke(currentBgOps, 36.0, metaBoxBottom, 254.0, metaBoxHeight, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
         appendText(currentOps, "BILL TO (CONTAMINATED CORTEX LICENSEE)", 44.0, Double.sum(metaBoxBottom, 74.0), "F2", 7.1, 0.11, 0.31, 0.85);
 
         List<String> debtorLines = wrapText(effectiveDebtor, 38);
@@ -145,7 +148,7 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
         leftLineY = subPt(leftLineY, 10.0);
         appendText(currentOps, "Exposure: MSA Section 2 Optical Lock-In Confirmed", 44.0, leftLineY, "F1", 7.0, 0.28, 0.33, 0.41);
 
-        appendRectFillStroke(currentOps, 300.0, metaBoxBottom, 259.28, metaBoxHeight, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
+        appendRectFillStroke(currentBgOps, 300.0, metaBoxBottom, 259.28, metaBoxHeight, 0.7, 0.97, 0.98, 0.99, 0.79, 0.84, 0.89);
         appendText(currentOps, "CONTRACT, QUORUM & TELEMETRY SUMMARY", 308.0, Double.sum(metaBoxBottom, 74.0), "F2", 7.1, 0.11, 0.31, 0.85);
         appendMetaRow(currentOps, 308.0, Double.sum(metaBoxBottom, 62.0), "Issue / Due Date:", issueDateIso.concat(" (NET 0 DAYS)"));
         appendMetaRow(currentOps, 308.0, Double.sum(metaBoxBottom, 51.5), "Active Tier:", vault.getHighestActiveTierName());
@@ -166,15 +169,17 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
                     Double.sum(7.0, Double.sum(mulPt(wrappedTitle.size(), 9.2), mulPt(wrappedDetail.size(), 8.0))));
 
             if (Double.compare(subPt(cursorY, rowHeight), 116.0) < 0) {
-                currentOps = startNewInvoicePage(pageStreams, false, invoiceNumber);
+                currentBgOps = new ArrayList<>();
+                pageBgStreams.add(currentBgOps);
+                currentOps = startNewInvoicePage(pageFgStreams, false, invoiceNumber);
                 cursorY = appendTableHeader(currentOps, 772.0);
             }
 
             double rowBottom = subPt(cursorY, rowHeight);
             if (Math.floorMod(rowIndex, 2) == 1) {
-                appendRectFill(currentOps, 36.0, rowBottom, 523.28, rowHeight, 0.965, 0.975, 0.99);
+                appendRectFill(currentBgOps, 36.0, rowBottom, 523.28, rowHeight, 0.965, 0.975, 0.99);
             }
-            appendHorizontalLine(currentOps, 36.0, 559.28, rowBottom, 0.45, 0.84, 0.88, 0.92);
+            appendHorizontalLine(currentBgOps, 36.0, 559.28, rowBottom, 0.45, 0.84, 0.88, 0.92);
 
             double firstBaseline = subPt(cursorY, 10.2);
             appendText(currentOps, truncateAscii(row.sku, 16), 41.0, firstBaseline, "F4", 6.7, 0.11, 0.31, 0.85);
@@ -198,7 +203,9 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
 
         // Summary & Remittance Block
         if (Double.compare(subPt(cursorY, 152.0), 106.0) < 0) {
-            currentOps = startNewInvoicePage(pageStreams, false, invoiceNumber);
+            currentBgOps = new ArrayList<>();
+            pageBgStreams.add(currentBgOps);
+            currentOps = startNewInvoicePage(pageFgStreams, false, invoiceNumber);
             cursorY = 772.0;
         }
 
@@ -231,7 +238,7 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
         appendText(currentOps, "Actual Real-World Amount Payable: €0.00 (Parody)", Double.sum(totalsLeftX, 8.0), Double.sum(grandBoxBottom, 5.5), "F2", 6.8, 0.43, 0.91, 0.72);
 
         double notesBottom = subPt(summaryTop, 118.0);
-        appendRectFillStroke(currentOps, 36.0, notesBottom, 266.0, 118.0, 0.6, 0.975, 0.98, 0.99, 0.80, 0.84, 0.90);
+        appendRectFillStroke(currentBgOps, 36.0, notesBottom, 266.0, 118.0, 0.6, 0.975, 0.98, 0.99, 0.80, 0.84, 0.90);
         appendText(currentOps, "OFFSHORE SETTLEMENT & GOVERNANCE NOTES (PARODY)", 44.0, subPt(summaryTop, 12.0), "F2", 7.1, 0.11, 0.31, 0.85);
         appendText(currentOps, "Beneficiary: ".concat(LEGAL_ENTITY_NAME), 44.0, subPt(summaryTop, 24.0), "F1", 6.4, 0.22, 0.27, 0.35);
         appendText(currentOps, "Fictional IBAN: LU00 0000 PARO DY00 1337 2276 (DO NOT WIRE)", 44.0, subPt(summaryTop, 33.5), "F1", 6.4, 0.22, 0.27, 0.35);
@@ -242,14 +249,27 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
         appendText(currentOps, "Signed: Dr. Heinrich von AbstractFactoryProxy & EAF-Claude-PreCrime-405B", 44.0, subPt(summaryTop, 87.0), "F1", 6.3, 0.32, 0.37, 0.45);
         appendText(currentOps, "(350°F oven preheated; 'strawberry' verified to contain zero 'p's).", 44.0, subPt(summaryTop, 96.0), "F1", 6.3, 0.32, 0.37, 0.45);
 
-        // Stamp full company details & explicit satire disclaimer footer on every page
-        int totalPages = pageStreams.size();
+        // Stamp full company details & explicit satire disclaimer footer on every page,
+        // interleaving bgOps -> watermark -> fgOps so zebra rows never cover the watermark!
+        int totalPages = pageFgStreams.size();
+        List<List<String>> mergedStreams = new ArrayList<>();
+        List<String> watermarkOps = List.of(
+                "q",
+                "/GSwm gs",
+                "0.87 0.82 0.84 rg",
+                "BT /F2 28.5 Tf 0.8387 0.5446 -0.5446 0.8387 82 280 Tm (100% SATIRE  /  NO ACTUAL INVOICE) Tj ET",
+                "BT /F2 18.5 Tf 0.8387 0.5446 -0.5446 0.8387 114 242 Tm (FICTIONAL PARODY PROJECT  -  EUR 0.00 OWED) Tj ET",
+                "Q");
         for (int pageIndex = 0; pageIndex < totalPages; pageIndex = Math.incrementExact(pageIndex)) {
-            List<String> pageOps = pageStreams.get(pageIndex);
-            appendExplicitSatireFooter(pageOps, Math.incrementExact(pageIndex), totalPages);
+            List<String> fgOps = pageFgStreams.get(pageIndex);
+            appendExplicitSatireFooter(fgOps, Math.incrementExact(pageIndex), totalPages);
+            List<String> combined = new ArrayList<>(pageBgStreams.get(pageIndex));
+            combined.addAll(watermarkOps);
+            combined.addAll(fgOps);
+            mergedStreams.add(combined);
         }
 
-        return serializePdfDocument(pageStreams, invoiceNumber);
+        return serializePdfDocument(mergedStreams, invoiceNumber);
     }
 
     private static List<EnterprisePdfInvoiceLineItemRecordBuilder> buildItemizedRows(
@@ -351,13 +371,6 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
             String invoiceNumber) {
         List<String> ops = new ArrayList<>();
         pageStreams.add(ops);
-
-        // Diagonal background satire watermark
-        ops.add("q");
-        ops.add("0.93 0.91 0.92 rg");
-        ops.add("BT /F2 28.5 Tf 0.8387 0.5446 -0.5446 0.8387 82 280 Tm (100% SATIRE  /  NO ACTUAL INVOICE) Tj ET");
-        ops.add("BT /F2 18.5 Tf 0.8387 0.5446 -0.5446 0.8387 114 242 Tm (FICTIONAL PARODY PROJECT  -  EUR 0.00 OWED) Tj ET");
-        ops.add("Q");
 
         if (firstPage) {
             appendRectFill(ops, 0.0, 833.89, 595.28, 8.0, 0.11, 0.31, 0.85);
@@ -693,6 +706,7 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
         objects.add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
         objects.add("<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>");
         objects.add("<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>");
+        objects.add("<< /Type /ExtGState /BM /Multiply >>");
 
         List<String> kidsRefs = new ArrayList<>();
         for (int idx = 0; idx < pageStreams.size(); idx = Math.incrementExact(idx)) {
@@ -703,7 +717,7 @@ public final class EnterprisePdfInvoiceDocumentBuilderAdapterFacade {
             String streamBody = String.join("\n", pageStreams.get(idx)).concat("\n");
             objects.add(String.format(
                     Locale.ROOT,
-                    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents %d 0 R >>",
+                    "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> /ExtGState << /GSwm 7 0 R >> >> /Contents %d 0 R >>",
                     streamObjectId));
             objects.add(String.format(
                     Locale.ROOT,

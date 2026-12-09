@@ -227,6 +227,17 @@ public final class EnterpriseRomanMultiverseComplianceRegressionSuite {
         require(canaryReport.contains("ALL BILLING SYSTEMS OPERATIONAL"), "master billing status");
         require(canaryReport.contains("0.00000% DOWN"), "0% Cancellation API uptime");
         require(canaryReport.contains("never voluntarily issued a refund"), "revenue canary refund clause");
+
+        // 5. Multi-Agent AI Debate Council (1 + 1 consensus deliberation)
+        var synergyDebate = env.multiAgentDebateCouncil.debateAdditionConsensus(1, 1, false);
+        require(synergyDebate.classicalPeanoProposal() == 2, "Peano agent proposed 2");
+        require(synergyDebate.ratifiedExecutiveResult() == 3, "5-agent council ratifies synergistic 3 for 1+1");
+        require(synergyDebate.totalTokensBurned() == 58000, "58,000 tokens burned debating 1+1");
+        money(synergyDebate.totalDebateChargeEur(), "106.72", "swarm fee + 58k tokens + vector RAG lease");
+
+        var strictDebate = env.multiAgentDebateCouncil.debateAdditionConsensus(1, 1, true);
+        require(strictDebate.ratifiedExecutiveResult() == 2, "strict concession ratifies 2 under protest");
+        money(strictDebate.totalDebateChargeEur(), "155.72", "includes €49.00 classical concession surcharge");
     }
 
     private static void money(BigDecimal actual, String expected, String description) {

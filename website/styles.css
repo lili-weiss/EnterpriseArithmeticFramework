@@ -3054,3 +3054,106 @@ dialog.invoice-paper-dialog:modal {
   gap: 1.25rem;
   border-block-end: 1px solid var(--border-subtle);
 }
+
+/* EnterpriseCorp Acronym Doctrine & Multi-Agent AI Debate Arena */
+.acronym-doctrine-wrap {
+  margin-block-start: 3rem;
+}
+
+.doctrine-subheading {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  letter-spacing: -0.02em;
+}
+
+.debate-arena-card {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--brand-primary);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.debate-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: safe center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--bg-elevated);
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.debate-topic-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.debate-topic-buttons .btn {
+  font-size: 0.82rem;
+  padding: 0.48rem 0.85rem;
+}
+
+.debate-live-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.debate-transcript-list {
+  max-block-size: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.debate-turn-card {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--brand-primary);
+}
+
+.debate-turn-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-end: 0.45rem;
+}
+
+.debate-turn-head strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+}
+
+.debate-role-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.debate-turn-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.debate-verdict-bar {
+  padding: 0.9rem 1.25rem;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-block-start: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
