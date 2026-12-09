@@ -1380,7 +1380,7 @@
           fee: 26.08,
           badgeClass: "pill-up",
           speech:
-            "KISS: Keep It Subscription-based! YAGNI: You Are Gonna Need an Invoice! Motion carried unanimously.",
+            "KISS: Keep It Subscription-based, Stupid! YAGNI: You Are Gonna Need an Invoice! Motion carried unanimously.",
         },
       ],
     },
