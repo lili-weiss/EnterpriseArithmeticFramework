@@ -868,10 +868,12 @@ html.recap-scroll-lock body {
     display: flex;
     align-items: center;
     gap: 0.2rem;
-    font-size: calc(var(--cell) * 0.8);
+    /* Shrinks with the stage so six-figure tier prices never wrap. */
+    font-size: min(calc(var(--cell) * 0.8), 12.5cqi);
     font-weight: 900;
     letter-spacing: -0.05em;
     line-height: 1;
+    white-space: nowrap;
     color: #fde047;
   }
 
