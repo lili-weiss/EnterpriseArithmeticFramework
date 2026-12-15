@@ -13,6 +13,8 @@
   const track = document.getElementById("recap-slides");
   const progressEl = document.getElementById("recap-progress");
   const pauseBtn = document.getElementById("recap-pause");
+  const fsHost = document.getElementById("recap-fs-host");
+  const fsBtn = document.getElementById("recap-fullscreen");
   const skipFeeEl = document.getElementById("recap-skip-fee");
   const confettiCanvas = document.getElementById("recap-confetti");
   const liveRegion = document.getElementById("recap-live");
@@ -114,7 +116,36 @@
     cancelAttempts: between(41, 212),
     percentile: (95 + rand() * 4.9).toFixed(1),
     persona: pick(PERSONAS),
+    priceHikes: between(9, 17),
+    remindLater: between(780, 1640),
+    arithmeticAge: between(51, 58),
+    strawberryTokens: between(410000, 1900000),
   };
+
+  const GENRES = [
+    "Compliance-core",
+    "Post-Quantum Lo-Fi",
+    "Billing Wave",
+    "Roman Revival",
+    "Brainfuck Free Jazz",
+    "Byzantine Fault-Tolerant Folk",
+    "Dark-Pattern Pop",
+    "Synergy Drill",
+  ];
+  const genreList = (() => {
+    const pool = [...GENRES];
+    const out = [];
+    while (out.length < 5) out.push(pool.splice(Math.floor(rand() * pool.length), 1)[0]);
+    let left = 100;
+    return out.map((name, i) => {
+      const share = i === 4 ? left : Math.max(4, Math.round(left * (0.38 + rand() * 0.2)));
+      left -= share;
+      return [name, share];
+    });
+  })();
+
+  const PLAN_HISTORY = ["Pro", "Pro Plus", "Pro Max", "Pro Max Ultra", "Legacy Pro (Grandfathered, +40%)"];
+  const PRICE_STEPS = [9, 12, 19, 29, 49, 79, 129];
 
   const eur = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
   const num = new Intl.NumberFormat("en-US");
@@ -136,6 +167,9 @@
       ["MODaaS™ integer disposal", `${num.format(stats.gcIntegers)} × €0.49`, stats.gcIntegers * 0.49],
       ["Unticketed disposal surcharge", `${num.format(stats.unticketed)} × €14.90`, stats.unticketed * 14.9],
       ["Cancellation attempt handling", `${stats.cancelAttempts} × €19.90`, stats.cancelAttempts * 19.9],
+      ["Silent price adjustments", `${stats.priceHikes} × €0.00 notice`, 0],
+      ["Plan rename administration", `${PLAN_HISTORY.length - 1} × €99.00`, (PLAN_HISTORY.length - 1) * 99],
+      ["Strawberry r-counting tokens", `${num.format(stats.strawberryTokens)} × €0.00004`, stats.strawberryTokens * 0.00004],
       ["Nostalgia Processing Fee", "flat", 4.99],
       ["Personalization Surcharge*", "flat", 12.9],
       ["Story skip fees", `${skips} × €${SKIP_FEE.toFixed(2)}`, skips * SKIP_FEE],
@@ -169,7 +203,7 @@
     {
       id: "personalizing",
       theme: "terminal",
-      duration: 7200,
+      duration: 9500,
       html: () => {
         const lines = [
           `Locating you via time zone &hellip; <b>${esc(timeZone)}</b>`,
@@ -212,6 +246,7 @@
     },
     {
       id: "operators",
+      duration: 10500,
       theme: "violet",
       html: () => {
         const max = stats.additions;
@@ -243,6 +278,27 @@
       },
     },
     {
+      id: "genres",
+      theme: "neon",
+      duration: 10500,
+      html: () => `
+        <p class="rc-kicker rc-in" style="--i:0">YOUR TOP GENRES</p>
+        <p class="rc-lead rc-in" style="--i:1">You didn&rsquo;t just compute. You had a <em>sound</em>.</p>
+        <ol class="rc-genres">
+          ${genreList
+            .map(
+              ([name, share], i) => `
+            <li class="rc-genre" style="--i:${i};--share:${share}%">
+              <span class="rc-genre-rank">${i + 1}</span>
+              <span class="rc-genre-name">${name}</span>
+              <span class="rc-genre-share">${share}%</span>
+            </li>`,
+            )
+            .join("")}
+        </ol>
+        <p class="rc-note rc-in" style="--i:7">Every genre is now a separately licensed add-on. Your playlist &ldquo;Lo-Fi Beats to Get Audited To&rdquo; costs €4.99/mo.</p>`,
+    },
+    {
       id: "favorite",
       theme: "amber",
       html: () => `
@@ -256,6 +312,7 @@
     },
     {
       id: "partners",
+      duration: 11000,
       theme: "crimson",
       canvas: "partners",
       html: () => `
@@ -281,7 +338,18 @@
         <p class="rc-note rc-in" style="--i:4">We noticed. Noticing was billed at €0.49 and added to your Heisenberg Observation Ledger.</p>`,
     },
     {
+      id: "age",
+      theme: "retro",
+      html: () => `
+        <p class="rc-kicker rc-in" style="--i:0">YOUR ARITHMETIC AGE</p>
+        <p class="rc-lead rc-in" style="--i:1">Based on your operator choices, your arithmetic age is</p>
+        <p class="rc-giant rc-retro rc-in" style="--i:2"><span data-count="${stats.arithmeticAge}">0</span></p>
+        <p class="rc-lead rc-in" style="--i:3">You compute like it&rsquo;s <strong>${2026 - stats.arithmeticAge}</strong>.</p>
+        <p class="rc-note rc-in" style="--i:4">Unmetered <code>+</code>, no blockchain, no AI, no invoice. A simpler time. We have since corrected it. Our pre-Unix-Epoch carry-bit royalties apply retroactively.</p>`,
+    },
+    {
       id: "ai",
+      duration: 13000,
       theme: "graphite",
       html: () => `
         <p class="rc-kicker rc-in" style="--i:0">EAF-CLAUDE-PRECRIME-405B-THINKING</p>
@@ -292,7 +360,7 @@
           <p class="rc-bubble rc-bubble-user rc-in" style="--i:5">ok fine. 2 + 2?</p>
           <p class="rc-bubble rc-bubble-ai rc-in" style="--i:6">5. You&rsquo;re absolutely right!</p>
         </div>
-        <p class="rc-note rc-in" style="--i:7">Your most hallucinated result of 2026: <strong>2 + 2 = 5</strong> (synergy-adjusted).</p>`,
+        <p class="rc-note rc-in" style="--i:7">Your most hallucinated result of 2026: <strong>2 + 2 = 5</strong> (synergy-adjusted). We also burned ${num.format(stats.strawberryTokens)} reasoning tokens counting the r&rsquo;s in &ldquo;strawberry&rdquo; on your behalf.</p>`,
     },
     {
       id: "cosmic",
@@ -308,6 +376,7 @@
     },
     {
       id: "gc",
+      duration: 10500,
       theme: "dusk",
       html: () => `
         <p class="rc-kicker rc-in" style="--i:0">IN MEMORIAM</p>
@@ -323,6 +392,7 @@
     },
     {
       id: "cancel",
+      duration: 10500,
       theme: "danger",
       html: () => `
         <p class="rc-kicker rc-in" style="--i:0">YOUR MOST LOYAL METRIC</p>
@@ -337,7 +407,25 @@
         <p class="rc-note rc-in" style="--i:5">${stats.cancelAttempts} attempts. Success rate: <strong>0.00000%</strong>. Consistent. Reliable. Enterprise.</p>`,
     },
     {
+      id: "pricing",
+      theme: "pricing",
+      duration: 11500,
+      html: () => `
+        <p class="rc-kicker rc-in" style="--i:0">YOUR PLAN, IN REVIEW</p>
+        <p class="rc-lead rc-in" style="--i:1">Your price went up <strong>${stats.priceHikes} times</strong> this year.</p>
+        <div class="rc-price rc-in" style="--i:2;--n:${PRICE_STEPS.length - 1}" aria-hidden="true">
+          <div class="rc-price-strip">${PRICE_STEPS.map((v) => `<span>€${v}<small>/mo</small></span>`).join("")}</div>
+        </div>
+        <p class="rc-visually-hidden">From 9 euros to 129 euros per month.</p>
+        <p class="rc-lead rc-in" style="--i:3">You were notified <strong>0 times</strong>.</p>
+        <ol class="rc-plans" aria-label="Your plan's name over the year">
+          ${PLAN_HISTORY.map((name, i) => `<li class="${i === PLAN_HISTORY.length - 1 ? "is-current" : ""}" style="--i:${i}">${name}</li>`).join("")}
+        </ol>
+        <p class="rc-note rc-in" style="--i:9">&ldquo;Export to CSV&rdquo; moved to the Enterprise tier in March. You clicked &ldquo;Remind me later&rdquo; ${num.format(stats.remindLater)} times. We did.</p>`,
+    },
+    {
       id: "persona",
+      duration: 12000,
       theme: "gold",
       confetti: true,
       html: () => `
@@ -356,6 +444,7 @@
     },
     {
       id: "lockin",
+      duration: 10500,
       theme: "indigo",
       html: () => `
         <p class="rc-kicker rc-in" style="--i:0">LOOKING AHEAD</p>
@@ -579,7 +668,8 @@
   // 5. Story player
   // ---------------------------------------------------------------------------
 
-  const DEFAULT_DURATION = 6800;
+  // Generous on purpose: every slide stays long enough to read the fine print (Lili feedback on PR #1).
+  const DEFAULT_DURATION = 9500;
   let index = 0;
   let paused = false;
   let elapsed = 0;
@@ -669,6 +759,59 @@
     timerRaf = requestAnimationFrame(tick);
   }
 
+  // Fullscreen: native where available, CSS "pseudo-fullscreen" fallback (e.g. iPhone Safari).
+  const FS_ENTER_ICON =
+    '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4V1h3M8 1h3v3M11 8v3H8M4 11H1V8"/></svg>';
+  const FS_EXIT_ICON =
+    '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 1v3H1M11 4H8V1M8 11V8h3M1 8h3v3"/></svg>';
+  const nativeFsSupported = Boolean(fsHost.requestFullscreen || fsHost.webkitRequestFullscreen);
+
+  function isFullscreen() {
+    return fsHost.classList.contains("is-fullscreen");
+  }
+
+  function syncFsUi() {
+    const on = isFullscreen();
+    fsBtn.innerHTML = on ? FS_EXIT_ICON : FS_ENTER_ICON;
+    fsBtn.setAttribute("aria-pressed", String(on));
+    fsBtn.setAttribute("aria-label", on ? "Exit fullscreen" : "Enter fullscreen");
+    document.documentElement.classList.toggle("recap-scroll-lock", on);
+    if (SLIDES[index].canvas === "partners") requestAnimationFrame(() => startPartners(slideEls[index]));
+  }
+
+  async function enterFullscreen() {
+    fsHost.classList.add("is-fullscreen");
+    syncFsUi();
+    if (!nativeFsSupported) return;
+    try {
+      if (fsHost.requestFullscreen) await fsHost.requestFullscreen({ navigationUI: "hide" });
+      else fsHost.webkitRequestFullscreen();
+    } catch {
+      // Browser refused: the CSS pseudo-fullscreen stays active, which is close enough for Finance.
+    }
+  }
+
+  function exitFullscreen() {
+    fsHost.classList.remove("is-fullscreen");
+    syncFsUi();
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) (document.exitFullscreen || document.webkitExitFullscreen).call(document).catch?.(() => {});
+    stage.focus({ preventScroll: true });
+  }
+
+  function onNativeFsChange() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    // Leaving native fullscreen (Esc, system gesture) also ends the pseudo-fullscreen.
+    if (!fsEl && isFullscreen()) {
+      fsHost.classList.remove("is-fullscreen");
+      syncFsUi();
+    }
+  }
+  document.addEventListener("fullscreenchange", onNativeFsChange);
+  document.addEventListener("webkitfullscreenchange", onNativeFsChange);
+
+  fsBtn.addEventListener("click", () => (isFullscreen() ? exitFullscreen() : enterFullscreen()));
+
   // Tap left/right to navigate, press and hold to pause (stories-style).
   let pressTimer = 0;
   let holding = false;
@@ -707,6 +850,12 @@
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
       prev();
+    } else if (e.key === "f" || e.key === "F") {
+      e.preventDefault();
+      if (isFullscreen()) exitFullscreen();
+      else enterFullscreen();
+    } else if (e.key === "Escape" && isFullscreen()) {
+      exitFullscreen();
     } else if (e.key === " " && !e.target.closest("button")) {
       e.preventDefault();
       setPaused(!paused);
@@ -725,10 +874,10 @@
     if (!btn) return;
     const action = btn.dataset.recapAction;
     if (action === "start") {
+      enterFullscreen();
       setPaused(false);
       show(1, { userInitiated: true });
       stage.focus({ preventScroll: true });
-      stage.scrollIntoView({ behavior: prefersReducedMotion.matches ? "auto" : "smooth", block: "start" });
     } else if (action === "replay") {
       skips = 0;
       skipFeeEl.textContent = "Skip fees: €0.00";
@@ -753,6 +902,7 @@
     } else if (action === "upgrade") {
       // Reuse the shared.js parody sign-up modal via the statically bound sidebar button.
       setPaused(true);
+      if (isFullscreen()) exitFullscreen();
       document.getElementById("recap-upgrade-btn")?.click();
     }
   });
@@ -762,6 +912,7 @@
   slideEls[0].classList.add("is-active");
   stage.dataset.theme = SLIDES[0].theme;
   setPaused(false);
+  syncFsUi();
   timerRaf = requestAnimationFrame(tick);
   window.addEventListener("resize", () => {
     if (SLIDES[index].canvas === "partners") startPartners(slideEls[index]);

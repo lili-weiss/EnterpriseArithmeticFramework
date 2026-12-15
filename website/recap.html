@@ -93,6 +93,7 @@
 
         <div class="recap-layout">
           <div class="recap-stage-wrap">
+            <div class="recap-fs-host" id="recap-fs-host">
             <div
               class="recap-stage"
               id="recap-stage"
@@ -105,7 +106,8 @@
               <div class="recap-topbar">
                 <span class="recap-brand" aria-hidden="true">EnterpriseCorp <b>Recap&trade;</b></span>
                 <span class="recap-skip-fee" id="recap-skip-fee" title="Skipping a story costs €0.29. Going back is free (for now).">Skip fees: €0.00</span>
-                <button type="button" class="recap-pause" id="recap-pause" aria-pressed="false" aria-label="Pause recap"></button>
+                <button type="button" class="recap-icon-btn" id="recap-pause" aria-pressed="false" aria-label="Pause recap"></button>
+                <button type="button" class="recap-icon-btn" id="recap-fullscreen" aria-pressed="false" aria-label="Enter fullscreen"></button>
               </div>
               <div class="recap-slides" id="recap-slides"></div>
               <canvas class="recap-confetti" id="recap-confetti" aria-hidden="true"></canvas>
@@ -117,7 +119,8 @@
                 </div>
               </noscript>
             </div>
-            <p class="recap-hint">Tap right to continue &bull; tap left to go back &bull; hold to pause &bull; &larr; &rarr; and space work too</p>
+            </div>
+            <p class="recap-hint">Tap right to continue &bull; tap left to go back &bull; hold to pause &bull; &larr; &rarr;, space and F (fullscreen) work too</p>
           </div>
 
           <aside class="recap-fineprint" aria-labelledby="fineprint-heading">
