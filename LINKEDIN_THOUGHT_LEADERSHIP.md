@@ -91,3 +91,208 @@ Agree? 👇♻️
 > Tht ws sppr nsprng Dr Hnrch!! Srry gn fr hvvrng vr th vrbl pn n my IDE lst wk, pls d nt chrg me €120 fr vwls!! *(Edited - €0.00 vowel feeverified)*
 
 *[1,408 critical comments asking "couldn't you just use a calculator?" were automatically hidden and counter-invoiced **€119,000.00** each under `CODE_OF_CONDUCT.md` §2.]*
+
+---
+
+### **Dr. Heinrich von AbstractFactoryProxy, MBA, CSM, ISO-99999**
+*Chairman & Chief Revenue Extraction Officer @ EnterpriseCorp Global Arithmetic Holdings | Founder | Father | Personally reads every invoice over €19 million*
+`Promoted • 2h • 🌐 • 3 photos`
+
+I almost left €19,829,618.48 on the table because I wanted a customer to like me.
+
+I've sat with that for a long time. Today I feel ready to share. 🙏
+
+In the early days of EnterpriseCorp, I did every product demo myself. At our very first one, a woman from Procurement typed `1 + 1`. The screen said `2`. She thanked me and closed her laptop.
+
+I drove home in silence.
+
+That evening my wife asked how it went. “She got exactly what she came for,” I said.
+
+My wife put her hand on mine. “Heinrich, that sounds wonderful.”
+
+She has always been wonderfully removed from the commercial side of the business.
+
+The next morning we moved the answer to the invoice.
+
+That one decision taught me more about building a company than either year of my MBA. Suddenly our users were forwarding our work to Finance. Finance was looping in Legal. Within a week, the CFO of a Fortune 500 had blocked out an entire afternoon to discuss a single addition. **I'd spent six months trying to get in front of that man.**
+
+Swipe through for three moments from that journey. 👇
+
+📸 **1. Our lobby.** I still wear a visitor badge on my first day back each quarter. It reminds me what onboarding feels like. Reception keeps a chair free for me while my assistant completes the modules.
+
+📸 **2. Monaco.** That's Chadwick Vance-Synergy beside me, holding the clipboard. A few seconds before this photo he asked, “Heinrich, can we really call it recurring revenue if she only added the numbers once?” I turned the invoice over and showed him the words *per month*. Look at his face. You can actually see the moment he understood.
+
+📸 **3. Shaft 4B, −4°C.** Same invoice. I brought it into the brine because I wanted to experience, physically, what it feels like to receive one. After ninety seconds Chadwick handed me a warm towel. We've since added a warm towel to our Platinum customer journey. Delivery is subject to a separate agreement.
+
+Founders often ask what I'd do differently. Honestly? I'd call that woman from Procurement back. She left me seventeen voicemails in our first year and I was so focused on scaling that I passed every single one to counsel.
+
+Barbara, if you're reading this, my DMs are open. Your ticket is still in the queue. 💙
+
+**Who was the first customer who made you feel like a founder?** Tag them below, subject to the terms of your settlement.
+
+`#FounderJourney` `#CustomerObsession` `#BuildInPublic` `#Humbled` `#Monaco`
+
+**Chadwick Vance-Synergy** • *SVP of Stochastic Alignment & Phantom Mushroom Futures @ EnterpriseCorp*
+> Still have that clipboard, Heinrich. Still think about that afternoon. The fact that “per month” fit on the back of a single sheet saved us €0.04 per invoice. You taught me to see those things. 🙌
+
+**Barbara K.** • *Procurement Director*
+> Heinrich, please check your DMs.
+
+---
+
+### Dr. Heinrich von AbstractFactoryProxy • We gave the customer a seat
+*Chairman & Chief Revenue Extraction Officer | Listening at enterprise scale*
+`Promoted • 5h • 🌐`
+
+Last quarter I put an empty chair in our boardroom to represent the customer. Yesterday the chair rang the opening bell in Luxembourg.
+
+A lot happened in between. 🪑
+
+It began when Barbara from Procurement came in for her refund hearing and sat down. The little occupancy sensor went from `0` to `1`. Our ledger picked that up as a seat activation. Barbara stood up. The ledger kept the seat. By the time she'd taken her coat off, the chair had a 250-year master agreement and better credit than her employer.
+
+Then came the question that tested me as a founder. **Who gets the vote?**
+
+Barbara wanted her €19,829,618.48 back. The chair had selected “renew” by remaining perfectly still for thirty seconds. Both had strong views. Only one had brought its own SEPA mandate.
+
+We gave them each two minutes. Barbara spoke beautifully. For the chair's two minutes, fourteen adults sat in complete silence while our company secretary transcribed the upholstery. Its remarks have since been translated into six languages. I keep the Italian edition by my bed.
+
+Today the chair sits on our Customer Advisory Board. Barbara is welcome to attend its office hours, provided she brings something to sit on. We have learned a lot about onboarding a second chair.
+
+Who speaks for the customer in **your** organization? Tag them if their manufacturer permits it. 👇
+
+`#CustomerObsession` `#Ergonomics` `#FurnitureWithFiduciaryDuties`
+
+**Barbara K.** • *Procurement Director*
+> Please stop addressing the post to my lumbar region.
+
+**EnterpriseCorp Investor Relations** • *Official*
+> The chair has abstained from commenting on its compensation. The footstool has requested separate representation.
+
+*Suggested image — Photorealistic financial press photo. An empty swivel chair in a bespoke navy fleece vest is hoisted up to a stock exchange bell. Heinrich guides one armrest toward the brass hammer. In the front row Barbara recognizes the chair and turns over her visitor badge to check the serial number.*
+
+---
+
+### Dr. Heinrich von AbstractFactoryProxy • The day I took a minus sign public
+*Chairman & Chief Revenue Extraction Officer | Occasionally hands-on with the keyboard*
+`Edited • 3h • 🌐`
+
+This morning I deleted the vertical stroke from the plus sign in our lobby.
+
+The sign was solid brass. I used a small hacksaw. My daughters held the ladder. It felt good to be shipping again. 🛠️
+
+Downstairs, our visual compliance scanner saw the remaining horizontal stroke and announced the general availability of subtraction. Sales closed three hospitals and the Belgian office of a potato cooperative before I got off the ladder.
+
+We had **never implemented subtraction**.
+
+At an ordinary company that sentence might derail a launch. At EnterpriseCorp we already had the invoice. All we needed was a way for a customer with five potatoes to experience having three.
+
+I asked the team to work backwards from that outcome.
+
+Forty minutes later Chadwick was on a train to Brussels with a canvas bag.
+
+Last night the cooperative sent me a picture of the three remaining potatoes. I printed it out and put it on the fridge. My youngest pointed to the picture and said, “Daddy, couldn't they just take two away themselves?”
+
+I knelt down so we were at eye level. Some conversations deserve that.
+
+“Sweetheart. They only have a read licence.”
+
+Proud dad moment. She asked who owns the mash. We're having Legal round for Sunday lunch.
+
+`#BuildInPublic` `#FarmToCloud` `#HandsOnFounder`
+
+**Chadwick Vance-Synergy** • *SVP of Stochastic Alignment & Phantom Mushroom Futures*
+> Quick one from customs. If either potato sprouts before Frankfurt, do we support multiplication?
+
+*Suggested image — An earnest industrial product-launch portrait. Heinrich stands halfway down a stepladder in the marble lobby, holding a brass rod and a tiny hacksaw. Behind him a giant, freshly sawn minus sign hangs slightly crooked. A sales executive is already pressing a ribbon and ceremonial scissors into his free hand.*
+
+---
+
+### Chadwick Vance-Synergy • My first closing bell
+*SVP of Stochastic Alignment & Phantom Mushroom Futures | Son of a receptionist | Commodities dad*
+`Career milestone • 1d • 🌐`
+
+Today I rang the closing bell on the world's first exchange for mushrooms that our arithmetic engine has predicted but no kitchen has ordered. Dad watched the livestream. 🍄
+
+People see the bell. They rarely see the unpaid nine-year-old underneath the table making the bell noise.
+
+Timmy, this post is for you.
+
+Our first seven units of inventory came from Heinrich's daughter's wedding. The caterer counted 122 plates. Our model forecast 129. Those seven phantom mushroom portions have been on our balance sheet ever since. Every December an auditor opens the fridge. Every December there's a difficult conversation.
+
+At breakfast on the yacht I asked a question that changed my career.
+
+**What if we sold them before anyone opened the fridge?**
+
+By lunch I'd sold all seven for delivery in March. By dinner I'd bought them back for delivery in June. For three glorious months somebody else would have to explain where the mushrooms were.
+
+The board gave me a standing ovation. Heinrich took me aside afterward. “Chadwick,” he said, “there's a September as well.”
+
+I had to go out on deck for a minute.
+
+Dad rang reception just as trading closed. Timmy answered on the first ring, finished the bell noise, took a message and slid it under the door of the Executive Commodities Lounge. I still have the note.
+
+*Your mum has seven actual mushrooms if that would help. Love, Dad.*
+
+I called him back myself. Introducing physical mushrooms would void our prospectus. But the instinct to help? That's the soil I grew up in. ❤️
+
+`#Futures` `#GratefulForMyMorels` `#PhysicalDeliveryStrictlyProhibited`
+
+**Timmy** • *Unpaid Summer Intern, Reception & Market Infrastructure*
+> Mr Vance-Synergy can I have a glass of water before Tokyo opens
+
+*Suggested image — Financial newspaper photograph on the teak deck of the Monaco yacht. Chadwick in aviators pulls a velvet cord attached to an enormous silent brass bell with no clapper. A transparent refrigerated display case beside him holds seven empty saucers. Just visible beneath the linen tablecloth, Timmy cups his hands around a microphone.*
+
+---
+
+### Dr. Heinrich von AbstractFactoryProxy • Seven generations of customer loyalty
+*Chairman & Chief Revenue Extraction Officer | Building for the next 250 years*
+`Celebrating a milestone • 2h • 🌐`
+
+Yesterday a little girl walked into Shaft 4B with a fax receipt, two Luxembourgish notaries and a framed portrait of her great-great-great-great-grandmother.
+
+“Barbara?” I asked.
+
+“Her cancellation department,” she said.
+
+I moved my nine o'clock. 🌱
+
+Seven generations had prepared for this exit interview. The family board had elected the girl an officer so she could deliver the paperwork herself. Her double-breasted charcoal suit had been let out at the cuffs six times and taken in again twice. In the breast pocket was the receipt from Svalbard, still legible after 250 years thanks to a great-uncle who had devoted his life to keeping thermal paper slightly cool.
+
+February 29th. Total lunar eclipse visible from L2. Exactly 997 hectopascals. The notice period was correct to the second. Both notaries swore that nobody in Engineering had thought about one or two for sixty months. At a depth of precisely 400 metres she tipped €2,500,000 in radiation-hardened coins onto my desk. Even the coins were non-sequential.
+
+Timmy stamped box 47. **Every requirement satisfied.** The girl permitted herself a small smile.
+
+There remained the Roman Annex. One field. *Remaining balance.*
+
+She owed us nothing. She wrote `N`, the licensed Roman numeral for zero.
+
+Our pen printed a receipt. Writing `N` had exported one glyph at €0.49. Her remaining balance was now forty-nine cents. Timmy quietly slid the form back across the desk.
+
+She put a fifty-cent piece beside the portrait. “Keep the change.”
+
+Timmy booked forty-nine cents against the invoice and one cent as a tip. The balance cleared. He stamped Barbara's contract **CANCELLED IN FULL** and handed the girl the original. Seven generations. She kissed the paper exactly where Barbara had signed it.
+
+I gave her a moment. Then I asked, very gently, “How did you know there would be change?”
+
+Both notaries looked down at the coin.
+
+“I didn't say how much.”
+
+I've heard seasoned CFOs give worse answers. Unfortunately, our licence covers intermediate results. To know there *was* change, she'd had to establish that fifty was greater than forty-nine. Our ledger showed no such comparison. The only processor left in the room that could have executed it was a small girl in a charcoal suit.
+
+I turned the receipt from the Roman-numeral pen over. Using it to enter `N` had made her an EAF user. Under the licence printed on the back, a user's first piece of mental arithmetic outside the framework provisions a personal subscription. The two notaries had witnessed the utterance. One of them rather sweetly offered to forget it. He was already on the Integer Amnesia plan and had used his allowance for the month.
+
+Timmy asked if he should take back the cancellation certificate.
+
+“Absolutely not,” I said. “That belongs to Barbara.”
+
+He opened a fresh ledger and asked the girl how to spell her name. **Her own account. Her own 250-year term.** I remember my first time signing something without my parents. I hope she'll remember hers. 🌱
+
+On the yacht that evening Chadwick asked how I wanted the day recorded. I told him to let the figures speak for themselves. One customer lost. One customer acquired. Finance has asked who authorized me to subtract the two.
+
+`#CustomerAcquisition` `#NextGenLeadership` `#KeepTheChange`
+
+**Timmy** • *Unpaid Summer Intern, Customer Success*
+> Her welcome pack is ready. Do I give her the complimentary pencil or does she have to do something first?
+
+*Suggested image — Four hundred metres underground, a girl in a tailored charcoal suit holds a cancellation certificate against Barbara's framed portrait. A fifty-cent coin rests on a forty-nine-cent receipt. Across the desk Heinrich turns the receipt over and points to the tiny print. Timmy opens a pristine ledger beside a battered one thick with seven generations of paperwork.*
