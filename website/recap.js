@@ -144,8 +144,8 @@
     });
   })();
 
-  const PLAN_HISTORY = ["Pro", "Pro Plus", "Pro Max", "Pro Max Ultra", "Legacy Pro (Grandfathered, +40%)"];
-  const PRICE_STEPS = [9, 12, 19, 29, 49, 79, 129];
+  const PLAN_HISTORY = ["Community", "Platinum", "Diamond", "Titanium Tensor", "Obsidian Brainfuck", "Quantum Singularity", "Celestial pBFT"];
+  const PRICE_STEPS = [0, 4990, 19490, 34990, 79990, 145000, 249990];
 
   const eur = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" });
   const num = new Intl.NumberFormat("en-US");
