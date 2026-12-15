@@ -414,9 +414,9 @@
         <p class="rc-kicker rc-in" style="--i:0">YOUR PLAN, IN REVIEW</p>
         <p class="rc-lead rc-in" style="--i:1">Your price went up <strong>${stats.priceHikes} times</strong> this year.</p>
         <div class="rc-price rc-in" style="--i:2;--n:${PRICE_STEPS.length - 1}" aria-hidden="true">
-          <div class="rc-price-strip">${PRICE_STEPS.map((v) => `<span>€${v}<small>/mo</small></span>`).join("")}</div>
+          <div class="rc-price-strip">${PRICE_STEPS.map((v) => `<span>€${num.format(v)}<small>/vCPU/mo</small></span>`).join("")}</div>
         </div>
-        <p class="rc-visually-hidden">From 9 euros to 129 euros per month.</p>
+        <p class="rc-visually-hidden">From ${eur.format(PRICE_STEPS[0])} to ${eur.format(PRICE_STEPS[PRICE_STEPS.length - 1])} per vCPU per month.</p>
         <p class="rc-lead rc-in" style="--i:3">You were notified <strong>0 times</strong>.</p>
         <ol class="rc-plans" aria-label="Your plan's name over the year">
           ${PLAN_HISTORY.map((name, i) => `<li class="${i === PLAN_HISTORY.length - 1 ? "is-current" : ""}" style="--i:${i}">${name}</li>`).join("")}
